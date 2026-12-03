@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AA+ — Focus made effortless.</title>
 
+  <!-- Self-Contained AA+ Ribbon Monogram SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='6' y1='48' x2='34' y2='16' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%236d28d9'/%3E%3Cstop offset='100%25' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3ClinearGradient id='g2' x1='26' y1='46' x2='58' y2='24' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%230d1117' stroke='rgba(255,255,255,0.18)' stroke-width='2'/%3E%3Cpath d='M16 19 L23 44' stroke='%232563eb' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M33 19 L40 43 Q43 47 47 47 Q51 47 51 41 L51 22' stroke='url(%23g2)' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M9 44 L16 19' stroke='url(%23g1)' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M23 44 L33 19' stroke='url(%23g1)' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M29 36 C36 36 40 31 46 31 L57 31' stroke='%2367e8f9' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+
   <!-- Tailwind CSS CDN for responsive utilities -->
   <script src="https://cdn.tailwindcss.com"></script>
 
@@ -89,10 +92,22 @@
       box-shadow: 0 0 12px rgba(56, 189, 248, 0.85);
     }
 
-    .logo-ring {
-      box-shadow:
-        0 0 14px rgba(56, 189, 248, 0.45),
-        inset 0 0 8px rgba(255, 255, 255, 0.3);
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .aa-ribbon-logo {
+      display: block;
+      height: 34px;
+      width: auto;
+      transition: transform 0.25s ease, filter 0.25s ease;
+    }
+
+    .brand-logo:hover .aa-ribbon-logo {
+      transform: translateY(-1px) scale(1.03);
+      filter: drop-shadow(0 0 10px rgba(34, 211, 238, 0.35));
     }
 
     .nav-pill-btn {
@@ -415,12 +430,114 @@
   <nav class="glass-nav fixed top-0 left-0 right-0 z-50" aria-label="Primary Navigation">
     <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
 
-      <!-- Left: Minimalist Circular Glowing Logo + Bold "AA+" Brand Mark -->
-      <a href="#home" class="flex items-center gap-3 group focus:outline-none">
-        <span class="logo-ring relative flex items-center justify-center w-9 h-9 rounded-full border-2 border-white/90 bg-white/5 transition-transform duration-300 group-hover:scale-105">
-          <span class="w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-cyan-400 via-blue-400 to-purple-400 shadow-[0_0_12px_rgba(56,189,248,0.9)]"></span>
-        </span>
-        <span class="text-xl font-extrabold tracking-tight text-white">AA+</span>
+      <!-- Left: AA+ Continuous Ribbon Monogram Inline SVG Logo -->
+      <a href="#home" class="brand-logo focus:outline-none" aria-label="AA+ Home">
+        <svg
+          class="aa-ribbon-logo"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 176 76"
+          height="34"
+          fill="none"
+          role="img"
+          aria-label="AA+ Logo"
+        >
+          <defs>
+            <linearGradient id="aa-grad-left" x1="12" y1="64" x2="48" y2="14" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#5b21b6" />
+              <stop offset="55%" stop-color="#9333ea" />
+              <stop offset="100%" stop-color="#60a5fa" />
+            </linearGradient>
+
+            <linearGradient id="aa-grad-valley" x1="36" y1="16" x2="62" y2="64" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#7c3aed" />
+              <stop offset="100%" stop-color="#2563eb" />
+            </linearGradient>
+
+            <linearGradient id="aa-grad-mid" x1="56" y1="64" x2="90" y2="14" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#7c3aed" />
+              <stop offset="50%" stop-color="#3b82f6" />
+              <stop offset="100%" stop-color="#22d3ee" />
+            </linearGradient>
+
+            <linearGradient id="aa-grad-loop" x1="86" y1="16" x2="140" y2="64" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#6d28d9" />
+              <stop offset="55%" stop-color="#0284c7" />
+              <stop offset="100%" stop-color="#22d3ee" />
+            </linearGradient>
+
+            <linearGradient id="aa-grad-bar" x1="72" y1="48" x2="160" y2="36" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#6366f1" />
+              <stop offset="45%" stop-color="#38bdf8" />
+              <stop offset="100%" stop-color="#67e8f9" />
+            </linearGradient>
+
+            <linearGradient id="aa-grad-glass" x1="20" y1="48" x2="48" y2="36" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#a855f7" stop-opacity="0.7" />
+              <stop offset="100%" stop-color="#93c5fd" stop-opacity="0.95" />
+            </linearGradient>
+
+            <filter id="aa-cyan-glow" x="-25%" y="-35%" width="150%" height="170%">
+              <feGaussianBlur stdDeviation="3.5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- Back layer: first A right leg -->
+          <path
+            d="M 35 16 L 56 60"
+            stroke="url(#aa-grad-valley)"
+            stroke-width="11"
+            stroke-linecap="round"
+          />
+
+          <!-- Back layer: second A right leg looping into the vertical + stroke -->
+          <path
+            d="M 85 16 L 106 58 Q 113 66 123 66 Q 135 66 135 53 L 135 21"
+            stroke="url(#aa-grad-loop)"
+            stroke-width="11"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            filter="url(#aa-cyan-glow)"
+          />
+
+          <!-- First A translucent crossbar swoosh -->
+          <path
+            d="M 22 47 Q 38 48 45 36"
+            stroke="url(#aa-grad-glass)"
+            stroke-width="8.5"
+            stroke-linecap="round"
+          />
+
+          <!-- Front layer: first A left leg -->
+          <path
+            d="M 14 62 L 32 18 Q 34 14 38 16"
+            stroke="url(#aa-grad-left)"
+            stroke-width="11"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+
+          <!-- Front layer: second A left leg rising from valley -->
+          <path
+            d="M 56 60 Q 60 66 64 58 L 82 18 Q 84 14 88 16"
+            stroke="url(#aa-grad-mid)"
+            stroke-width="11"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+
+          <!-- Front layer: horizontal ribbon forming second A crossbar + horizontal + stroke -->
+          <path
+            d="M 73 47 C 90 47, 102 37, 118 37 L 158 37"
+            stroke="url(#aa-grad-bar)"
+            stroke-width="11"
+            stroke-linecap="round"
+            filter="url(#aa-cyan-glow)"
+          />
+        </svg>
       </a>
 
       <!-- Center: Clean Navigation Links (Desktop) -->
@@ -1015,21 +1132,117 @@
   <footer class="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pb-10">
     <div class="rounded-2xl bg-white/[0.03] backdrop-blur-xl border border-white/10 px-6 py-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="flex items-center gap-3 text-center sm:text-left">
-        <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-cyan-400 to-purple-400 shadow-[0_0_10px_rgba(56,189,248,0.7)]"></span>
+        <svg
+          class="block h-[26px] w-auto shrink-0"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 176 76"
+          height="26"
+          fill="none"
+          role="img"
+          aria-label="AA+ Logo"
+        >
+          <defs>
+            <linearGradient id="aa-footer-grad-left" x1="12" y1="64" x2="48" y2="14" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#5b21b6" />
+              <stop offset="55%" stop-color="#9333ea" />
+              <stop offset="100%" stop-color="#60a5fa" />
+            </linearGradient>
+
+            <linearGradient id="aa-footer-grad-valley" x1="36" y1="16" x2="62" y2="64" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#7c3aed" />
+              <stop offset="100%" stop-color="#2563eb" />
+            </linearGradient>
+
+            <linearGradient id="aa-footer-grad-mid" x1="56" y1="64" x2="90" y2="14" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#7c3aed" />
+              <stop offset="50%" stop-color="#3b82f6" />
+              <stop offset="100%" stop-color="#22d3ee" />
+            </linearGradient>
+
+            <linearGradient id="aa-footer-grad-loop" x1="86" y1="16" x2="140" y2="64" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#6d28d9" />
+              <stop offset="55%" stop-color="#0284c7" />
+              <stop offset="100%" stop-color="#22d3ee" />
+            </linearGradient>
+
+            <linearGradient id="aa-footer-grad-bar" x1="72" y1="48" x2="160" y2="36" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#6366f1" />
+              <stop offset="45%" stop-color="#38bdf8" />
+              <stop offset="100%" stop-color="#67e8f9" />
+            </linearGradient>
+
+            <linearGradient id="aa-footer-grad-glass" x1="20" y1="48" x2="48" y2="36" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#a855f7" stop-opacity="0.7" />
+              <stop offset="100%" stop-color="#93c5fd" stop-opacity="0.95" />
+            </linearGradient>
+
+            <filter id="aa-footer-glow" x="-25%" y="-35%" width="150%" height="170%">
+              <feGaussianBlur stdDeviation="3.5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- Back layer: first A right leg -->
+          <path
+            d="M 35 16 L 56 60"
+            stroke="url(#aa-footer-grad-valley)"
+            stroke-width="11"
+            stroke-linecap="round"
+          />
+
+          <!-- Back layer: second A right leg looping into the vertical + stroke -->
+          <path
+            d="M 85 16 L 106 58 Q 113 66 123 66 Q 135 66 135 53 L 135 21"
+            stroke="url(#aa-footer-grad-loop)"
+            stroke-width="11"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            filter="url(#aa-footer-glow)"
+          />
+
+          <!-- First A translucent crossbar swoosh -->
+          <path
+            d="M 22 47 Q 38 48 45 36"
+            stroke="url(#aa-footer-grad-glass)"
+            stroke-width="8.5"
+            stroke-linecap="round"
+          />
+
+          <!-- Front layer: first A left leg -->
+          <path
+            d="M 14 62 L 32 18 Q 34 14 38 16"
+            stroke="url(#aa-footer-grad-left)"
+            stroke-width="11"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+
+          <!-- Front layer: second A left leg rising from valley -->
+          <path
+            d="M 56 60 Q 60 66 64 58 L 82 18 Q 84 14 88 16"
+            stroke="url(#aa-footer-grad-mid)"
+            stroke-width="11"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+
+          <!-- Front layer: horizontal ribbon forming second A crossbar + horizontal + stroke -->
+          <path
+            d="M 73 47 C 90 47, 102 37, 118 37 L 158 37"
+            stroke="url(#aa-footer-grad-bar)"
+            stroke-width="11"
+            stroke-linecap="round"
+            filter="url(#aa-footer-glow)"
+          />
+        </svg>
         <p class="text-sm sm:text-base font-medium text-slate-200">
-          <span class="font-bold text-white">AA+</span> &mdash; Focus made effortless.
+          &mdash; Focus made effortless.
         </p>
       </div>
-      <div class="flex items-center gap-4 text-xs sm:text-sm text-slate-400">
-        <a
-          href="https://github.com/adriansymon/academics"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="font-mono text-slate-300 hover:text-cyan-300 transition-colors"
-        >
-          adriansymon/academics
-        </a>
-        <span class="text-slate-600" aria-hidden="true">&bull;</span>
+      <div class="flex items-center text-xs sm:text-sm text-slate-400">
         <span>&copy; <span id="year"></span> AA+</span>
       </div>
     </div>
