@@ -1,17 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RRL Similarity Checker — Local Draft Scanner &amp; OpenAlex Auto-Ingest</title>
+  <title>Acadestian Trace — Academic Similarity &amp; Originality Checker</title>
+
+  <!-- Self-Contained Acadestian "Intellectual Ascent" Porcelain SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='1' y='1' width='62' height='62' rx='14' fill='%23F1F6F3' stroke='%2386B7B3' stroke-width='2'/%3E%3Cg transform='translate(6.8, 9.3) scale(0.42)' fill='%23176B70'%3E%3Cpath d='M 42 37 C 48 21, 56 5, 68 5 C 76 5, 81 12, 85 21 L 112 88 C 115 95, 111 103, 101 104 C 91 105, 85 98, 82 90 L 61 34 C 58 26, 52 24, 42 37 Z'/%3E%3Cpath d='M 15 76 C 26 59, 44 45, 57 46 C 62 46, 64 51, 66 56 C 68 61, 66 64, 61 63 C 46 61, 31 63, 15 76 Z'/%3E%3Cpath d='M 3 102 C 19 85, 45 74, 65 75 C 71 75, 73 80, 75 87 C 77 93, 75 97, 68 96 C 46 94, 24 94, 3 102 Z'/%3E%3C/g%3E%3C/svg%3E" />
 
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts: Inter for modern UI, Newsreader for academic paper reading -->
+  <!-- Google Fonts: Lora (Brand Wordmark, Headings & Manuscript) & Inter (UI & Controls) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
 
   <!-- PDF.js (v3.11.174) for client-side PDF text extraction -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -24,8 +27,21 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-            serif: ['Newsreader', 'Georgia', 'serif'],
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            serif: ['Lora', 'Georgia', 'Times New Roman', 'serif'],
+          },
+          colors: {
+            porcelain: '#F1F6F3',
+            scholarly: {
+              DEFAULT: '#176B70',
+              hover: '#12565A',
+            },
+            sage: '#86B7B3',
+            charcoal: {
+              DEFAULT: '#203735',
+              secondary: '#486361',
+              muted: '#5A7572',
+            },
           },
         },
       },
@@ -33,57 +49,188 @@
   </script>
 
   <style>
-    /* Deep Slate-Indigo Glassmorphism Backdrop */
-    body {
-      background-color: #090e1d;
-      background-image:
-        radial-gradient(at 10% 10%, rgba(99, 102, 241, 0.24) 0px, transparent 48%),
-        radial-gradient(at 90% 14%, rgba(6, 182, 212, 0.18) 0px, transparent 44%),
-        radial-gradient(at 50% 95%, rgba(79, 70, 229, 0.16) 0px, transparent 50%),
-        linear-gradient(155deg, #090e1d 0%, #0f172a 52%, #131c38 100%);
-      background-attachment: fixed;
-      color: #f1f5f9;
-      min-height: 100vh;
+    /* =========================================================================
+       1. ACADESTIAN DESIGN TOKENS (Scholarly Teal Light Glassmorphism)
+       ========================================================================= */
+    :root {
+      --bg-porcelain: #F1F6F3;
+      --brand-teal: #176B70;
+      --brand-teal-hover: #12565A;
+      --accent-sage: #86B7B3;
+      --text-primary: #203735;
+      --text-secondary: #486361;
+      --text-muted: #5A7572;
+      --glass-surface: rgba(255, 255, 255, 0.65);
+      --glass-border-light: rgba(255, 255, 255, 0.85);
+      --glass-border-teal: rgba(23, 107, 112, 0.14);
+      --glass-shadow: 0 18px 42px -16px rgba(23, 107, 112, 0.13), 0 4px 14px -4px rgba(32, 55, 53, 0.05);
     }
 
-    /* Frosted Glass Containers */
+    html {
+      background-color: var(--bg-porcelain);
+    }
+
+    body {
+      background-color: var(--bg-porcelain);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .font-serif-editorial {
+      font-family: 'Lora', Georgia, 'Times New Roman', serif;
+    }
+
+    /* =========================================================================
+       2. FIXED SUBTLE AMBIENT ORBS (Reading-Focused Porcelain Backdrop)
+       ========================================================================= */
+    .ambient-backdrop {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 12% 16%, rgba(134, 183, 179, 0.24), transparent 45%),
+        radial-gradient(circle at 88% 14%, rgba(23, 107, 112, 0.10), transparent 42%),
+        radial-gradient(circle at 58% 88%, rgba(134, 183, 179, 0.20), transparent 46%),
+        var(--bg-porcelain);
+    }
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 9999px;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .orb-sage {
+      width: clamp(260px, 34vw, 480px);
+      height: clamp(260px, 34vw, 480px);
+      top: 4%;
+      left: -6%;
+      background: radial-gradient(circle at 35% 35%, rgba(134, 183, 179, 0.50) 0%, rgba(134, 183, 179, 0.16) 55%, transparent 78%);
+      filter: blur(68px);
+      animation: float-slow 16s ease-in-out infinite;
+    }
+
+    .orb-mint {
+      width: clamp(280px, 36vw, 500px);
+      height: clamp(240px, 28vw, 400px);
+      bottom: 6%;
+      left: 24%;
+      background: radial-gradient(circle at 40% 40%, rgba(186, 224, 217, 0.56) 0%, rgba(134, 183, 179, 0.18) 55%, transparent 78%);
+      filter: blur(74px);
+      animation: float-medium 14s ease-in-out infinite reverse;
+    }
+
+    .orb-teal {
+      width: clamp(230px, 30vw, 420px);
+      height: clamp(230px, 30vw, 420px);
+      top: 18%;
+      right: -2%;
+      background: radial-gradient(circle at 35% 35%, rgba(23, 107, 112, 0.16) 0%, rgba(134, 183, 179, 0.18) 52%, transparent 78%);
+      filter: blur(70px);
+      animation: float-drift 18s ease-in-out infinite;
+    }
+
+    @keyframes float-slow {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(20px, -14px) scale(1.04); }
+    }
+    @keyframes float-medium {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-16px, 14px) scale(1.03); }
+    }
+    @keyframes float-drift {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-14px, -12px) scale(1.04); }
+    }
+
+    /* =========================================================================
+       3. FROSTED LIGHT-GLASSMORPHISM SURFACES & NAVIGATION
+       ========================================================================= */
+    .glass-nav {
+      background: rgba(241, 246, 243, 0.72);
+      backdrop-filter: blur(18px) saturate(145%);
+      -webkit-backdrop-filter: blur(18px) saturate(145%);
+      border-bottom: 1px solid rgba(23, 107, 112, 0.12);
+      box-shadow: 0 8px 28px -12px rgba(23, 107, 112, 0.10);
+    }
+
     .glass-panel {
-      background: rgba(15, 23, 42, 0.64);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.11);
-      box-shadow: 0 20px 44px -18px rgba(2, 6, 23, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.68) 0%, rgba(241, 246, 243, 0.62) 100%);
+      backdrop-filter: blur(16px) saturate(135%);
+      -webkit-backdrop-filter: blur(16px) saturate(135%);
+      border: 1px solid var(--glass-border-light);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.92),
+        inset 0 0 0 1px var(--glass-border-teal),
+        var(--glass-shadow);
     }
 
     .glass-subpanel {
-      background: rgba(255, 255, 255, 0.045);
+      background: rgba(255, 255, 255, 0.56);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(23, 107, 112, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
     }
 
-    /* Custom Scrollbar */
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .brand-lockup:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-scholarly {
+      background: var(--brand-teal);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 10px 24px -8px rgba(23, 107, 112, 0.45);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-scholarly:hover:not(:disabled) {
+      background: var(--brand-teal-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 14px 28px -8px rgba(23, 107, 112, 0.55);
+    }
+    .btn-scholarly:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    /* =========================================================================
+       4. CUSTOM SCROLLBAR & RANGE SLIDER
+       ========================================================================= */
     ::-webkit-scrollbar {
       width: 7px;
       height: 7px;
     }
     ::-webkit-scrollbar-track {
-      background: rgba(15, 23, 42, 0.35);
+      background: rgba(134, 183, 179, 0.14);
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb {
-      background: rgba(148, 163, 184, 0.35);
+      background: rgba(23, 107, 112, 0.28);
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: rgba(148, 163, 184, 0.55);
+      background: rgba(23, 107, 112, 0.48);
     }
 
-    /* Range Slider Styling */
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(23, 107, 112, 0.18);
       height: 6px;
       border-radius: 9999px;
       outline: none;
@@ -94,17 +241,19 @@
       width: 16px;
       height: 16px;
       border-radius: 9999px;
-      background: #22d3ee;
-      border: 2px solid #ecfeff;
+      background: #176B70;
+      border: 2px solid #F1F6F3;
       cursor: pointer;
-      box-shadow: 0 2px 8px rgba(6, 182, 212, 0.55);
+      box-shadow: 0 2px 8px rgba(23, 107, 112, 0.42);
       transition: transform 0.15s ease;
     }
     input[type="range"]::-webkit-slider-thumb:hover {
       transform: scale(1.12);
     }
 
-    /* Turnitin-style Document Highlighting */
+    /* =========================================================================
+       5. DOCUMENT HIGHLIGHTING & INTERACTIVE POPOVER
+       ========================================================================= */
     .exact-match {
       padding: 1px 3px;
       border-radius: 4px;
@@ -114,15 +263,15 @@
       -webkit-box-decoration-break: clone;
     }
     .exact-match:hover {
-      filter: brightness(0.95);
-      box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.2);
+      filter: brightness(0.96);
+      box-shadow: 0 0 0 2px rgba(23, 107, 112, 0.24);
     }
     .exact-match.dimmed {
       opacity: 0.22;
       filter: grayscale(0.65);
     }
     .exact-match.emphasized {
-      box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.35);
+      box-shadow: 0 0 0 2px rgba(23, 107, 112, 0.48);
     }
 
     .source-tag {
@@ -145,8 +294,8 @@
 
     /* Paraphrase / Patchwriting Highlight */
     .paraphrase-flag {
-      border-bottom: 2px dashed #d97706;
-      background-color: rgba(251, 191, 36, 0.16);
+      border-bottom: 2px dashed #B45309;
+      background-color: rgba(217, 119, 6, 0.14);
       padding: 1px 2px;
       border-radius: 3px;
       cursor: pointer;
@@ -155,7 +304,7 @@
       -webkit-box-decoration-break: clone;
     }
     .paraphrase-flag:hover {
-      background-color: rgba(251, 191, 36, 0.30);
+      background-color: rgba(217, 119, 6, 0.26);
     }
     .paraphrase-flag.dimmed {
       opacity: 0.25;
@@ -163,8 +312,8 @@
 
     /* Drag-over Active Highlight */
     .drop-active {
-      border-color: #22d3ee !important;
-      background-color: rgba(6, 182, 212, 0.14) !important;
+      border-color: #176B70 !important;
+      background-color: rgba(23, 107, 112, 0.09) !important;
     }
 
     /* Floating Interactive Inspection Popover */
@@ -176,89 +325,192 @@
       transform: translateY(6px);
       transition: opacity 0.14s ease, transform 0.14s ease;
       max-width: 400px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(23, 107, 112, 0.24);
+      box-shadow: 0 20px 40px -12px rgba(32, 55, 53, 0.22), 0 4px 12px rgba(23, 107, 112, 0.10);
     }
     #matchPopover.visible {
       opacity: 1;
       transform: translateY(0);
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ambient-orb {
+        animation: none;
+      }
+    }
   </style>
 </head>
-<body class="font-sans antialiased selection:bg-cyan-500/35 selection:text-white">
+<body class="font-sans antialiased selection:bg-[#86B7B3]/40 selection:text-[#203735]">
+
+  <!-- =========================================================================
+       0. FIXED SUBTLE FLOATING AMBIENT ORBS (Reading-Focused Backdrop)
+       ========================================================================= -->
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="ambient-orb orb-sage"></div>
+    <div class="ambient-orb orb-mint"></div>
+    <div class="ambient-orb orb-teal"></div>
+  </div>
 
   <!-- Toast Notification Container (Replaces alert/confirm) -->
-  <div id="toastContainer" class="fixed top-4 right-4 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+  <div id="toastContainer" class="fixed top-20 right-4 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
   <!-- Floating Interactive Match / Paraphrase Inspection Popover -->
-  <div id="matchPopover" class="glass-panel rounded-xl p-3.5 text-xs text-slate-100 shadow-2xl border border-white/20"></div>
+  <div id="matchPopover" class="rounded-xl p-3.5 text-xs text-[#203735]"></div>
+
+  <!-- =========================================================================
+       1. STREAMLINED FROSTED-GLASS ACADESTIAN TOP NAVBAR (Matches Switchback)
+       ========================================================================= -->
+  <nav class="glass-nav sticky top-0 z-40" aria-label="Acadestian Navigation">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Left: Horizontal Acadestian Logo Lockup + Tagline -->
+      <a href="index.html" class="brand-lockup focus:outline-none" aria-label="Acadestian Home">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 120 108"
+          height="28"
+          class="block h-7 w-auto shrink-0"
+          fill="#176B70"
+          role="img"
+          aria-label="Acadestian Intellectual Ascent Monogram"
+        >
+          <!-- Part 1 — Sweeping Right Pillar (Progress) -->
+          <path d="M 42 37 C 48 21, 56 5, 68 5 C 76 5, 81 12, 85 21 L 112 88 C 115 95, 111 103, 101 104 C 91 105, 85 98, 82 90 L 61 34 C 58 26, 52 24, 42 37 Z" />
+          <!-- Part 2 — Middle Curved Wedge (Discovery) -->
+          <path d="M 15 76 C 26 59, 44 45, 57 46 C 62 46, 64 51, 66 56 C 68 61, 66 64, 61 63 C 46 61, 31 63, 15 76 Z" />
+          <!-- Part 3 — Bottom Curved Wedge (Knowledge) -->
+          <path d="M 3 102 C 19 85, 45 74, 65 75 C 71 75, 73 80, 75 87 C 77 93, 75 97, 68 96 C 46 94, 24 94, 3 102 Z" />
+        </svg>
+        <div class="flex items-baseline gap-2.5">
+          <span class="font-serif-editorial text-[1.35rem] font-semibold tracking-tight text-[#203735]">
+            Acadestian
+          </span>
+          <span class="hidden sm:inline-block text-xs text-[#5A7572] font-medium">
+            Focus made effortless.
+          </span>
+        </div>
+      </a>
+
+      <!-- Right: Cross-App Link (Switchback) + All Apps Pill -->
+      <div class="flex items-center gap-4 sm:gap-5">
+        <a href="Switchback.html"
+          class="text-xs sm:text-sm font-medium text-[#486361] hover:text-[#176B70] transition-colors">
+          Switchback
+        </a>
+        <a href="index.html#apps"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-[#176B70] bg-white/70 hover:bg-white border border-[#86B7B3]/55 shadow-sm transition">
+          <span>All Apps</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </nav>
 
   <!-- Main Application Wrapper -->
-  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 flex flex-col gap-6">
+  <div class="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex flex-col gap-6">
 
-    <!-- 1. HEADER & CONTROLS -->
-    <header class="glass-panel rounded-2xl px-5 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+    <!-- =======================================================================
+         2. COMPACT SWITCHBACK-STYLE TRACE TOOLBAR HEADER
+         ======================================================================= -->
+    <header class="glass-panel rounded-[22px] px-5 py-4 sm:px-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <!-- Left: Compact Trace Fingerprint Lockup -->
       <div class="flex items-center gap-3.5">
-        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-indigo-500/30 shrink-0">
-          <!-- Academic Shield SVG -->
-          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+        <div class="w-11 h-11 rounded-2xl bg-[#176B70] flex items-center justify-center shadow-md shadow-[#176B70]/25 shrink-0 border border-white/25" aria-hidden="true">
+          <!-- Trace Fingerprint SVG Icon -->
+          <svg class="w-6 h-6 text-[#F1F6F3]" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4" />
+            <path d="M14 13.12c0 2.38 0 6.38-1 8.88" />
+            <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02" />
+            <path d="M2 12a10 10 0 0 1 18-6" />
+            <path d="M2 16h.01" />
+            <path d="M21.8 16c.2-2 .131-5.354 0-6" />
+            <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2" />
+            <path d="M8.65 22c.21-.66.45-1.32.57-2" />
+            <path d="M9 6.8a6 6 0 0 1 9 5.2v2" />
           </svg>
         </div>
         <div>
           <div class="flex items-center gap-2.5 flex-wrap">
-            <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">RRL Similarity Checker</h1>
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-cyan-500/15 text-cyan-200 border border-cyan-400/25">
-              <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
-              Hybrid Local + OpenAlex
+            <h1 class="font-serif-editorial text-xl sm:text-2xl font-bold tracking-tight text-[#203735] leading-none">
+              Trace
+            </h1>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-[#176B70]/10 text-[#176B70] border border-[#176B70]/20">
+              PRE-SCREENING
             </span>
           </div>
-          <p class="text-xs sm:text-sm text-slate-300/85 mt-0.5">
-            Local Draft Scanner &amp; OpenAlex RRL Auto-Ingest
+          <p class="text-xs text-[#5A7572] font-medium mt-1">
+            Privacy-First Academic Similarity &amp; Paraphrase Pre-Screener
           </p>
         </div>
       </div>
 
-      <!-- Header Actions -->
-      <div class="flex flex-wrap items-center gap-2.5">
+      <!-- Right: Minimal Pill-Shaped Action Controls -->
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
         <button id="loadSampleBtn" type="button"
-          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-amber-400/15 hover:bg-amber-400/25 text-amber-200 border border-amber-400/30 transition cursor-pointer">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold bg-white/80 hover:bg-white text-[#203735] border border-[#86B7B3]/55 shadow-sm transition cursor-pointer">
+          <svg class="w-3.5 h-3.5 text-[#176B70]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
           </svg>
-          Load Sample Research Data
+          Load Sample
+        </button>
+
+        <label for="draftFileInput"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold bg-white/80 hover:bg-white text-[#203735] border border-[#86B7B3]/55 shadow-sm transition cursor-pointer">
+          <svg class="w-3.5 h-3.5 text-[#176B70]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+          </svg>
+          Upload Draft
+        </label>
+
+        <button id="headerSettingsBtn" type="button"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold bg-white/80 hover:bg-white text-[#203735] border border-[#86B7B3]/55 shadow-sm transition cursor-pointer">
+          <svg class="w-3.5 h-3.5 text-[#176B70]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" />
+          </svg>
+          Scan Settings
         </button>
 
         <button id="headerExportBtn" type="button" disabled
-          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-500/20 hover:bg-emerald-500/30 disabled:opacity-40 disabled:cursor-not-allowed text-emerald-200 border border-emerald-400/35 transition cursor-pointer">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          class="btn-scholarly inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold disabled:opacity-45 disabled:cursor-not-allowed disabled:shadow-none cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
           </svg>
-          Export HTML Report
+          Export Report
         </button>
       </div>
     </header>
 
-    <!-- MAIN INPUT WORKSPACE (2-Column Grid) -->
+    <!-- =======================================================================
+         3. MAIN INPUT WORKSPACE (2-Column Grid)
+         ======================================================================= -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-      <!-- 2. RRL LIBRARY PANEL (Left 6 Cols: Two Tabs + Unified Library List) -->
+      <!-- LEFT COLUMN (6 Cols): Reference Library & Literature Discovery -->
       <div class="lg:col-span-6 glass-panel rounded-2xl p-5 flex flex-col gap-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-base font-semibold text-white flex items-center gap-2">
-              <span class="w-6 h-6 rounded-lg bg-indigo-500/25 text-indigo-300 border border-indigo-400/30 flex items-center justify-center text-xs font-bold">1</span>
-              RRL Library &amp; Discovery
+            <h2 class="font-serif-editorial text-lg font-bold text-[#203735] flex items-center gap-2">
+              <span class="font-sans w-6 h-6 rounded-lg bg-[#176B70] text-white flex items-center justify-center text-xs font-bold shadow-sm">1</span>
+              Reference Library &amp; Discovery
             </h2>
-            <p class="text-xs text-slate-400 mt-0.5">Search OpenAlex studies directly or ingest local PDF/TXT files</p>
+            <p class="text-xs text-[#5A7572] mt-0.5">Search OpenAlex studies directly or ingest local PDF/TXT files</p>
           </div>
 
           <!-- Two-Tab Switcher -->
-          <div class="inline-flex rounded-xl p-1 bg-slate-950/60 border border-white/10">
+          <div class="inline-flex rounded-xl p-1 bg-[#203735]/[0.06] border border-[#86B7B3]/35">
             <button id="tabBtnOpenAlex" type="button"
-              class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-indigo-500 text-white shadow">
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-[#176B70] text-white shadow-sm">
               Search OpenAlex
             </button>
             <button id="tabBtnLocal" type="button"
-              class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-300 hover:text-white">
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer text-[#486361] hover:text-[#203735]">
               Local Files &amp; Folder
             </button>
           </div>
@@ -270,15 +522,15 @@
           <!-- Search Bar -->
           <div class="flex gap-2">
             <div class="relative flex-1">
-              <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <svg class="w-4 h-4 text-[#5A7572] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
               </svg>
               <input id="oaSearchInput" type="text"
                 placeholder="Search OpenAlex (e.g., blended learning Philippines higher education)..."
-                class="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-slate-950/65 border border-white/15 focus:border-cyan-400/70 focus:ring-2 focus:ring-cyan-500/20 outline-none text-xs sm:text-sm text-white placeholder:text-slate-500 transition" />
+                class="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-white/80 border border-[#86B7B3]/55 focus:border-[#176B70] focus:ring-2 focus:ring-[#176B70]/15 outline-none text-xs sm:text-sm text-[#203735] placeholder:text-[#5A7572]/75 transition" />
             </div>
             <button id="oaSearchBtn" type="button"
-              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-indigo-500 to-cyan-500 hover:from-indigo-400 hover:to-cyan-400 text-white shadow-md shadow-indigo-500/25 transition shrink-0 cursor-pointer flex items-center gap-1.5">
+              class="btn-scholarly px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold shrink-0 cursor-pointer flex items-center gap-1.5">
               <span>Search</span>
             </button>
           </div>
@@ -287,9 +539,9 @@
           <div class="glass-subpanel rounded-xl p-3 flex flex-col gap-2.5">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div class="flex items-center gap-2">
-                <label for="oaYearFilter" class="text-[11px] font-medium text-slate-400 shrink-0">Years:</label>
+                <label for="oaYearFilter" class="text-[11px] font-semibold text-[#5A7572] shrink-0">Years:</label>
                 <select id="oaYearFilter"
-                  class="w-full rounded-lg bg-slate-900/90 border border-white/15 px-2.5 py-1.5 text-xs text-slate-100 outline-none focus:border-cyan-400/60">
+                  class="w-full rounded-lg bg-white/85 border border-[#86B7B3]/50 px-2.5 py-1.5 text-xs text-[#203735] outline-none focus:border-[#176B70]">
                   <option value="">All Years</option>
                   <option value="2019" selected>2020–Present</option>
                   <option value="2021">2022–Present</option>
@@ -297,9 +549,9 @@
                 </select>
               </div>
               <div class="flex items-center gap-2">
-                <label for="oaSortFilter" class="text-[11px] font-medium text-slate-400 shrink-0">Sort:</label>
+                <label for="oaSortFilter" class="text-[11px] font-semibold text-[#5A7572] shrink-0">Sort:</label>
                 <select id="oaSortFilter"
-                  class="w-full rounded-lg bg-slate-900/90 border border-white/15 px-2.5 py-1.5 text-xs text-slate-100 outline-none focus:border-cyan-400/60">
+                  class="w-full rounded-lg bg-white/85 border border-[#86B7B3]/50 px-2.5 py-1.5 text-xs text-[#203735] outline-none focus:border-[#176B70]">
                   <option value="">Relevance</option>
                   <option value="cited_by_count:desc">Most Cited</option>
                   <option value="publication_year:desc">Most Recent</option>
@@ -307,21 +559,21 @@
               </div>
             </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-white/10">
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#176B70]/10">
               <div class="flex flex-wrap items-center gap-4">
-                <label class="inline-flex items-center gap-1.5 text-xs text-slate-200 cursor-pointer">
-                  <input id="oaHasAbstractCheck" type="checkbox" checked class="w-3.5 h-3.5 rounded accent-cyan-400 cursor-pointer" />
+                <label class="inline-flex items-center gap-1.5 text-xs text-[#203735] font-medium cursor-pointer">
+                  <input id="oaHasAbstractCheck" type="checkbox" checked class="w-3.5 h-3.5 rounded accent-[#176B70] cursor-pointer" />
                   <span>Has Abstract Only</span>
                 </label>
-                <label class="inline-flex items-center gap-1.5 text-xs text-slate-200 cursor-pointer">
-                  <input id="oaOpenAccessCheck" type="checkbox" class="w-3.5 h-3.5 rounded accent-cyan-400 cursor-pointer" />
+                <label class="inline-flex items-center gap-1.5 text-xs text-[#203735] font-medium cursor-pointer">
+                  <input id="oaOpenAccessCheck" type="checkbox" class="w-3.5 h-3.5 rounded accent-[#176B70] cursor-pointer" />
                   <span>Open Access Only</span>
                 </label>
               </div>
 
               <!-- Collapsible API Key Toggle -->
               <button id="toggleApiKeyBtn" type="button"
-                class="inline-flex items-center gap-1 text-[11px] font-medium text-cyan-300 hover:text-cyan-200 transition cursor-pointer">
+                class="inline-flex items-center gap-1 text-[11px] font-semibold text-[#176B70] hover:text-[#12565A] transition cursor-pointer">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z" />
                 </svg>
@@ -330,22 +582,22 @@
             </div>
 
             <!-- Collapsible API Key Drawer -->
-            <div id="apiKeyDrawer" class="hidden pt-2.5 mt-1 border-t border-white/10 flex flex-col gap-2">
+            <div id="apiKeyDrawer" class="hidden pt-2.5 mt-1 border-t border-[#176B70]/10 flex flex-col gap-2">
               <div class="flex gap-2">
                 <input id="oaApiKeyInput" type="password" placeholder="Paste OpenAlex API key..."
-                  class="flex-1 rounded-lg bg-slate-950/70 border border-white/15 px-3 py-1.5 text-xs text-slate-100 placeholder:text-slate-500 outline-none focus:border-cyan-400/70" />
+                  class="flex-1 rounded-lg bg-white/85 border border-[#86B7B3]/50 px-3 py-1.5 text-xs text-[#203735] placeholder:text-[#5A7572]/75 outline-none focus:border-[#176B70]" />
                 <button id="saveApiKeyBtn" type="button"
-                  class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 border border-cyan-400/30 transition cursor-pointer">
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#176B70]/12 hover:bg-[#176B70]/20 text-[#176B70] border border-[#176B70]/25 transition cursor-pointer">
                   Save
                 </button>
                 <button id="clearApiKeyBtn" type="button"
-                  class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-rose-300 hover:bg-rose-500/10 transition cursor-pointer">
+                  class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-[#5A7572] hover:text-[#9F2C52] hover:bg-[#9F2C52]/10 transition cursor-pointer">
                   Clear
                 </button>
               </div>
-              <p class="text-[11px] text-slate-400 leading-relaxed">
+              <p class="text-[11px] text-[#5A7572] leading-relaxed">
                 Basic keyless searches work out of the box; add a free key from
-                <a href="https://openalex.org/settings/api" target="_blank" rel="noopener noreferrer" class="text-cyan-300 underline hover:text-cyan-200">openalex.org/settings/api</a>
+                <a href="https://openalex.org/settings/api" target="_blank" rel="noopener noreferrer" class="text-[#176B70] underline font-medium hover:text-[#12565A]">openalex.org/settings/api</a>
                 for higher daily limits.
               </p>
             </div>
@@ -355,21 +607,21 @@
           <div id="oaStatusBanner" class="hidden rounded-xl p-3 text-xs border"></div>
 
           <!-- Bulk Action Bar (Visible when search results exist) -->
-          <div id="oaBulkBar" class="hidden items-center justify-between gap-2 px-3 py-2 rounded-xl bg-indigo-500/15 border border-indigo-400/25">
-            <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-200 cursor-pointer">
-              <input id="oaSelectAllCheck" type="checkbox" class="w-4 h-4 rounded accent-cyan-400 cursor-pointer" />
+          <div id="oaBulkBar" class="hidden items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#176B70]/10 border border-[#176B70]/20">
+            <label class="inline-flex items-center gap-2 text-xs font-semibold text-[#203735] cursor-pointer">
+              <input id="oaSelectAllCheck" type="checkbox" class="w-4 h-4 rounded accent-[#176B70] cursor-pointer" />
               <span>Select All (<span id="oaResultCountLabel">0</span>)</span>
             </label>
             <button id="oaIngestSelectedBtn" type="button" disabled
-              class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500 hover:bg-cyan-400 disabled:opacity-40 disabled:cursor-not-allowed text-slate-950 transition cursor-pointer">
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#176B70] hover:bg-[#12565A] disabled:opacity-40 disabled:cursor-not-allowed text-white transition cursor-pointer">
               Ingest Selected (0)
             </button>
           </div>
 
           <!-- OpenAlex Results Container -->
           <div id="oaResultsList" class="flex flex-col gap-2.5 max-h-[340px] overflow-y-auto pr-1">
-            <div class="rounded-xl border border-white/10 bg-white/[0.02] p-5 text-center text-xs text-slate-400">
-              Enter a research topic above and press <strong class="text-slate-200">Enter</strong> or click <strong class="text-cyan-300">Search</strong> to fetch peer-reviewed abstracts from OpenAlex.
+            <div class="rounded-xl border border-[#86B7B3]/40 bg-white/45 p-5 text-center text-xs text-[#5A7572]">
+              Enter a research topic above and press <strong class="text-[#203735]">Enter</strong> or click <strong class="text-[#176B70]">Search</strong> to fetch peer-reviewed abstracts from OpenAlex.
             </div>
           </div>
         </div>
@@ -377,30 +629,30 @@
         <!-- TAB 2: LOCAL FILES & FOLDER -->
         <div id="tabPanelLocal" class="hidden flex-col gap-3.5">
           <div id="rrlDropZone"
-            class="border-2 border-dashed border-white/15 hover:border-cyan-400/50 rounded-xl p-6 text-center transition bg-white/[0.02] flex flex-col items-center justify-center gap-3">
-            <div class="w-11 h-11 rounded-full bg-indigo-500/15 border border-indigo-400/25 flex items-center justify-center text-cyan-300">
+            class="border-2 border-dashed border-[#86B7B3]/70 hover:border-[#176B70] rounded-xl p-6 text-center transition bg-white/45 flex flex-col items-center justify-center gap-3">
+            <div class="w-11 h-11 rounded-full bg-[#176B70]/10 border border-[#176B70]/20 flex items-center justify-center text-[#176B70]">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
               </svg>
             </div>
             <div>
-              <p class="text-sm font-medium text-slate-200">Drag &amp; drop local RRL PDFs or TXT files</p>
-              <p class="text-xs text-slate-400 mt-0.5">Extracted 100% offline inside your browser using PDF.js</p>
+              <p class="text-sm font-semibold text-[#203735]">Drag &amp; drop local reference PDFs or TXT files</p>
+              <p class="text-xs text-[#5A7572] mt-0.5">Extracted 100% locally inside your browser using PDF.js</p>
             </div>
 
             <div class="flex flex-wrap items-center justify-center gap-2.5 mt-1">
               <label for="rrlFileInput"
-                class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-500 hover:bg-indigo-400 text-white shadow-md shadow-indigo-500/25 transition cursor-pointer">
+                class="btn-scholarly px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer">
                 Browse PDF / TXT
               </label>
               <input id="rrlFileInput" type="file" multiple accept=".pdf,.txt" class="hidden" />
 
               <label for="rrlFolderInput"
-                class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/15 text-slate-100 border border-white/15 transition cursor-pointer inline-flex items-center gap-1.5">
-                <svg class="w-3.5 h-3.5 text-cyan-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/80 hover:bg-white text-[#203735] border border-[#86B7B3]/60 transition cursor-pointer inline-flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5 text-[#176B70]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 014.5 9.75h15A2.25 2.25 0 0121.75 12v.75m-8.69-6.44l-2.12-2.12a1.5 1.5 0 00-1.061-.44H4.5A2.25 2.25 0 002.25 6v12a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9a2.25 2.25 0 00-2.25-2.25h-5.379a1.5 1.5 0 01-1.06-.44z" />
                 </svg>
-                Select RRL Folder
+                Select Reference Folder
               </label>
               <input id="rrlFolderInput" type="file" webkitdirectory directory multiple class="hidden" />
             </div>
@@ -409,53 +661,53 @@
           <!-- Real-Time PDF Extraction Progress Bar -->
           <div id="rrlProgressWrap" class="hidden glass-subpanel rounded-xl p-3">
             <div class="flex items-center justify-between text-xs mb-1.5">
-              <span id="rrlProgressText" class="text-cyan-200 font-medium truncate">Extracting PDF text...</span>
-              <span id="rrlProgressPct" class="text-slate-300 font-mono">0%</span>
+              <span id="rrlProgressText" class="text-[#176B70] font-semibold truncate">Extracting PDF text...</span>
+              <span id="rrlProgressPct" class="text-[#486361] font-mono font-semibold">0%</span>
             </div>
-            <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
-              <div id="rrlProgressBar" class="h-full bg-gradient-to-r from-indigo-500 to-cyan-400 rounded-full transition-all duration-200" style="width: 0%"></div>
+            <div class="w-full h-1.5 rounded-full bg-[#86B7B3]/30 overflow-hidden">
+              <div id="rrlProgressBar" class="h-full bg-[#176B70] rounded-full transition-all duration-200" style="width: 0%"></div>
             </div>
           </div>
         </div>
 
-        <!-- UNIFIED ACTIVE RRL LIBRARY LIST -->
-        <div class="pt-3 border-t border-white/10 flex flex-col gap-2.5">
+        <!-- UNIFIED ACTIVE REFERENCE LIBRARY LIST -->
+        <div class="pt-3 border-t border-[#176B70]/12 flex flex-col gap-2.5">
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2">
-              <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-300">Active RRL Library</h3>
-              <span id="rrlCountBadge" class="px-2 py-0.5 rounded-full text-[11px] font-mono font-bold bg-indigo-500/25 text-indigo-200 border border-indigo-400/30">0</span>
-              <span id="rrlTotalWordsLabel" class="text-[11px] text-slate-400">0 words</span>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-[#486361]">Active Reference Library</h3>
+              <span id="rrlCountBadge" class="px-2 py-0.5 rounded-full text-[11px] font-mono font-bold bg-[#176B70]/12 text-[#176B70] border border-[#176B70]/20">0</span>
+              <span id="rrlTotalWordsLabel" class="text-[11px] text-[#5A7572]">0 words</span>
             </div>
             <button id="clearRrlBtn" type="button"
-              class="hidden text-xs font-medium text-rose-300 hover:text-rose-200 px-2.5 py-1 rounded-lg hover:bg-rose-500/15 transition cursor-pointer">
+              class="hidden text-xs font-semibold text-[#9F2C52] hover:bg-[#9F2C52]/10 px-2.5 py-1 rounded-lg transition cursor-pointer">
               Clear Library
             </button>
           </div>
 
           <div id="rrlLibraryList" class="flex flex-col gap-2 max-h-56 overflow-y-auto pr-1">
-            <div class="rounded-xl border border-white/5 bg-white/[0.02] p-3.5 text-center text-xs text-slate-400">
-              Your active RRL library is empty. Add studies from OpenAlex, upload local files, or click <span class="text-amber-300 font-medium">Load Sample Research Data</span>.
+            <div class="rounded-xl border border-[#86B7B3]/35 bg-white/40 p-3.5 text-center text-xs text-[#5A7572]">
+              Your active reference library is empty. Add studies from OpenAlex, upload local files, or click <span class="text-[#176B70] font-semibold">Load Sample Research Data</span>.
             </div>
           </div>
         </div>
       </div>
 
-      <!-- 3. RESEARCH DRAFT INPUT PANEL (Right 6 Cols) -->
+      <!-- RIGHT COLUMN (6 Cols): Manuscript Input & Scan Controls -->
       <div class="lg:col-span-6 glass-panel rounded-2xl p-5 flex flex-col gap-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-base font-semibold text-white flex items-center gap-2">
-              <span class="w-6 h-6 rounded-lg bg-cyan-500/25 text-cyan-300 border border-cyan-400/30 flex items-center justify-center text-xs font-bold">2</span>
-              Research Draft Input
+            <h2 class="font-serif-editorial text-lg font-bold text-[#203735] flex items-center gap-2">
+              <span class="font-sans w-6 h-6 rounded-lg bg-[#176B70] text-white flex items-center justify-center text-xs font-bold shadow-sm">2</span>
+              Research Manuscript Input
             </h2>
-            <p class="text-xs text-slate-400 mt-0.5">Paste your draft or upload a .docx, .pdf, or .txt manuscript</p>
+            <p class="text-xs text-[#5A7572] mt-0.5">Paste your draft or upload a .docx, .pdf, or .txt manuscript</p>
           </div>
 
-          <!-- Upload Buttons & Live Word Count -->
+          <!-- Upload Buttons & Clear -->
           <div class="flex flex-wrap items-center gap-2">
             <label for="draftFileInput"
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/15 text-slate-100 border border-white/15 transition cursor-pointer">
-              <svg class="w-3.5 h-3.5 text-cyan-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/80 hover:bg-white text-[#203735] border border-[#86B7B3]/60 transition cursor-pointer">
+              <svg class="w-3.5 h-3.5 text-[#176B70]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m6.75 12l-3-3m0 0l-3 3m3-3v6m-1.5-15H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
               </svg>
               Upload .docx / .pdf / .txt
@@ -463,7 +715,7 @@
             <input id="draftFileInput" type="file" accept=".docx,.pdf,.txt" class="hidden" />
 
             <button id="clearDraftBtn" type="button"
-              class="px-2.5 py-1.5 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-white/10 transition cursor-pointer">
+              class="px-2.5 py-1.5 rounded-xl text-xs font-medium text-[#5A7572] hover:text-[#203735] hover:bg-white/70 transition cursor-pointer">
               Clear
             </button>
           </div>
@@ -472,40 +724,40 @@
         <!-- Draft Textarea with Drag-and-Drop -->
         <div id="draftDropZone" class="flex flex-col">
           <textarea id="draftTextarea" rows="13"
-            placeholder="Paste your research manuscript, Chapter 2 RRL synthesis, or abstract draft here...&#10;&#10;You can also drag and drop a .docx, .pdf, or .txt file directly into this box."
-            class="w-full min-h-[290px] rounded-xl bg-slate-950/60 border border-white/10 focus:border-cyan-400/70 focus:ring-2 focus:ring-cyan-500/20 outline-none p-4 text-sm text-slate-100 placeholder:text-slate-500 leading-relaxed resize-y transition"></textarea>
+            placeholder="Paste your research manuscript, Chapter 2 literature synthesis, or abstract draft here...&#10;&#10;You can also drag and drop a .docx, .pdf, or .txt file directly into this box."
+            class="w-full min-h-[290px] rounded-xl bg-white/80 border border-[#86B7B3]/55 focus:border-[#176B70] focus:ring-2 focus:ring-[#176B70]/15 outline-none p-4 text-sm text-[#203735] placeholder:text-[#5A7572]/70 leading-relaxed resize-y transition"></textarea>
           <div class="flex items-center justify-between mt-2 text-xs">
-            <span id="draftFileBadge" class="text-slate-400 truncate max-w-[65%]">Direct text input</span>
-            <span id="draftWordCounter" class="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/10 font-mono text-cyan-200 font-semibold">0 words</span>
+            <span id="draftFileBadge" class="text-[#5A7572] truncate max-w-[65%]">Direct text input</span>
+            <span id="draftWordCounter" class="px-2.5 py-0.5 rounded-full bg-[#176B70]/10 border border-[#176B70]/20 font-mono text-[#176B70] font-semibold">0 words</span>
           </div>
         </div>
 
         <!-- Collapsible Scan Settings -->
         <div class="glass-subpanel rounded-xl overflow-hidden">
           <button id="toggleSettingsBtn" type="button"
-            class="w-full px-4 py-3 flex items-center justify-between text-xs font-semibold text-slate-200 hover:bg-white/[0.04] transition cursor-pointer">
+            class="w-full px-4 py-3 flex items-center justify-between text-xs font-semibold text-[#203735] hover:bg-white/50 transition cursor-pointer">
             <span class="flex items-center gap-2">
-              <svg class="w-4 h-4 text-indigo-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <svg class="w-4 h-4 text-[#176B70]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" />
               </svg>
               Scan Settings
-              <span id="settingsSummaryPill" class="font-normal text-[11px] text-slate-400">(6-word shingle &bull; 45% paraphrase)</span>
+              <span id="settingsSummaryPill" class="font-normal text-[11px] text-[#5A7572]">(6-word shingle &bull; 45% paraphrase)</span>
             </span>
-            <svg id="settingsChevron" class="w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg id="settingsChevron" class="w-4 h-4 text-[#5A7572] transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
             </svg>
           </button>
 
-          <div id="scanSettingsBody" class="hidden px-4 pb-4 pt-2 border-t border-white/10 flex flex-col gap-4">
+          <div id="scanSettingsBody" class="hidden px-4 pb-4 pt-2 border-t border-[#176B70]/12 flex flex-col gap-4">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <!-- Shingle Size Slider -->
               <div>
                 <div class="flex items-center justify-between mb-1.5">
-                  <label for="shingleSizeSlider" class="text-xs font-medium text-slate-200">Shingle Size (Exact Match)</label>
-                  <span id="shingleSizeValue" class="px-2 py-0.5 rounded bg-indigo-500/25 text-indigo-200 text-xs font-mono font-bold">6 words</span>
+                  <label for="shingleSizeSlider" class="text-xs font-semibold text-[#203735]">Shingle Size (Exact Match)</label>
+                  <span id="shingleSizeValue" class="px-2 py-0.5 rounded bg-[#176B70]/12 text-[#176B70] text-xs font-mono font-bold">6 words</span>
                 </div>
                 <input id="shingleSizeSlider" type="range" min="4" max="8" step="1" value="6" class="w-full" />
-                <div class="flex justify-between text-[10px] text-slate-400 mt-1">
+                <div class="flex justify-between text-[10px] text-[#5A7572] mt-1">
                   <span>4 (Strict)</span>
                   <span>6 (Default)</span>
                   <span>8 (Relaxed)</span>
@@ -515,11 +767,11 @@
               <!-- Paraphrase Sensitivity Slider -->
               <div>
                 <div class="flex items-center justify-between mb-1.5">
-                  <label for="paraphraseThresholdSlider" class="text-xs font-medium text-slate-200">Paraphrase Sensitivity</label>
-                  <span id="paraphraseThresholdValue" class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-200 text-xs font-mono font-bold">45%</span>
+                  <label for="paraphraseThresholdSlider" class="text-xs font-semibold text-[#203735]">Paraphrase Sensitivity</label>
+                  <span id="paraphraseThresholdValue" class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-800 text-xs font-mono font-bold">45%</span>
                 </div>
                 <input id="paraphraseThresholdSlider" type="range" min="35" max="75" step="5" value="45" class="w-full" />
-                <div class="flex justify-between text-[10px] text-slate-400 mt-1">
+                <div class="flex justify-between text-[10px] text-[#5A7572] mt-1">
                   <span>35% (Sensitive)</span>
                   <span>45% (Default)</span>
                   <span>75%</span>
@@ -528,17 +780,17 @@
             </div>
 
             <!-- Filter Checkboxes -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 border-t border-white/10">
-              <label class="inline-flex items-center gap-2 text-xs text-slate-200 cursor-pointer">
-                <input id="excludeQuotesToggle" type="checkbox" checked class="w-4 h-4 rounded accent-cyan-400 cursor-pointer" />
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 border-t border-[#176B70]/10">
+              <label class="inline-flex items-center gap-2 text-xs font-medium text-[#203735] cursor-pointer">
+                <input id="excludeQuotesToggle" type="checkbox" checked class="w-4 h-4 rounded accent-[#176B70] cursor-pointer" />
                 <span>Ignore Quoted Text</span>
               </label>
-              <label class="inline-flex items-center gap-2 text-xs text-slate-200 cursor-pointer">
-                <input id="excludeRefsToggle" type="checkbox" checked class="w-4 h-4 rounded accent-cyan-400 cursor-pointer" />
+              <label class="inline-flex items-center gap-2 text-xs font-medium text-[#203735] cursor-pointer">
+                <input id="excludeRefsToggle" type="checkbox" checked class="w-4 h-4 rounded accent-[#176B70] cursor-pointer" />
                 <span>Auto-Exclude References</span>
               </label>
-              <label class="inline-flex items-center gap-2 text-xs text-slate-200 cursor-pointer">
-                <input id="paraphraseToggle" type="checkbox" checked class="w-4 h-4 rounded accent-amber-400 cursor-pointer" />
+              <label class="inline-flex items-center gap-2 text-xs font-medium text-[#203735] cursor-pointer">
+                <input id="paraphraseToggle" type="checkbox" checked class="w-4 h-4 rounded accent-[#B45309] cursor-pointer" />
                 <span>Detect Paraphrasing</span>
               </label>
             </div>
@@ -547,7 +799,7 @@
 
         <!-- Prominent Run Similarity Check Button -->
         <button id="runScanBtn" type="button"
-          class="w-full py-3.5 px-5 rounded-xl font-semibold text-sm sm:text-base text-white bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-500 hover:from-indigo-400 hover:via-violet-400 hover:to-cyan-400 shadow-lg shadow-indigo-500/30 active:scale-[0.99] transition flex items-center justify-center gap-2 cursor-pointer">
+          class="btn-scholarly w-full py-3.5 px-5 rounded-xl font-semibold text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
           </svg>
@@ -556,31 +808,33 @@
       </div>
     </section>
 
-    <!-- 4. INTERACTIVE TURNITIN-STYLE REPORT DASHBOARD -->
+    <!-- =======================================================================
+         4. INTERACTIVE SIMILARITY REPORT DASHBOARD
+         ======================================================================= -->
     <section id="reportSection" class="hidden flex flex-col gap-5">
 
       <!-- Report Toolbar -->
       <div class="glass-panel rounded-2xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-wrap items-center gap-3">
-          <h2 class="text-base font-bold text-white">Interactive Similarity Report</h2>
-          <span id="activeFilterPill" class="hidden items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-indigo-500/25 text-indigo-200 border border-indigo-400/35">
+          <h2 class="font-serif-editorial text-lg font-bold text-[#203735]">Interactive Similarity Report</h2>
+          <span id="activeFilterPill" class="hidden items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#176B70]/12 text-[#176B70] border border-[#176B70]/25">
             <span id="activeFilterText">Filtered</span>
-            <button id="clearSourceFilterBtn" type="button" class="hover:text-white font-bold ml-1 cursor-pointer">&times;</button>
+            <button id="clearSourceFilterBtn" type="button" class="hover:text-[#203735] font-bold ml-1 cursor-pointer">&times;</button>
           </span>
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5">
           <!-- Light / Dark Paper Toggle -->
           <button id="paperThemeBtn" type="button"
-            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/15 text-slate-100 border border-white/15 transition cursor-pointer">
-            <svg class="w-3.5 h-3.5 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/80 hover:bg-white text-[#203735] border border-[#86B7B3]/60 transition cursor-pointer">
+            <svg class="w-3.5 h-3.5 text-[#176B70]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
             </svg>
             <span id="paperThemeLabel">Dark Paper</span>
           </button>
 
           <button id="reportExportBtn" type="button"
-            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/35 transition cursor-pointer">
+            class="btn-scholarly inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
             </svg>
@@ -592,34 +846,34 @@
       <!-- Split-Pane Report Layout -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
-        <!-- Left Pane: Document Viewer (8 cols) -->
+        <!-- Left Pane: Lora Manuscript Document Viewer (8 cols) -->
         <div class="lg:col-span-8 glass-panel rounded-2xl p-4 sm:p-6">
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-white/10 text-xs text-slate-300">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-[#176B70]/12 text-xs text-[#486361]">
             <div class="flex flex-wrap items-center gap-4">
               <span class="inline-flex items-center gap-1.5">
-                <span class="w-3 h-3 rounded bg-rose-400/80 inline-block"></span>
+                <span class="w-3 h-3 rounded bg-[#176B70]/75 inline-block"></span>
                 Exact Match
               </span>
               <span class="inline-flex items-center gap-1.5">
-                <span class="w-4 h-3 rounded bg-amber-400/25 border-b-2 border-dashed border-amber-500 inline-block"></span>
+                <span class="w-4 h-3 rounded bg-amber-500/20 border-b-2 border-dashed border-amber-700 inline-block"></span>
                 Paraphrase / Patchwriting
               </span>
               <span class="inline-flex items-center gap-1.5">
-                <span class="w-3 h-3 rounded bg-slate-500/45 inline-block"></span>
+                <span class="w-3 h-3 rounded bg-[#86B7B3]/55 inline-block"></span>
                 Excluded (Quotes / References)
               </span>
             </div>
-            <span class="text-slate-400 text-[11px]">Hover or click any highlight to inspect source</span>
+            <span class="text-[#5A7572] text-[11px]">Hover or click any highlight to inspect source</span>
           </div>
 
           <article id="documentViewer"
-            class="bg-slate-50 text-slate-800 rounded-xl p-6 sm:p-9 shadow-inner font-serif text-[16px] sm:text-[17px] leading-[1.85] max-h-[780px] overflow-y-auto transition-colors duration-200">
+            class="bg-white/95 text-[#203735] border border-[#86B7B3]/35 rounded-xl p-6 sm:p-9 shadow-inner font-serif text-[16px] sm:text-[17px] leading-[1.88] max-h-[780px] overflow-y-auto transition-colors duration-200">
             <!-- Highlighted draft rendered dynamically -->
           </article>
         </div>
 
         <!-- Right Pane: Score Gauge, Metrics, Source Breakdown & Paraphrase Inspector (4 cols) -->
-        <aside class="lg:col-span-4 flex flex-col gap-5 lg:sticky lg:top-5">
+        <aside class="lg:col-span-4 flex flex-col gap-5 lg:sticky lg:top-20">
 
           <!-- Overall Similarity Gauge & Metrics -->
           <div class="glass-panel rounded-2xl p-5 flex flex-col gap-4">
@@ -627,40 +881,40 @@
               <!-- Circular SVG Score Gauge -->
               <div class="relative w-24 h-24 shrink-0">
                 <svg class="w-24 h-24 -rotate-90" viewBox="0 0 100 100">
-                  <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="9" />
-                  <circle id="scoreGaugeArc" cx="50" cy="50" r="42" fill="none" stroke="#10b981" stroke-width="9"
+                  <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(23, 107, 112, 0.14)" stroke-width="9" />
+                  <circle id="scoreGaugeArc" cx="50" cy="50" r="42" fill="none" stroke="#176B70" stroke-width="9"
                     stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="263.89"
                     class="transition-all duration-700 ease-out" />
                 </svg>
                 <div class="absolute inset-0 flex flex-col items-center justify-center">
-                  <span id="overallScoreText" class="text-2xl font-bold tracking-tight text-white">0%</span>
-                  <span class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Similarity</span>
+                  <span id="overallScoreText" class="text-2xl font-bold tracking-tight text-[#203735]">0%</span>
+                  <span class="text-[10px] uppercase tracking-wider text-[#5A7572] font-semibold">Similarity</span>
                 </div>
               </div>
 
               <div class="flex flex-col gap-1.5 min-w-0">
-                <span id="scoreStatusBadge" class="inline-flex self-start items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                <span id="scoreStatusBadge" class="inline-flex self-start items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#247A56]/15 text-[#1B5E42] border border-[#247A56]/30">
                   Acceptable (&le;15%)
                 </span>
-                <p id="scoreInterpretation" class="text-xs text-slate-300 leading-relaxed">
-                  Exact-match similarity against your active RRL library.
+                <p id="scoreInterpretation" class="text-xs text-[#486361] leading-relaxed">
+                  Exact-match similarity against your active reference library.
                 </p>
               </div>
             </div>
 
             <!-- 3 Key Metrics: Exact Match %, Paraphrase %, Total Words Scanned -->
-            <div class="grid grid-cols-3 gap-2.5 pt-3 border-t border-white/10">
+            <div class="grid grid-cols-3 gap-2.5 pt-3 border-t border-[#176B70]/12">
               <div class="glass-subpanel rounded-xl p-2.5 text-center">
-                <div id="metricExactPct" class="text-base font-bold text-cyan-300 font-mono">0%</div>
-                <div class="text-[10px] text-slate-400 mt-0.5">Exact Match</div>
+                <div id="metricExactPct" class="text-base font-bold text-[#176B70] font-mono">0%</div>
+                <div class="text-[10px] text-[#5A7572] font-medium mt-0.5">Exact Match</div>
               </div>
               <div class="glass-subpanel rounded-xl p-2.5 text-center">
-                <div id="metricParaphrasePct" class="text-base font-bold text-amber-300 font-mono">0%</div>
-                <div class="text-[10px] text-slate-400 mt-0.5">Paraphrase %</div>
+                <div id="metricParaphrasePct" class="text-base font-bold text-[#B45309] font-mono">0%</div>
+                <div class="text-[10px] text-[#5A7572] font-medium mt-0.5">Paraphrase %</div>
               </div>
               <div class="glass-subpanel rounded-xl p-2.5 text-center">
-                <div id="metricTotalWords" class="text-base font-bold text-white font-mono">0</div>
-                <div class="text-[10px] text-slate-400 mt-0.5">Words Scanned</div>
+                <div id="metricTotalWords" class="text-base font-bold text-[#203735] font-mono">0</div>
+                <div class="text-[10px] text-[#5A7572] font-medium mt-0.5">Words Scanned</div>
               </div>
             </div>
           </div>
@@ -668,8 +922,8 @@
           <!-- Numbered Source Breakdown List -->
           <div class="glass-panel rounded-2xl p-5 flex flex-col gap-3">
             <div class="flex items-center justify-between">
-              <h3 class="text-sm font-semibold text-white">Source Breakdown</h3>
-              <span class="text-[11px] text-slate-400">Click to filter</span>
+              <h3 class="font-serif-editorial text-base font-bold text-[#203735]">Source Breakdown</h3>
+              <span class="text-[11px] text-[#5A7572]">Click to filter</span>
             </div>
             <div id="sourceBreakdownList" class="flex flex-col gap-2 max-h-64 overflow-y-auto pr-1"></div>
           </div>
@@ -677,13 +931,13 @@
           <!-- Paraphrase / Patchwriting Inspector List -->
           <div class="glass-panel rounded-2xl p-5 flex flex-col gap-3">
             <div class="flex items-center justify-between">
-              <h3 class="text-sm font-semibold text-amber-200 flex items-center gap-1.5">
-                <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <h3 class="font-serif-editorial text-base font-bold text-[#92400E] flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-[#B45309]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
                 </svg>
                 Paraphrase Flags (<span id="paraphraseCountLabel">0</span>)
               </h3>
-              <span id="paraphraseThresholdBadge" class="text-[11px] text-slate-400">&ge;45% Jaccard</span>
+              <span id="paraphraseThresholdBadge" class="text-[11px] text-[#5A7572] font-medium">&ge;45% Jaccard</span>
             </div>
             <div id="paraphraseList" class="flex flex-col gap-2.5 max-h-72 overflow-y-auto pr-1"></div>
           </div>
@@ -692,13 +946,45 @@
       </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="text-center text-xs text-slate-400/75 py-2">
-      RRL Similarity Checker &bull; Local Draft Scanner &amp; OpenAlex RRL Auto-Ingest &bull; Pre-screening tool for academic manuscripts
+    <!-- =======================================================================
+         5. MATCHING FROSTED-GLASS ACADESTIAN FOOTER WITH SUBTLE PRE-SCREENING NOTE
+         ======================================================================= -->
+    <footer class="mt-2 pb-4">
+      <div class="glass-panel rounded-2xl px-6 py-5 sm:px-8 flex flex-col gap-3">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-3 text-center sm:text-left">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 120 108"
+              height="24"
+              class="block h-6 w-auto shrink-0"
+              fill="#176B70"
+              role="img"
+              aria-label="Acadestian Monogram"
+            >
+              <!-- Part 1 — Sweeping Right Pillar (Progress) -->
+              <path d="M 42 37 C 48 21, 56 5, 68 5 C 76 5, 81 12, 85 21 L 112 88 C 115 95, 111 103, 101 104 C 91 105, 85 98, 82 90 L 61 34 C 58 26, 52 24, 42 37 Z" />
+              <!-- Part 2 — Middle Curved Wedge (Discovery) -->
+              <path d="M 15 76 C 26 59, 44 45, 57 46 C 62 46, 64 51, 66 56 C 68 61, 66 64, 61 63 C 46 61, 31 63, 15 76 Z" />
+              <!-- Part 3 — Bottom Curved Wedge (Knowledge) -->
+              <path d="M 3 102 C 19 85, 45 74, 65 75 C 71 75, 73 80, 75 87 C 77 93, 75 97, 68 96 C 46 94, 24 94, 3 102 Z" />
+            </svg>
+            <p class="text-sm text-[#486361]">
+              <span class="font-serif-editorial font-semibold text-[#203735]">Acadestian</span> &mdash; Focus made effortless.
+            </p>
+          </div>
+          <div class="flex items-center text-xs sm:text-sm font-medium text-[#5A7572]">
+            <span>&copy; 2026 Acadestian</span>
+          </div>
+        </div>
+        <p class="text-[11px] text-[#5A7572]/90 text-center sm:text-left pt-2.5 border-t border-[#176B70]/10 leading-relaxed">
+          Pre-screening note: Trace evaluates manuscripts locally against your active reference library (OpenAlex studies and local files). Similarity percentages are intended for responsible draft refinement, do not replace institutional repositories such as Turnitin, and do not independently establish plagiarism.
+        </p>
+      </div>
     </footer>
   </div>
 
-  <!-- Application JavaScript -->
+  <!-- Application JavaScript (100% Preserved Engine, IDs & Event Listeners) -->
   <script>
     (() => {
       'use strict';
@@ -714,16 +1000,16 @@
 
       const LS_API_KEY = 'rrl_checker_openalex_api_key';
 
-      // Distinct Turnitin-style colors for matched RRL sources
+      // Muted Editorial Academic Palette (High-contrast on Porcelain & Deep Charcoal Teal)
       const SOURCE_PALETTE = [
-        { badge: '#e11d48', bgLight: 'rgba(244, 63, 94, 0.20)',  bgDark: 'rgba(244, 63, 94, 0.34)',  accent: '#fb7185' },
-        { badge: '#0284c7', bgLight: 'rgba(14, 165, 233, 0.20)', bgDark: 'rgba(14, 165, 233, 0.34)', accent: '#38bdf8' },
-        { badge: '#7c3aed', bgLight: 'rgba(139, 92, 246, 0.20)', bgDark: 'rgba(139, 92, 246, 0.34)', accent: '#a78bfa' },
-        { badge: '#059669', bgLight: 'rgba(16, 185, 129, 0.20)', bgDark: 'rgba(16, 185, 129, 0.34)', accent: '#34d399' },
-        { badge: '#ea580c', bgLight: 'rgba(249, 115, 22, 0.22)', bgDark: 'rgba(249, 115, 22, 0.36)', accent: '#fb923c' },
-        { badge: '#c026d3', bgLight: 'rgba(217, 70, 239, 0.20)', bgDark: 'rgba(217, 70, 239, 0.34)', accent: '#e879f9' },
-        { badge: '#4f46e5', bgLight: 'rgba(99, 102, 241, 0.20)', bgDark: 'rgba(99, 102, 241, 0.34)', accent: '#818cf8' },
-        { badge: '#0d9488', bgLight: 'rgba(20, 184, 166, 0.20)', bgDark: 'rgba(20, 184, 166, 0.34)', accent: '#2dd4bf' },
+        { badge: '#176B70', bgLight: 'rgba(23, 107, 112, 0.16)',  bgDark: 'rgba(45, 212, 191, 0.24)',  accent: '#176B70' }, // Scholarly Teal
+        { badge: '#9F2C52', bgLight: 'rgba(159, 44, 82, 0.15)',   bgDark: 'rgba(244, 114, 182, 0.24)', accent: '#9F2C52' }, // Editorial Berry
+        { badge: '#434C8A', bgLight: 'rgba(67, 76, 138, 0.15)',   bgDark: 'rgba(129, 140, 248, 0.25)', accent: '#434C8A' }, // Slate Indigo
+        { badge: '#B8562C', bgLight: 'rgba(184, 86, 44, 0.16)',   bgDark: 'rgba(251, 146, 60, 0.25)',  accent: '#B8562C' }, // Terracotta
+        { badge: '#247A56', bgLight: 'rgba(36, 122, 86, 0.16)',   bgDark: 'rgba(52, 211, 153, 0.24)',  accent: '#247A56' }, // Deep Emerald
+        { badge: '#763C7E', bgLight: 'rgba(118, 60, 126, 0.15)',  bgDark: 'rgba(192, 132, 252, 0.24)', accent: '#763C7E' }, // Plum
+        { badge: '#286B8E', bgLight: 'rgba(40, 107, 142, 0.16)',  bgDark: 'rgba(56, 189, 248, 0.24)',  accent: '#286B8E' }, // Cerulean Slate
+        { badge: '#6B732A', bgLight: 'rgba(107, 115, 42, 0.16)',  bgDark: 'rgba(163, 230, 53, 0.22)',  accent: '#6B732A' }, // Olive Moss
       ];
 
       // English stopwords excluded from Jaccard paraphrase similarity
@@ -874,13 +1160,13 @@
 
       function showToast(message, type = 'info') {
         const styles = {
-          info: 'bg-indigo-950/90 border-indigo-400/40 text-indigo-100',
-          success: 'bg-emerald-950/90 border-emerald-400/40 text-emerald-100',
-          warning: 'bg-amber-950/90 border-amber-400/40 text-amber-100',
-          error: 'bg-rose-950/90 border-rose-400/40 text-rose-100',
+          info: 'bg-white/95 border-[#176B70]/35 text-[#203735]',
+          success: 'bg-[#ECF7F2]/95 border-[#247A56]/40 text-[#1B5E42]',
+          warning: 'bg-[#FFFBEB]/95 border-[#B45309]/40 text-[#92400E]',
+          error: 'bg-[#FDF2F5]/95 border-[#9F2C52]/40 text-[#881D42]',
         };
         const toast = document.createElement('div');
-        toast.className = `pointer-events-auto rounded-xl border px-4 py-3 text-xs sm:text-sm shadow-xl backdrop-blur-md transition-all duration-300 translate-y-2 opacity-0 ${styles[type] || styles.info}`;
+        toast.className = `pointer-events-auto rounded-xl border px-4 py-3 text-xs sm:text-sm font-medium shadow-lg backdrop-blur-md transition-all duration-300 translate-y-2 opacity-0 ${styles[type] || styles.info}`;
         toast.textContent = message;
         el.toastContainer.appendChild(toast);
 
@@ -899,10 +1185,6 @@
       // 5. OPENALEX SEARCH, INVERTED-INDEX RECONSTRUCTION & AUTO-INGEST
       // =========================================================================
 
-      /**
-       * Reconstructs plaintext abstract from OpenAlex's abstract_inverted_index object.
-       * Maps { word: [pos1, pos2, ...] } -> sorted word array joined with spaces.
-       */
       function reconstructAbstract(invertedIndex) {
         if (!invertedIndex || typeof invertedIndex !== 'object') return '';
         const positioned = [];
@@ -947,9 +1229,9 @@
           return;
         }
         const cls = {
-          info: 'bg-indigo-500/15 border-indigo-400/30 text-indigo-200',
-          warning: 'bg-amber-500/15 border-amber-400/30 text-amber-200',
-          error: 'bg-rose-500/15 border-rose-400/30 text-rose-200',
+          info: 'bg-[#176B70]/10 border-[#176B70]/25 text-[#203735]',
+          warning: 'bg-amber-50/90 border-amber-400/50 text-amber-900',
+          error: 'bg-rose-50/90 border-[#9F2C52]/35 text-[#881D42]',
         };
         el.oaStatusBanner.className = `rounded-xl p-3 text-xs border ${cls[type] || cls.info}`;
         el.oaStatusBanner.textContent = message;
@@ -975,8 +1257,8 @@
         el.oaBulkBar.classList.add('hidden');
         el.oaBulkBar.classList.remove('flex');
         el.oaResultsList.innerHTML = `
-          <div class="rounded-xl border border-white/10 bg-white/[0.02] p-6 text-center text-xs text-slate-300">
-            Querying OpenAlex catalog for <strong>“${escapeHtml(query)}”</strong>...
+          <div class="rounded-xl border border-[#86B7B3]/40 bg-white/50 p-6 text-center text-xs text-[#486361]">
+            Querying OpenAlex catalog for <strong class="text-[#203735]">“${escapeHtml(query)}”</strong>...
           </div>`;
 
         try {
@@ -1074,7 +1356,7 @@
         });
 
         if (!silent) {
-          showToast(`Added "${work.title.slice(0, 48)}${work.title.length > 48 ? '…' : ''}" to RRL Library.`, 'success');
+          showToast(`Added "${work.title.slice(0, 48)}${work.title.length > 48 ? '…' : ''}" to Reference Library.`, 'success');
         }
         return true;
       }
@@ -1107,28 +1389,28 @@
             : 'No abstract text available for this record.';
 
           return `
-            <div class="glass-subpanel rounded-xl p-3.5 flex flex-col gap-2 transition hover:border-white/20">
+            <div class="glass-subpanel rounded-xl p-3.5 flex flex-col gap-2 transition hover:border-[#176B70]/35">
               <div class="flex items-start gap-2.5">
                 <input type="checkbox" data-oa-check="${escapeHtml(w.id)}" ${checked ? 'checked' : ''} ${added ? 'disabled' : ''}
-                  class="mt-1 w-4 h-4 rounded accent-cyan-400 cursor-pointer shrink-0 disabled:opacity-40" />
+                  class="mt-1 w-4 h-4 rounded accent-[#176B70] cursor-pointer shrink-0 disabled:opacity-40" />
 
                 <div class="min-w-0 flex-1">
-                  <div class="text-xs sm:text-sm font-semibold text-white leading-snug">${escapeHtml(w.title)}</div>
-                  <div class="text-[11px] text-slate-300 mt-1">${escapeHtml(w.authors)}</div>
+                  <div class="text-xs sm:text-sm font-semibold text-[#203735] leading-snug">${escapeHtml(w.title)}</div>
+                  <div class="text-[11px] text-[#486361] mt-1">${escapeHtml(w.authors)}</div>
                   <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
-                    <span class="px-2 py-0.5 rounded-md bg-indigo-500/20 text-indigo-200 text-[10px] font-semibold">${escapeHtml(w.year)}</span>
-                    <span class="px-2 py-0.5 rounded-md bg-white/10 text-slate-300 text-[10px] truncate max-w-[200px]" title="${escapeHtml(w.venue)}">${escapeHtml(w.venue)}</span>
-                    <span class="px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-200 text-[10px] font-mono">Cited: ${w.citedBy.toLocaleString()}</span>
-                    ${w.abstract ? `<span class="text-[10px] text-slate-400 font-mono">${w.wordCount}w</span>` : ''}
+                    <span class="px-2 py-0.5 rounded-md bg-[#176B70]/12 text-[#176B70] text-[10px] font-semibold">${escapeHtml(w.year)}</span>
+                    <span class="px-2 py-0.5 rounded-md bg-[#86B7B3]/22 text-[#203735] text-[10px] truncate max-w-[200px]" title="${escapeHtml(w.venue)}">${escapeHtml(w.venue)}</span>
+                    <span class="px-2 py-0.5 rounded-md bg-white/80 border border-[#86B7B3]/45 text-[#486361] text-[10px] font-mono">Cited: ${w.citedBy.toLocaleString()}</span>
+                    ${w.abstract ? `<span class="text-[10px] text-[#5A7572] font-mono">${w.wordCount}w</span>` : ''}
                   </div>
                 </div>
               </div>
 
               <!-- Expandable Abstract Preview -->
               <div class="pl-6">
-                <p id="oaAbsText_${idx}" class="text-[11px] text-slate-300/90 leading-relaxed">${escapeHtml(shortAbstract)}</p>
+                <p id="oaAbsText_${idx}" class="text-[11px] text-[#486361] leading-relaxed">${escapeHtml(shortAbstract)}</p>
                 ${w.abstract && w.abstract.length > 170 ? `
-                  <button type="button" data-oa-expand="${idx}" class="text-[11px] text-cyan-300 hover:text-cyan-200 font-medium mt-1 cursor-pointer">
+                  <button type="button" data-oa-expand="${idx}" class="text-[11px] text-[#176B70] hover:text-[#12565A] font-semibold mt-1 cursor-pointer">
                     Expand abstract
                   </button>` : ''}
               </div>
@@ -1137,17 +1419,17 @@
               <div class="pl-6 pt-1 flex flex-wrap items-center justify-between gap-2">
                 ${w.url ? `
                   <a href="${escapeHtml(w.url)}" target="_blank" rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1 text-[11px] font-medium text-slate-300 hover:text-cyan-300 transition">
+                    class="inline-flex items-center gap-1 text-[11px] font-medium text-[#486361] hover:text-[#176B70] transition">
                     Open PDF / DOI &#8599;
-                  </a>` : `<span class="text-[11px] text-slate-500">No direct link</span>`}
+                  </a>` : `<span class="text-[11px] text-[#5A7572]">No direct link</span>`}
 
                 <button type="button" data-oa-add="${escapeHtml(w.id)}" ${added ? 'disabled' : ''}
                   class="px-3 py-1.5 rounded-lg text-[11px] font-semibold transition cursor-pointer ${
                     added
-                      ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 cursor-default'
-                      : 'bg-indigo-500/25 hover:bg-indigo-500/40 text-indigo-100 border border-indigo-400/35'
+                      ? 'bg-[#247A56]/15 text-[#1B5E42] border border-[#247A56]/30 cursor-default'
+                      : 'bg-[#176B70]/12 hover:bg-[#176B70] text-[#176B70] hover:text-white border border-[#176B70]/25'
                   }">
-                  ${added ? '✓ Added' : '+ Add to RRL'}
+                  ${added ? '✓ Added' : '+ Add to Library'}
                 </button>
               </div>
             </div>
@@ -1184,7 +1466,7 @@
           });
         });
 
-        // Bind single "+ Add to RRL" buttons
+        // Bind single "+ Add" buttons
         el.oaResultsList.querySelectorAll('[data-oa-add]').forEach(btn => {
           btn.addEventListener('click', () => {
             const id = btn.getAttribute('data-oa-add');
@@ -1304,7 +1586,7 @@
 
         renderRrlLibrary();
         if (added > 0) {
-          showToast(`Ingested ${added} local RRL file${added > 1 ? 's' : ''}.`, 'success');
+          showToast(`Ingested ${added} local reference file${added > 1 ? 's' : ''}.`, 'success');
         }
         if (scannedWarnings > 0) {
           showToast(`${scannedWarnings} PDF(s) yielded 0 characters (likely scanned images).`, 'warning');
@@ -1340,7 +1622,7 @@
       }
 
       // =========================================================================
-      // 7. UNIFIED ACTIVE RRL LIBRARY RENDERING
+      // 7. UNIFIED ACTIVE REFERENCE LIBRARY RENDERING
       // =========================================================================
 
       function renderRrlLibrary() {
@@ -1351,16 +1633,16 @@
 
         if (state.rrlSources.length === 0) {
           el.rrlLibraryList.innerHTML = `
-            <div class="rounded-xl border border-white/5 bg-white/[0.02] p-3.5 text-center text-xs text-slate-400">
-              Your active RRL library is empty. Add studies from OpenAlex, upload local files, or click <span class="text-amber-300 font-medium">Load Sample Research Data</span>.
+            <div class="rounded-xl border border-[#86B7B3]/35 bg-white/40 p-3.5 text-center text-xs text-[#5A7572]">
+              Your active reference library is empty. Add studies from OpenAlex, upload local files, or click <span class="text-[#176B70] font-semibold">Load Sample Research Data</span>.
             </div>`;
           return;
         }
 
         const badgeStyles = {
-          OpenAlex: 'bg-cyan-500/20 text-cyan-200 border-cyan-400/30',
-          PDF: 'bg-rose-500/20 text-rose-200 border-rose-400/30',
-          TXT: 'bg-indigo-500/20 text-indigo-200 border-indigo-400/30',
+          OpenAlex: 'bg-[#176B70]/12 text-[#176B70] border-[#176B70]/25',
+          PDF: 'bg-[#9F2C52]/12 text-[#9F2C52] border-[#9F2C52]/25',
+          TXT: 'bg-[#434C8A]/12 text-[#434C8A] border-[#434C8A]/25',
         };
 
         el.rrlLibraryList.innerHTML = state.rrlSources.map(src => `
@@ -1368,13 +1650,13 @@
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-2">
                 <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold border shrink-0 ${badgeStyles[src.type] || badgeStyles.TXT}">${escapeHtml(src.type)}</span>
-                <span class="text-xs font-medium text-slate-100 truncate" title="${escapeHtml(src.name)}">${escapeHtml(src.name)}</span>
-                ${src.warning ? `<span title="${escapeHtml(src.warning)}" class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-semibold shrink-0">Warning</span>` : ''}
+                <span class="text-xs font-semibold text-[#203735] truncate" title="${escapeHtml(src.name)}">${escapeHtml(src.name)}</span>
+                ${src.warning ? `<span title="${escapeHtml(src.warning)}" class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-300 text-[10px] font-semibold shrink-0">Warning</span>` : ''}
               </div>
-              <div class="text-[11px] text-slate-400 mt-0.5 pl-0.5">${src.wordCount.toLocaleString()} words</div>
+              <div class="text-[11px] text-[#5A7572] mt-0.5 pl-0.5">${src.wordCount.toLocaleString()} words</div>
             </div>
             <button type="button" data-remove-rrl="${src.id}" title="Remove from library"
-              class="text-slate-400 hover:text-rose-300 p-1.5 rounded-lg hover:bg-rose-500/15 transition cursor-pointer shrink-0">
+              class="text-[#5A7572] hover:text-[#9F2C52] p-1.5 rounded-lg hover:bg-[#9F2C52]/10 transition cursor-pointer shrink-0">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
               </svg>
@@ -1466,11 +1748,11 @@
       function runSimilarityEngine() {
         const draftText = el.draftTextarea.value;
         if (!draftText.trim()) {
-          showToast('Please paste or upload a research draft first.', 'warning');
+          showToast('Please paste or upload a research manuscript first.', 'warning');
           return;
         }
         if (state.rrlSources.length === 0) {
-          showToast('Add at least one RRL source (via OpenAlex, local files, or sample data).', 'warning');
+          showToast('Add at least one reference source (via OpenAlex, local files, or sample data).', 'warning');
           return;
         }
 
@@ -1487,7 +1769,7 @@
         const referencesText = refCutoff >= 0 ? draftText.slice(refCutoff) : '';
         const quotedRanges = excludeQuotes ? findQuotedRanges(scannableText) : [];
 
-        // 2. Index RRL Shingles & Sentences
+        // 2. Index Reference Shingles & Sentences
         const shingleIndex = new Map();
         const rrlSentences = [];
 
@@ -1706,7 +1988,7 @@
 
         el.reportSection.classList.remove('hidden');
 
-        // 1. Score Gauge (Green <=15%, Amber 16-25%, Red >25%)
+        // 1. Score Gauge (Scholarly Emerald <=15%, Warm Amber 16-25%, Berry Rose >25%)
         const pct = rep.exactPct;
         const displayPct = pct > 0 && pct < 10 ? pct.toFixed(1) : Math.round(pct).toString();
         el.overallScoreText.textContent = `${displayPct}%`;
@@ -1716,20 +1998,20 @@
         el.scoreGaugeArc.style.strokeDashoffset = (circumference * (1 - clamped / 100)).toFixed(2);
 
         if (pct <= 15) {
-          el.scoreGaugeArc.style.stroke = '#10b981';
+          el.scoreGaugeArc.style.stroke = '#247A56';
           el.scoreStatusBadge.textContent = 'Acceptable (≤15%)';
-          el.scoreStatusBadge.className = 'inline-flex self-start items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30';
-          el.scoreInterpretation.textContent = 'Low exact-match overlap with your RRL library. Review any paraphrase flags below.';
+          el.scoreStatusBadge.className = 'inline-flex self-start items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#247A56]/15 text-[#1B5E42] border border-[#247A56]/30';
+          el.scoreInterpretation.textContent = 'Low exact-match overlap with your active reference library. Review any paraphrase flags below.';
         } else if (pct <= 25) {
-          el.scoreGaugeArc.style.stroke = '#f59e0b';
+          el.scoreGaugeArc.style.stroke = '#B45309';
           el.scoreStatusBadge.textContent = 'Moderate (16–25%)';
-          el.scoreStatusBadge.className = 'inline-flex self-start items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/30';
-          el.scoreInterpretation.textContent = 'Moderate overlap detected. Consider rephrasing highlighted spans before submission.';
+          el.scoreStatusBadge.className = 'inline-flex self-start items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-900 border border-amber-500/35';
+          el.scoreInterpretation.textContent = 'Moderate overlap detected. Consider refining highlighted passages and verifying citations.';
         } else {
-          el.scoreGaugeArc.style.stroke = '#f43f5e';
+          el.scoreGaugeArc.style.stroke = '#9F2C52';
           el.scoreStatusBadge.textContent = 'High Similarity (>25%)';
-          el.scoreStatusBadge.className = 'inline-flex self-start items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-500/20 text-rose-300 border border-rose-400/30';
-          el.scoreInterpretation.textContent = 'High exact-match overlap detected. Substantially revise and cite matching sections.';
+          el.scoreStatusBadge.className = 'inline-flex self-start items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#9F2C52]/12 text-[#881D42] border border-[#9F2C52]/30';
+          el.scoreInterpretation.textContent = 'High exact-match overlap detected. Substantially revise and properly attribute matching sections.';
         }
 
         // 2. Metrics
@@ -1742,8 +2024,8 @@
         // 3. Numbered Source Breakdown List
         if (rep.matchedSources.length === 0) {
           el.sourceBreakdownList.innerHTML = `
-            <div class="rounded-xl bg-emerald-500/10 border border-emerald-400/20 p-3.5 text-xs text-emerald-200">
-              No exact ${rep.shingleSize}-word matches found against your active RRL library.
+            <div class="rounded-xl bg-[#247A56]/10 border border-[#247A56]/25 p-3.5 text-xs text-[#1B5E42] font-medium">
+              No exact ${rep.shingleSize}-word matches found against your active reference library.
             </div>`;
         } else {
           el.sourceBreakdownList.innerHTML = rep.matchedSources.map(src => {
@@ -1752,15 +2034,15 @@
               <button type="button" data-source-filter="${src.id}"
                 class="w-full text-left rounded-xl p-3 border transition cursor-pointer flex items-center justify-between gap-3 ${
                   active
-                    ? 'bg-white/15 border-white/35 ring-1 ring-white/30'
-                    : 'bg-white/[0.04] hover:bg-white/[0.09] border-white/10'
+                    ? 'bg-white border-[#176B70] ring-2 ring-[#176B70]/20 shadow-sm'
+                    : 'bg-white/60 hover:bg-white/90 border-[#86B7B3]/40'
                 }">
                 <div class="flex items-center gap-2.5 min-w-0">
                   <span class="w-6 h-6 rounded-md text-xs font-bold text-white flex items-center justify-center shrink-0"
                     style="background-color: ${src.color.badge}">${src.rank}</span>
                   <div class="min-w-0">
-                    <div class="text-xs font-semibold text-slate-100 truncate" title="${escapeHtml(src.name)}">${escapeHtml(src.name)}</div>
-                    <div class="text-[11px] text-slate-400">${src.matchedWords.toLocaleString()} words &bull; ${escapeHtml(src.type)}</div>
+                    <div class="text-xs font-semibold text-[#203735] truncate" title="${escapeHtml(src.name)}">${escapeHtml(src.name)}</div>
+                    <div class="text-[11px] text-[#5A7572]">${src.matchedWords.toLocaleString()} words &bull; ${escapeHtml(src.type)}</div>
                   </div>
                 </div>
                 <div class="text-sm font-bold font-mono shrink-0" style="color: ${src.color.accent}">
@@ -1786,7 +2068,7 @@
         // 4. Paraphrase Flags List
         if (rep.paraphraseFlags.length === 0) {
           el.paraphraseList.innerHTML = `
-            <div class="rounded-xl bg-white/[0.03] border border-white/10 p-3.5 text-xs text-slate-400">
+            <div class="rounded-xl bg-white/50 border border-[#86B7B3]/35 p-3.5 text-xs text-[#5A7572]">
               ${el.paraphraseToggle.checked
                 ? 'No sentences exceeded the paraphrase threshold.'
                 : 'Paraphrase detection is turned off in Scan Settings.'}
@@ -1794,13 +2076,13 @@
         } else {
           el.paraphraseList.innerHTML = rep.paraphraseFlags.map(flag => `
             <button type="button" data-jump-para="${flag.id}"
-              class="w-full text-left rounded-xl p-3 bg-amber-500/10 hover:bg-amber-500/15 border border-amber-400/25 transition cursor-pointer flex flex-col gap-1.5">
+              class="w-full text-left rounded-xl p-3 bg-amber-50/80 hover:bg-amber-50 border border-amber-500/35 transition cursor-pointer flex flex-col gap-1.5">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-semibold text-amber-300 truncate">${escapeHtml(flag.sourceName)}</span>
-                <span class="px-1.5 py-0.5 rounded bg-amber-500/25 text-amber-200 text-[10px] font-mono font-bold shrink-0">${flag.similarityPct}%</span>
+                <span class="text-[11px] font-semibold text-[#92400E] truncate">${escapeHtml(flag.sourceName)}</span>
+                <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-[#92400E] text-[10px] font-mono font-bold shrink-0">${flag.similarityPct}%</span>
               </div>
-              <p class="text-xs text-slate-200 line-clamp-2 italic">“${escapeHtml(flag.draftSentence)}”</p>
-              <div class="text-[10px] text-slate-400 truncate">Shared: ${escapeHtml(flag.sharedWords.slice(0, 6).join(', '))}</div>
+              <p class="text-xs text-[#203735] line-clamp-2 italic">“${escapeHtml(flag.draftSentence)}”</p>
+              <div class="text-[10px] text-[#5A7572] truncate">Shared: ${escapeHtml(flag.sharedWords.slice(0, 6).join(', '))}</div>
             </button>
           `).join('');
 
@@ -1810,8 +2092,8 @@
               const target = el.documentViewer.querySelector(`[data-para-id="${pid}"]`);
               if (target) {
                 target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                target.classList.add('ring-2', 'ring-amber-400');
-                setTimeout(() => target.classList.remove('ring-2', 'ring-amber-400'), 1400);
+                target.classList.add('ring-2', 'ring-amber-600');
+                setTimeout(() => target.classList.remove('ring-2', 'ring-amber-600'), 1400);
               }
             });
           });
@@ -1931,8 +2213,8 @@
 
         if (rep.referencesText) {
           parts.push(`
-            <div class="mt-8 pt-5 border-t-2 border-dashed border-slate-400/40 opacity-55">
-              <div class="font-sans text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-3">
+            <div class="mt-8 pt-5 border-t-2 border-dashed border-[#86B7B3]/50 opacity-60">
+              <div class="font-sans text-[11px] font-semibold uppercase tracking-wider text-[#5A7572] mb-3">
                 Excluded Section — References / Bibliography
               </div>
               <div class="text-sm leading-relaxed whitespace-pre-wrap">${escapeHtml(rep.referencesText)}</div>
@@ -1988,10 +2270,10 @@
               <div class="flex items-center justify-between gap-2 mb-1.5">
                 <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider text-white"
                   style="background-color: ${meta.color.badge}">Exact Match [${meta.rank}]</span>
-                <span class="font-mono font-bold text-cyan-200">${meta.percentage.toFixed(1)}% of draft</span>
+                <span class="font-mono font-bold text-[#176B70]">${meta.percentage.toFixed(1)}% of draft</span>
               </div>
-              <div class="font-semibold text-white leading-snug mb-1">${escapeHtml(meta.name)}</div>
-              <div class="text-slate-300 text-[11px]">
+              <div class="font-semibold text-[#203735] leading-snug mb-1">${escapeHtml(meta.name)}</div>
+              <div class="text-[#486361] text-[11px]">
                 ${meta.matchedWords.toLocaleString()} consecutive matched words (${rep.shingleSize}-word shingle) &bull; Source: ${escapeHtml(meta.type)}
               </div>
             `;
@@ -2016,17 +2298,17 @@
 
             el.matchPopover.innerHTML = `
               <div class="flex items-center justify-between gap-2 mb-1.5">
-                <span class="px-2 py-0.5 rounded bg-amber-500/25 text-amber-200 text-[10px] font-bold uppercase tracking-wider">Paraphrase / Patchwriting</span>
-                <span class="font-mono font-bold text-amber-300">${flag.similarityPct}% Jaccard</span>
+                <span class="px-2 py-0.5 rounded bg-amber-100 text-[#92400E] border border-amber-300 text-[10px] font-bold uppercase tracking-wider">Paraphrase / Patchwriting</span>
+                <span class="font-mono font-bold text-[#B45309]">${flag.similarityPct}% Jaccard</span>
               </div>
-              <div class="text-[11px] text-slate-300 mb-1.5">
-                Matched RRL: <strong class="text-white">${escapeHtml(flag.sourceName)}</strong>
+              <div class="text-[11px] text-[#486361] mb-1.5">
+                Matched Reference: <strong class="text-[#203735]">${escapeHtml(flag.sourceName)}</strong>
               </div>
-              <div class="rounded-lg bg-slate-950/75 border border-white/10 p-2 text-[11px] text-slate-200 leading-relaxed italic">
+              <div class="rounded-lg bg-[#F1F6F3] border border-[#86B7B3]/45 p-2 text-[11px] text-[#203735] leading-relaxed italic">
                 “${escapeHtml(flag.rrlSentence)}”
               </div>
-              <div class="text-[10px] text-slate-400 mt-1.5">
-                Shared terms: <span class="text-amber-200">${escapeHtml(flag.sharedWords.join(', '))}</span>
+              <div class="text-[10px] text-[#5A7572] mt-1.5">
+                Shared terms: <span class="text-[#92400E] font-medium">${escapeHtml(flag.sharedWords.join(', '))}</span>
               </div>
             `;
             el.matchPopover.classList.add('visible');
@@ -2046,7 +2328,7 @@
       document.addEventListener('click', () => el.matchPopover.classList.remove('visible'));
 
       // =========================================================================
-      // 10. EXPORT STANDALONE HTML REPORT
+      // 10. EXPORT STANDALONE ACADESTIAN TRACE HTML REPORT (Porcelain & Teal)
       // =========================================================================
 
       function exportHtmlReport() {
@@ -2056,26 +2338,26 @@
           return;
         }
 
-        const scoreColor = rep.exactPct <= 15 ? '#059669' : rep.exactPct <= 25 ? '#d97706' : '#e11d48';
+        const scoreColor = rep.exactPct <= 15 ? '#247A56' : rep.exactPct <= 25 ? '#B45309' : '#9F2C52';
 
         const sourceRows = rep.matchedSources.length
           ? rep.matchedSources.map(s => `
               <tr>
                 <td><span style="display:inline-block;padding:2px 6px;border-radius:4px;color:#fff;font-weight:700;font-size:11px;background:${s.color.badge};">[${s.rank}]</span></td>
-                <td><strong>${escapeHtml(s.name)}</strong> <span style="font-size:11px;color:#64748b;">(${escapeHtml(s.type)})</span></td>
+                <td><strong>${escapeHtml(s.name)}</strong> <span style="font-size:11px;color:#5A7572;">(${escapeHtml(s.type)})</span></td>
                 <td>${s.matchedWords.toLocaleString()} words</td>
                 <td style="font-weight:700;color:${s.color.badge};">${s.percentage.toFixed(1)}%</td>
               </tr>`).join('')
-          : `<tr><td colspan="4" style="color:#64748b;">No exact matches found.</td></tr>`;
+          : `<tr><td colspan="4" style="color:#5A7572;">No exact matches found against the active reference library.</td></tr>`;
 
         const paraRows = rep.paraphraseFlags.length
           ? rep.paraphraseFlags.map(f => `
-              <div style="border-left:3px solid #d97706;background:#fffbeb;padding:10px 14px;border-radius:6px;margin-bottom:10px;">
-                <div style="font-size:12px;color:#92400e;font-weight:700;margin-bottom:4px;">${escapeHtml(f.sourceName)} &mdash; ${f.similarityPct}% Jaccard Similarity</div>
-                <div style="font-size:13px;color:#1e293b;margin-bottom:4px;"><strong>Draft:</strong> “${escapeHtml(f.draftSentence)}”</div>
-                <div style="font-size:12px;color:#475569;"><strong>Closest RRL Sentence:</strong> “${escapeHtml(f.rrlSentence)}”</div>
+              <div style="border-left:3px solid #B45309;background:#FFFBEB;padding:10px 14px;border-radius:8px;margin-bottom:10px;border:1px solid rgba(180,83,9,0.2);border-left-width:3px;">
+                <div style="font-size:12px;color:#92400E;font-weight:700;margin-bottom:4px;">${escapeHtml(f.sourceName)} &mdash; ${f.similarityPct}% Jaccard Similarity</div>
+                <div style="font-size:13px;color:#203735;margin-bottom:4px;"><strong>Draft:</strong> “${escapeHtml(f.draftSentence)}”</div>
+                <div style="font-size:12px;color:#486361;"><strong>Closest Reference Sentence:</strong> “${escapeHtml(f.rrlSentence)}”</div>
               </div>`).join('')
-          : `<p style="font-size:13px;color:#64748b;">No paraphrase flags detected.</p>`;
+          : `<p style="font-size:13px;color:#5A7572;">No paraphrase flags detected.</p>`;
 
         // Temporarily ensure light-paper colors for clean printable export
         const wasDark = state.isDarkPaper;
@@ -2094,39 +2376,65 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>RRL Similarity Report — ${escapeHtml(rep.draftName)}</title>
+<title>Acadestian Trace Report — ${escapeHtml(rep.draftName)}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 <style>
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f1f5f9; color: #0f172a; margin: 0; padding: 28px 16px; line-height: 1.6; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #F1F6F3; color: #203735; margin: 0; padding: 32px 16px; line-height: 1.65; }
   .wrap { max-width: 960px; margin: 0 auto; }
-  .card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 24px 28px; margin-bottom: 20px; box-shadow: 0 4px 16px rgba(15,23,42,0.05); }
-  .header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; border-bottom: 1px solid #e2e8f0; padding-bottom: 16px; margin-bottom: 16px; }
-  .score { font-size: 40px; font-weight: 800; color: ${scoreColor}; line-height: 1; }
-  .meta { font-size: 13px; color: #475569; }
+  .brand-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; padding: 0 4px; }
+  .brand-left { display: flex; align-items: center; gap: 10px; }
+  .brand-name { font-family: 'Lora', Georgia, serif; font-size: 20px; font-weight: 700; color: #203735; }
+  .brand-tag { font-size: 12px; color: #176B70; font-weight: 600; }
+  .card { background: #FFFFFF; border: 1px solid rgba(23, 107, 112, 0.16); border-radius: 16px; padding: 26px 28px; margin-bottom: 20px; box-shadow: 0 12px 30px -14px rgba(23, 107, 112, 0.14); }
+  .header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; border-bottom: 1px solid rgba(23, 107, 112, 0.14); padding-bottom: 18px; margin-bottom: 18px; }
+  h1, h2 { font-family: 'Lora', Georgia, serif; color: #203735; }
+  .score { font-size: 42px; font-weight: 800; color: ${scoreColor}; line-height: 1; }
+  .meta { font-size: 13px; color: #486361; }
+  .notice { background: #F1F6F3; border: 1px solid #86B7B3; border-radius: 10px; padding: 12px 14px; font-size: 12px; color: #486361; margin-bottom: 20px; }
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid #e2e8f0; }
-  th { color: #64748b; font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; }
-  .doc { font-family: Georgia, serif; font-size: 16px; line-height: 1.85; color: #1e293b; }
+  th, td { text-align: left; padding: 10px 10px; border-bottom: 1px solid rgba(134, 183, 179, 0.35); }
+  th { color: #5A7572; font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .doc { font-family: 'Lora', Georgia, serif; font-size: 16px; line-height: 1.88; color: #203735; }
   .exact-match { padding: 1px 3px; border-radius: 4px; }
-  .source-tag { display: inline-block; font-family: sans-serif; font-size: 10px; font-weight: 700; color: #fff; padding: 1px 4px; border-radius: 3px; vertical-align: super; margin-right: 3px; }
-  .paraphrase-flag { border-bottom: 2px dashed #d97706; background: rgba(251, 191, 36, 0.16); padding: 1px 2px; border-radius: 3px; }
+  .source-tag { display: inline-block; font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 700; color: #fff; padding: 1px 4px; border-radius: 3px; vertical-align: super; margin-right: 3px; }
+  .paraphrase-flag { border-bottom: 2px dashed #B45309; background: rgba(217, 119, 6, 0.14); padding: 1px 2px; border-radius: 3px; }
+  .footer { text-align: center; font-size: 12px; color: #5A7572; margin-top: 24px; }
 </style>
 </head>
 <body>
   <div class="wrap">
+    <div class="brand-bar">
+      <div class="brand-left">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 108" height="26" fill="#176B70">
+          <path d="M 42 37 C 48 21, 56 5, 68 5 C 76 5, 81 12, 85 21 L 112 88 C 115 95, 111 103, 101 104 C 91 105, 85 98, 82 90 L 61 34 C 58 26, 52 24, 42 37 Z" />
+          <path d="M 15 76 C 26 59, 44 45, 57 46 C 62 46, 64 51, 66 56 C 68 61, 66 64, 61 63 C 46 61, 31 63, 15 76 Z" />
+          <path d="M 3 102 C 19 85, 45 74, 65 75 C 71 75, 73 80, 75 87 C 77 93, 75 97, 68 96 C 46 94, 24 94, 3 102 Z" />
+        </svg>
+        <span class="brand-name">Acadestian Trace</span>
+      </div>
+      <span class="brand-tag">Trace every match. Strengthen every manuscript.</span>
+    </div>
+
+    <div class="notice">
+      <strong style="color:#203735;">Pre-Screening Disclaimer:</strong> This report was generated locally by Acadestian Trace against the user's active reference library. Similarity percentages reflect overlap only within that active library, do not substitute for institutional repositories such as Turnitin, and do not independently establish plagiarism or academic misconduct.
+    </div>
+
     <div class="card">
       <div class="header">
         <div>
-          <h1 style="margin:0 0 4px;font-size:22px;">RRL Similarity Report</h1>
-          <div class="meta">Draft: <strong>${escapeHtml(rep.draftName)}</strong> &bull; Generated: ${escapeHtml(rep.generatedAt)}</div>
-          <div class="meta">Exact Match: <strong>${rep.exactPct.toFixed(1)}%</strong> &bull; Paraphrase: <strong>${rep.paraphrasePct.toFixed(1)}%</strong> &bull; Scanned Words: <strong>${rep.totalScannedWords.toLocaleString()}</strong></div>
+          <h1 style="margin:0 0 6px;font-size:23px;">Academic Similarity Pre-Screening Report</h1>
+          <div class="meta">Manuscript: <strong>${escapeHtml(rep.draftName)}</strong> &bull; Generated: ${escapeHtml(rep.generatedAt)}</div>
+          <div class="meta">Exact Match: <strong>${rep.exactPct.toFixed(1)}%</strong> &bull; Paraphrase: <strong>${rep.paraphrasePct.toFixed(1)}%</strong> &bull; Words Scanned: <strong>${rep.totalScannedWords.toLocaleString()}</strong></div>
         </div>
         <div style="text-align:right;">
           <div class="score">${rep.exactPct.toFixed(1)}%</div>
-          <div class="meta">${rep.shingleSize}-word shingle | Paraphrase ≥${rep.paraphraseThresholdPct}%</div>
+          <div class="meta">${rep.shingleSize}-word shingle &bull; Paraphrase &ge;${rep.paraphraseThresholdPct}%</div>
         </div>
       </div>
 
-      <h2 style="font-size:15px;margin:0 0 10px;">Source Breakdown</h2>
+      <h2 style="font-size:16px;margin:0 0 10px;">Source Breakdown</h2>
       <table>
         <thead><tr><th style="width:48px;">#</th><th>Source</th><th>Matched Words</th><th>Share</th></tr></thead>
         <tbody>${sourceRows}</tbody>
@@ -2134,13 +2442,17 @@
     </div>
 
     <div class="card">
-      <h2 style="font-size:15px;margin:0 0 12px;">Paraphrase / Patchwriting Flags (${rep.paraphraseFlags.length})</h2>
+      <h2 style="font-size:16px;margin:0 0 12px;">Paraphrase / Patchwriting Flags (${rep.paraphraseFlags.length})</h2>
       ${paraRows}
     </div>
 
     <div class="card">
-      <h2 style="font-size:15px;margin:0 0 16px;">Annotated Manuscript</h2>
+      <h2 style="font-size:16px;margin:0 0 16px;">Annotated Manuscript</h2>
       <div class="doc">${docHtml}</div>
+    </div>
+
+    <div class="footer">
+      Acadestian Trace &mdash; Focus made effortless. &bull; &copy; 2026 Acadestian
     </div>
   </div>
 </body>
@@ -2150,16 +2462,16 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `RRL_Similarity_Report_${new Date().toISOString().slice(0, 10)}.html`;
+        a.download = `Acadestian_Trace_Report_${new Date().toISOString().slice(0, 10)}.html`;
         document.body.appendChild(a);
         a.click();
         a.remove();
         URL.revokeObjectURL(url);
-        showToast('Standalone HTML Similarity Report downloaded.', 'success');
+        showToast('Acadestian Trace HTML report downloaded.', 'success');
       }
 
       // =========================================================================
-      // 11. SAMPLE RESEARCH DATA LOADER (3 RRL Sources + Sample Draft)
+      // 11. SAMPLE RESEARCH DATA LOADER (3 Reference Sources + Sample Draft)
       // =========================================================================
 
       function loadSampleData() {
@@ -2213,7 +2525,7 @@
 
         renderRrlLibrary();
         updateDraftStats();
-        showToast('Loaded 3 sample RRL sources and a sample research draft.', 'success');
+        showToast('Loaded 3 sample reference sources and a sample research manuscript.', 'success');
         runSimilarityEngine();
       }
 
@@ -2230,11 +2542,11 @@
         el.tabPanelLocal.classList.toggle('flex', !isOa);
 
         el.tabBtnOpenAlex.className = isOa
-          ? 'px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-indigo-500 text-white shadow'
-          : 'px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-300 hover:text-white';
+          ? 'px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-[#176B70] text-white shadow-sm'
+          : 'px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer text-[#486361] hover:text-[#203735]';
         el.tabBtnLocal.className = !isOa
-          ? 'px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-indigo-500 text-white shadow'
-          : 'px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-300 hover:text-white';
+          ? 'px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-[#176B70] text-white shadow-sm'
+          : 'px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer text-[#486361] hover:text-[#203735]';
       }
 
       el.tabBtnOpenAlex.addEventListener('click', () => switchTab('openalex'));
@@ -2300,7 +2612,7 @@
         renderRrlLibrary();
         renderOpenAlexResults();
         if (added > 0) {
-          showToast(`Ingested ${added} OpenAlex stud${added === 1 ? 'y' : 'ies'} into your RRL Library.`, 'success');
+          showToast(`Ingested ${added} OpenAlex stud${added === 1 ? 'y' : 'ies'} into your Reference Library.`, 'success');
         }
       });
 
@@ -2317,7 +2629,7 @@
         state.rrlSources = [];
         renderRrlLibrary();
         if (state.oaResults.length > 0) renderOpenAlexResults();
-        showToast('Cleared active RRL library.', 'info');
+        showToast('Cleared active reference library.', 'info');
       });
 
       ['dragenter', 'dragover'].forEach(evt => {
@@ -2373,6 +2685,17 @@
         el.settingsChevron.classList.toggle('rotate-180', !hidden);
       });
 
+      const headerSettingsBtn = document.getElementById('headerSettingsBtn');
+      if (headerSettingsBtn) {
+        headerSettingsBtn.addEventListener('click', () => {
+          if (el.scanSettingsBody.classList.contains('hidden')) {
+            el.scanSettingsBody.classList.remove('hidden');
+            el.settingsChevron.classList.add('rotate-180');
+          }
+          el.toggleSettingsBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      }
+
       const autoRescan = () => {
         updateSettingsSummary();
         if (state.hasScanned && el.draftTextarea.value.trim() && state.rrlSources.length > 0) {
@@ -2411,22 +2734,22 @@
         renderReport();
       });
 
-      // Light / Dark Paper Toggle
+      // Light / Dark Paper Toggle (Porcelain Light vs. Deep Charcoal Teal Dark Paper)
       el.paperThemeBtn.addEventListener('click', () => {
         state.isDarkPaper = !state.isDarkPaper;
         if (state.isDarkPaper) {
-          el.documentViewer.classList.remove('bg-slate-50', 'text-slate-800');
-          el.documentViewer.classList.add('bg-slate-950/75', 'text-slate-100', 'border', 'border-white/10');
+          el.documentViewer.classList.remove('bg-white/95', 'text-[#203735]', 'border-[#86B7B3]/35');
+          el.documentViewer.classList.add('bg-[#162726]', 'text-[#F1F6F3]', 'border-[#86B7B3]/25');
           el.paperThemeLabel.textContent = 'Light Paper';
         } else {
-          el.documentViewer.classList.add('bg-slate-50', 'text-slate-800');
-          el.documentViewer.classList.remove('bg-slate-950/75', 'text-slate-100', 'border', 'border-white/10');
+          el.documentViewer.classList.add('bg-white/95', 'text-[#203735]', 'border-[#86B7B3]/35');
+          el.documentViewer.classList.remove('bg-[#162726]', 'text-[#F1F6F3]', 'border-[#86B7B3]/25');
           el.paperThemeLabel.textContent = 'Dark Paper';
         }
         if (state.hasScanned) renderDocumentHtml();
       });
 
-      // Initialize Saved API Key UI
+      // Initialize Saved API Key UI & Settings Summary
       syncApiKeyUI();
       updateSettingsSummary();
     })();
