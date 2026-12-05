@@ -1,38 +1,41 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Switchback | Academic AI & Thesis Cliché Detector</title>
+    <title>Switchback — Acadestian | Academic AI &amp; Thesis Cliché Detector</title>
+
+    <!-- Self-Contained Acadestian "Intellectual Ascent" SVG Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='1' y='1' width='62' height='62' rx='14' fill='%23F1F6F3' stroke='%2386B7B3' stroke-width='2'/%3E%3Cg transform='translate(6.8, 9.3) scale(0.42)' fill='%23176B70'%3E%3Cpath d='M 42 37 C 48 21, 56 5, 68 5 C 76 5, 81 12, 85 21 L 112 88 C 115 95, 111 103, 101 104 C 91 105, 85 98, 82 90 L 61 34 C 58 26, 52 24, 42 37 Z'/%3E%3Cpath d='M 15 76 C 26 59, 44 45, 57 46 C 62 46, 64 51, 66 56 C 68 61, 66 64, 61 63 C 46 61, 31 63, 15 76 Z'/%3E%3Cpath d='M 3 102 C 19 85, 45 74, 65 75 C 71 75, 73 80, 75 87 C 77 93, 75 97, 68 96 C 46 94, 24 94, 3 102 Z'/%3E%3C/g%3E%3C/svg%3E">
+
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Merriweather for Academic Editor contrast -->
+
+    <!-- Google Fonts: Lora (Editorial Serif) & Inter (Clean UI & Document Sans-Serif) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
-    
+
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        serif: ['Newsreader', 'Georgia', 'serif']
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+                        serif: ['Lora', 'Georgia', 'Times New Roman', 'serif']
                     },
                     colors: {
-                        academic: {
-                            50: '#f0f7ff',
-                            100: '#e0effe',
-                            200: '#bae0fd',
-                            300: '#7cc8fb',
-                            400: '#36aaf5',
-                            500: '#0c8ee6',
-                            600: '#0070c4',
-                            700: '#01599f',
-                            800: '#064b83',
-                            900: '#0b406d',
+                        porcelain: '#F1F6F3',
+                        scholarly: {
+                            DEFAULT: '#176B70',
+                            hover: '#12565A',
+                            sage: '#86B7B3',
+                            ink: '#203735',
+                            secondary: '#486361',
+                            muted: '#5A7572'
                         }
                     }
                 }
@@ -41,105 +44,195 @@
     </script>
 
     <style>
-        /* Base Page Background & Vibrant Multi-Color Mesh Underneath */
+        :root {
+            --bg-porcelain: #F1F6F3;
+            --brand-teal: #176B70;
+            --brand-teal-hover: #12565A;
+            --accent-sage: #86B7B3;
+            --text-primary: #203735;
+            --text-secondary: #486361;
+            --text-muted: #5A7572;
+            --glass-surface: rgba(255, 255, 255, 0.65);
+            --glass-surface-tint: rgba(241, 246, 243, 0.72);
+            --glass-border-light: rgba(255, 255, 255, 0.82);
+            --glass-border-teal: rgba(23, 107, 112, 0.14);
+            --glass-shadow: 0 20px 44px -14px rgba(23, 107, 112, 0.16), 0 8px 20px -6px rgba(32, 55, 53, 0.08), 0 2px 6px rgba(32, 55, 53, 0.04);
+        }
+
+        html {
+            background-color: var(--bg-porcelain);
+        }
+
         body {
-            background-color: #ffffff;
-            color: #0f172a;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-porcelain);
+            color: var(--text-primary);
             overflow-x: hidden;
             position: relative;
             min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
 
-        /* Vibrant Multi-Color Gradient Layer underneath containers */
-        .gradient-mesh-bg {
+        .font-serif-editorial {
+            font-family: 'Lora', Georgia, 'Times New Roman', serif;
+        }
+
+        /* =========================================================================
+           FIXED AMBIENT ORB BACKDROP (NO SPIRAL RIBBON FOR READING/EDITING FOCUS)
+           ========================================================================= */
+        .ambient-backdrop {
             position: fixed;
             inset: 0;
+            width: 100%;
+            height: 100%;
             z-index: -1;
-            background-color: #ffffff;
-            background-image: 
-                radial-gradient(at 12% 18%, rgba(56, 189, 248, 0.42) 0px, transparent 50%),
-                radial-gradient(at 85% 12%, rgba(99, 102, 241, 0.35) 0px, transparent 48%),
-                radial-gradient(at 48% 52%, rgba(14, 165, 233, 0.28) 0px, transparent 55%),
-                radial-gradient(at 88% 82%, rgba(236, 72, 153, 0.26) 0px, transparent 50%),
-                radial-gradient(at 15% 88%, rgba(45, 212, 191, 0.35) 0px, transparent 50%),
-                linear-gradient(135deg, #ffffff 0%, #e0f2fe 45%, #dbeafe 75%, #f0f9ff 100%);
-        }
-
-        /* Floating animated color orbs to enhance glass refraction */
-        .ambient-orb {
-            position: fixed;
-            border-radius: 9999px;
-            filter: blur(65px);
-            z-index: -1;
-            opacity: 0.65;
             pointer-events: none;
-            animation: floatOrb 18s infinite alternate ease-in-out;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 14% 18%, rgba(134, 183, 179, 0.28), transparent 46%),
+                radial-gradient(circle at 84% 16%, rgba(23, 107, 112, 0.12), transparent 44%),
+                radial-gradient(circle at 64% 84%, rgba(134, 183, 179, 0.24), transparent 48%),
+                var(--bg-porcelain);
         }
-        .orb-1 {
-            width: 420px;
-            height: 420px;
-            background: linear-gradient(135deg, #38bdf8, #818cf8);
+
+        .ambient-orb {
+            position: absolute;
+            border-radius: 9999px;
+            pointer-events: none;
+            will-change: transform;
+        }
+
+        .orb-sage {
+            width: clamp(260px, 36vw, 500px);
+            height: clamp(260px, 36vw, 500px);
             top: 4%;
-            left: 6%;
+            left: -6%;
+            background: radial-gradient(circle at 35% 35%, rgba(134, 183, 179, 0.62) 0%, rgba(134, 183, 179, 0.20) 55%, transparent 78%);
+            filter: blur(66px);
+            animation: float-slow 16s ease-in-out infinite;
         }
-        .orb-2 {
-            width: 480px;
-            height: 480px;
-            background: linear-gradient(135deg, #60a5fa, #c084fc, #f472b6);
+
+        .orb-mint {
+            width: clamp(280px, 38vw, 520px);
+            height: clamp(240px, 30vw, 420px);
             bottom: 6%;
-            right: 5%;
-            animation-delay: -6s;
-        }
-        .orb-3 {
-            width: 340px;
-            height: 340px;
-            background: linear-gradient(135deg, #2dd4bf, #38bdf8);
-            top: 42%;
-            left: 44%;
-            animation-delay: -11s;
+            left: 24%;
+            background: radial-gradient(circle at 40% 40%, rgba(186, 224, 217, 0.68) 0%, rgba(134, 183, 179, 0.22) 55%, transparent 78%);
+            filter: blur(74px);
+            animation: float-medium 14s ease-in-out infinite reverse;
         }
 
-        @keyframes floatOrb {
-            0% { transform: translate(0, 0) scale(1); }
-            50% { transform: translate(25px, -20px) scale(1.06); }
-            100% { transform: translate(-20px, 25px) scale(0.96); }
+        .orb-teal {
+            width: clamp(240px, 32vw, 440px);
+            height: clamp(240px, 32vw, 440px);
+            top: 18%;
+            right: 2%;
+            background: radial-gradient(circle at 35% 35%, rgba(23, 107, 112, 0.20) 0%, rgba(134, 183, 179, 0.20) 52%, transparent 78%);
+            filter: blur(70px);
+            animation: float-drift 17s ease-in-out infinite;
         }
 
-        /* STRICT GLASSMORPHISM SPECIFICATION */
+        @keyframes float-slow {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(22px, -16px) scale(1.05); }
+        }
+
+        @keyframes float-medium {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-18px, 16px) scale(1.04); }
+        }
+
+        @keyframes float-drift {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-16px, -14px) scale(1.05); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .ambient-orb { animation: none; }
+        }
+
+        /* =========================================================================
+           ACADESTIAN SCHOLARLY TEAL LIGHT GLASSMORPHISM SURFACES
+           ========================================================================= */
+        .glass-nav {
+            background: rgba(241, 246, 243, 0.76);
+            backdrop-filter: blur(18px) saturate(145%);
+            -webkit-backdrop-filter: blur(18px) saturate(145%);
+            border-bottom: 1px solid rgba(23, 107, 112, 0.12);
+            box-shadow: 0 8px 28px -10px rgba(23, 107, 112, 0.10);
+        }
+
+        .brand-lockup {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            text-decoration: none;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .brand-lockup:hover {
+            transform: translateY(-1px);
+        }
+
+        .brand-lockup:hover svg {
+            filter: drop-shadow(0 4px 10px rgba(23, 107, 112, 0.24));
+        }
+
         .glass-container {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 12px 32px -8px rgba(14, 116, 144, 0.12);
+            background: rgba(255, 255, 255, 0.62);
+            backdrop-filter: blur(18px) saturate(140%);
+            -webkit-backdrop-filter: blur(18px) saturate(140%);
+            border: 1px solid var(--glass-border-light);
+            box-shadow:
+                inset 0 1px 1px rgba(255, 255, 255, 0.94),
+                inset 0 0 0 1px var(--glass-border-teal),
+                var(--glass-shadow);
         }
 
-        /* Light Blue Tinted Glass Sub-containers */
-        .glass-blue-tint {
-            background: linear-gradient(135deg, rgba(224, 242, 254, 0.48), rgba(186, 230, 253, 0.24));
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.45);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 6px 20px -4px rgba(2, 132, 199, 0.08);
+        .glass-sage-tint {
+            background: linear-gradient(135deg, rgba(241, 246, 243, 0.76) 0%, rgba(255, 255, 255, 0.58) 100%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(134, 183, 179, 0.42);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.88),
+                0 8px 20px -8px rgba(23, 107, 112, 0.11),
+                0 2px 6px -2px rgba(32, 55, 53, 0.05);
         }
 
-        /* Document Editor Surface */
         .document-surface {
-            background: rgba(255, 255, 255, 0.68);
+            background: rgba(255, 255, 255, 0.84);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.55);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 4px 20px rgba(15, 23, 42, 0.04);
+            border: 1px solid rgba(134, 183, 179, 0.45);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 4px 18px rgba(32, 55, 53, 0.04);
         }
 
-        /* Highlighted AI Cliché Spans */
+        .btn-scholarly {
+            background-color: var(--brand-teal);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow: 0 8px 20px -6px rgba(23, 107, 112, 0.38);
+            transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-scholarly:hover {
+            background-color: var(--brand-teal-hover);
+            box-shadow: 0 12px 24px -6px rgba(23, 107, 112, 0.46);
+        }
+
+        /* =========================================================================
+           HARMONIZED ACADESTIAN HIGHLIGHT PALETTE
+           (Scholarly Teal, Soft Sage, Warm Amber, Muted Rose, Slate Teal)
+           ========================================================================= */
         .ai-flag {
             display: inline;
             padding: 2px 5px;
             margin: 0 1px;
             border-radius: 6px;
             cursor: pointer;
-            font-weight: 500;
+            font-weight: 600;
             transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
             position: relative;
             box-decoration-break: clone;
@@ -151,78 +244,78 @@
             filter: brightness(0.96);
         }
 
-        /* Category 1: Overused AI Verbs & Action Clichés (Sky/Blue Alert) */
+        /* Category 1: Overused AI Verbs (Scholarly Teal #176B70) */
         .flag-verb {
-            background-color: rgba(14, 165, 233, 0.18);
-            border-bottom: 2px solid #0284c7;
-            color: #0369a1;
+            background-color: rgba(23, 107, 112, 0.14);
+            border-bottom: 2px solid #176B70;
+            color: #12565A;
         }
         .flag-verb.active-flag {
-            background-color: #0284c7;
+            background-color: #176B70;
             color: #ffffff;
-            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.25);
+            box-shadow: 0 0 0 3px rgba(23, 107, 112, 0.26);
         }
 
-        /* Category 2: Florid Metaphors & Abstract Nouns (Purple/Indigo Alert) */
+        /* Category 2: Florid Metaphors & Abstract Nouns (Soft Sage #5A9A95 / #86B7B3) */
         .flag-noun {
-            background-color: rgba(139, 92, 246, 0.18);
-            border-bottom: 2px solid #7c3aed;
-            color: #5b21b6;
+            background-color: rgba(134, 183, 179, 0.32);
+            border-bottom: 2px solid #4A8B86;
+            color: #203735;
         }
         .flag-noun.active-flag {
-            background-color: #7c3aed;
+            background-color: #4A8B86;
             color: #ffffff;
-            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.25);
+            box-shadow: 0 0 0 3px rgba(74, 139, 134, 0.28);
         }
 
-        /* Category 3: Formulaic Transitions & Hedging (Amber/Rose Alert) */
+        /* Category 3: Formulaic Transitions & Phrases (Warm Amber #D97706) */
         .flag-transition {
-            background-color: rgba(245, 158, 11, 0.22);
-            border-bottom: 2px solid #d97706;
-            color: #92400e;
+            background-color: rgba(217, 119, 6, 0.15);
+            border-bottom: 2px solid #D97706;
+            color: #92400E;
         }
         .flag-transition.active-flag {
-            background-color: #d97706;
+            background-color: #D97706;
             color: #ffffff;
-            box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.25);
+            box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.26);
         }
 
-        /* Category 4: Hyperbolic Adjectives (Rose Alert) */
+        /* Category 4: Hyperbolic Adjectives (Slate Teal #3B6B73) */
         .flag-adjective {
-            background-color: rgba(244, 63, 94, 0.16);
-            border-bottom: 2px solid #e11d48;
-            color: #9f1239;
+            background-color: rgba(59, 107, 115, 0.16);
+            border-bottom: 2px solid #3B6B73;
+            color: #23474D;
         }
         .flag-adjective.active-flag {
-            background-color: #e11d48;
+            background-color: #3B6B73;
             color: #ffffff;
-            box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.25);
+            box-shadow: 0 0 0 3px rgba(59, 107, 115, 0.28);
         }
 
-        /* Category 5: Stylometric Structural Patterns (Teal/Emerald Dashed Underline) */
+        /* Category 5: Stylometric Structural Patterns (Muted Rose #BE4B62 Dashed Underline) */
         .flag-structural {
-            background-color: rgba(13, 148, 136, 0.16);
-            border-bottom: 2px dashed #0d9488;
-            color: #115e59;
+            background-color: rgba(190, 75, 98, 0.13);
+            border-bottom: 2px dashed #BE4B62;
+            color: #8F2B40;
         }
         .flag-structural.active-flag {
-            background-color: #0d9488;
+            background-color: #BE4B62;
             color: #ffffff;
             border-bottom-style: solid;
-            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.28);
+            box-shadow: 0 0 0 3px rgba(190, 75, 98, 0.28);
         }
 
         /* Replaced Humanized Highlight Flash */
         @keyframes replacementPulse {
-            0% { background-color: rgba(16, 185, 129, 0.45); }
+            0% { background-color: rgba(23, 107, 112, 0.34); }
             100% { background-color: transparent; }
         }
         .humanized-flash {
             animation: replacementPulse 2.2s ease-out forwards;
             border-radius: 4px;
             padding: 1px 3px;
-            color: #065f46;
-            font-weight: 500;
+            color: #12565A;
+            font-weight: 600;
         }
 
         /* Custom Scrollbar */
@@ -231,15 +324,15 @@
             height: 8px;
         }
         ::-webkit-scrollbar-track {
-            background: rgba(241, 245, 249, 0.4);
+            background: rgba(241, 246, 243, 0.7);
             border-radius: 8px;
         }
         ::-webkit-scrollbar-thumb {
-            background: rgba(148, 163, 184, 0.5);
+            background: rgba(134, 183, 179, 0.65);
             border-radius: 8px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: rgba(100, 116, 139, 0.7);
+            background: rgba(23, 107, 112, 0.65);
         }
 
         /* Gauge SVG transition */
@@ -268,7 +361,7 @@
         .offline-fallback-active button, .offline-fallback-active select, .offline-fallback-active input {
             padding: 6px 12px;
             border-radius: 8px;
-            border: 1px solid rgba(14, 116, 144, 0.3);
+            border: 1px solid rgba(23, 107, 112, 0.3);
             cursor: pointer;
             margin: 2px;
         }
@@ -280,111 +373,146 @@
         }
     </style>
 </head>
-<body class="antialiased selection:bg-sky-200 selection:text-sky-900 flex flex-col min-h-screen">
+<body class="antialiased selection:bg-[#86B7B3]/35 selection:text-[#203735] flex flex-col min-h-screen">
 
-    <!-- Vibrant Multi-Color Mesh Background Layer -->
-    <div class="gradient-mesh-bg"></div>
-    <div class="ambient-orb orb-1"></div>
-    <div class="ambient-orb orb-2"></div>
-    <div class="ambient-orb orb-3"></div>
+    <!-- Soft Fixed Ambient Orbs Backdrop (Porcelain + Scholarly Teal + Soft Sage) -->
+    <div class="ambient-backdrop" aria-hidden="true">
+        <div class="ambient-orb orb-sage"></div>
+        <div class="ambient-orb orb-mint"></div>
+        <div class="ambient-orb orb-teal"></div>
+    </div>
 
-    <!-- Top Navigation / Header Bar -->
-    <header class="sticky top-0 z-30 px-4 sm:px-8 pt-4 pb-2">
-        <div class="max-w-7xl mx-auto glass-container rounded-2xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-4">
-            <!-- Brand Identity -->
-            <div class="flex items-center gap-3.5">
-                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-sky-500 to-blue-700 flex items-center justify-center text-white shadow-md shadow-sky-500/20 border border-white/40">
-                    <i data-lucide="waypoints" class="w-6 h-6"></i>
+    <!-- Streamlined Frosted-Glass Acadestian Top Navbar -->
+    <nav class="glass-nav sticky top-0 z-40" aria-label="Acadestian Navigation">
+        <div class="max-w-7xl w-full mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
+            <a href="index.html" class="brand-lockup focus:outline-none" aria-label="Acadestian Home">
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 120 108"
+                    height="30"
+                    class="block h-[30px] w-auto shrink-0"
+                    fill="#176B70"
+                    role="img"
+                    aria-label="Acadestian Intellectual Ascent Monogram"
+                >
+                    <!-- Part 1 — Sweeping Right Pillar (Progress) -->
+                    <path d="M 42 37 C 48 21, 56 5, 68 5 C 76 5, 81 12, 85 21 L 112 88 C 115 95, 111 103, 101 104 C 91 105, 85 98, 82 90 L 61 34 C 58 26, 52 24, 42 37 Z" />
+                    <!-- Part 2 — Middle Curved Wedge (Discovery) -->
+                    <path d="M 15 76 C 26 59, 44 45, 57 46 C 62 46, 64 51, 66 56 C 68 61, 66 64, 61 63 C 46 61, 31 63, 15 76 Z" />
+                    <!-- Part 3 — Bottom Curved Wedge (Knowledge) -->
+                    <path d="M 3 102 C 19 85, 45 74, 65 75 C 71 75, 73 80, 75 87 C 77 93, 75 97, 68 96 C 46 94, 24 94, 3 102 Z" />
+                </svg>
+                <div class="flex items-baseline gap-2.5">
+                    <span class="font-serif-editorial text-[1.35rem] font-semibold tracking-tight text-[#203735]">
+                        Acadestian
+                    </span>
+                    <span class="hidden sm:inline text-xs font-medium text-[#5A7572]">
+                        Focus made effortless.
+                    </span>
+                </div>
+            </a>
+
+            <!-- App Switcher Links -->
+            <div class="flex items-center gap-2 sm:gap-5">
+                <a href="RRL.html" class="text-xs sm:text-sm font-medium text-[#486361] hover:text-[#176B70] transition-colors">
+                    RRL Similarity
+                </a>
+                <a href="index.html#apps" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-[#176B70] bg-white/65 hover:bg-white/95 border border-[#86B7B3]/50 shadow-sm transition-all">
+                    <span>All Apps</span>
+                    <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dedicated Frosted-Glass Switchback Workspace Toolbar (Aligned to max-w-7xl) -->
+    <header class="relative z-30 max-w-7xl w-full mx-auto px-4 sm:px-8 pt-5 pb-1">
+        <div class="glass-container rounded-2xl px-5 py-3.5 flex flex-wrap lg:flex-nowrap items-center justify-between gap-3">
+            <!-- Switchback Workspace Identity -->
+            <div class="flex items-center gap-3 shrink-0">
+                <div class="w-10 h-10 rounded-xl bg-[#176B70] flex items-center justify-center text-white shadow-md shadow-[#176B70]/25 border border-white/30">
+                    <i data-lucide="waypoints" class="w-5 h-5"></i>
                 </div>
                 <div>
-                    <div class="flex items-center gap-2.5">
-                        <h1 class="text-xl font-extrabold tracking-tight text-slate-900">Switchback</h1>
-                        <span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-100/90 text-sky-800 border border-sky-300/60">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h1 class="font-serif-editorial text-lg sm:text-xl font-bold tracking-tight text-[#203735] leading-none">Switchback</h1>
+                        <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#176B70]/10 text-[#176B70] border border-[#176B70]/25">
                             Academic Edition
                         </span>
                     </div>
-                    <p class="text-xs text-slate-600 font-medium">Privacy-First Lexical &amp; 7-Axis Stylometric Thesis Detector</p>
+                    <p class="text-[11px] text-[#486361] font-medium mt-0.5">Privacy-First Lexical &amp; 7-Axis Stylometric Thesis Detector</p>
                 </div>
             </div>
 
-            <!-- Sample Preset Selector & Quick Actions -->
-            <div class="flex flex-wrap items-center gap-2.5">
+            <!-- Single-Row Sample Preset Selector & Workspace Controls -->
+            <div class="flex flex-wrap lg:flex-nowrap items-center gap-2">
                 <div class="relative">
-                    <select id="sampleSelect" aria-label="Select Sample Thesis Excerpt" class="glass-blue-tint text-xs sm:text-sm font-medium text-slate-800 rounded-xl pl-3.5 pr-8 py-2 appearance-none cursor-pointer hover:border-sky-400 transition focus:outline-none focus:ring-2 focus:ring-sky-400/50">
-                        <option value="sociology">Sample 1: Graduate Thesis (Cliché + Structural AI)</option>
-                        <option value="stealth_ai">Sample 2: "Stealth AI" Draft (Zero Clichés, High Stylometrics)</option>
-                        <option value="biotech">Sample 3: Doctoral Dissertation (Bioethics & AI)</option>
-                        <option value="economics">Sample 4: Undergrad Capstone (Macroeconomics)</option>
+                    <select id="sampleSelect" aria-label="Select Sample Thesis Excerpt" class="glass-sage-tint text-xs font-medium text-[#203735] rounded-xl pl-3 pr-7 py-2 appearance-none cursor-pointer hover:border-[#176B70]/50 transition focus:outline-none focus:ring-2 focus:ring-[#176B70]/35 max-w-[230px] sm:max-w-[250px] truncate">
+                        <option value="sociology">Sample 1: Graduate Thesis (Cliché + AI)</option>
+                        <option value="stealth_ai">Sample 2: "Stealth AI" (Zero Clichés)</option>
+                        <option value="biotech">Sample 3: Doctoral (Bioethics &amp; AI)</option>
+                        <option value="economics">Sample 4: Undergrad (Macroeconomics)</option>
                     </select>
-                    <i data-lucide="chevron-down" class="w-4 h-4 text-slate-600 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-[#486361] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
                 </div>
 
-                <button id="loadSampleBtn" class="glass-blue-tint hover:bg-sky-100/60 text-sky-900 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition active:scale-95">
-                    <i data-lucide="book-open-check" class="w-4 h-4 text-sky-600"></i>
+                <button id="loadSampleBtn" class="glass-sage-tint hover:bg-white/90 text-[#203735] text-xs font-semibold px-3 py-2 rounded-xl flex items-center gap-1.5 transition active:scale-95 shrink-0">
+                    <i data-lucide="book-open-check" class="w-3.5 h-3.5 text-[#176B70]"></i>
                     <span>Load Sample</span>
                 </button>
 
                 <input id="fileUploadInput" type="file" accept=".txt,.md,.tex" class="hidden" aria-label="Upload thesis text file">
-                <button id="uploadFileBtn" class="glass-blue-tint hover:bg-sky-100/60 text-sky-950 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition active:scale-95" title="Upload a .txt, .md, or .tex thesis chapter to scan">
-                    <i data-lucide="upload" class="w-4 h-4 text-sky-600"></i>
-                    <span class="hidden sm:inline">Upload File</span>
+                <button id="uploadFileBtn" class="glass-sage-tint hover:bg-white/90 text-[#203735] text-xs font-semibold px-3 py-2 rounded-xl flex items-center gap-1.5 transition active:scale-95 shrink-0" title="Upload a .txt, .md, or .tex thesis chapter to scan">
+                    <i data-lucide="upload" class="w-3.5 h-3.5 text-[#176B70]"></i>
+                    <span class="hidden sm:inline">Upload</span>
                 </button>
 
-                <button id="toggleCustomDictBtn" class="glass-blue-tint hover:bg-sky-100/60 text-sky-950 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition active:scale-95" title="Add custom AI trigger phrases saved to your browser">
-                    <i data-lucide="plus-circle" class="w-4 h-4 text-sky-600"></i>
+                <button id="toggleCustomDictBtn" class="glass-sage-tint hover:bg-white/90 text-[#203735] text-xs font-semibold px-3 py-2 rounded-xl flex items-center gap-1.5 transition active:scale-95 shrink-0" title="Add custom AI trigger phrases saved to your browser">
+                    <i data-lucide="plus-circle" class="w-3.5 h-3.5 text-[#176B70]"></i>
                     <span class="hidden sm:inline">Custom Triggers</span>
                 </button>
 
-                <button id="runDiagnosticsBtn" class="glass-blue-tint hover:bg-emerald-100/70 text-emerald-950 border border-emerald-400/50 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition active:scale-95" title="Run automated offline self-test to verify lexical & stylometric detection">
-                    <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
+                <button id="runDiagnosticsBtn" class="btn-scholarly text-xs font-semibold px-3.5 py-2 rounded-xl flex items-center gap-1.5 active:scale-95 shrink-0" title="Run automated offline self-test to verify lexical &amp; stylometric detection">
+                    <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#F1F6F3]"></i>
                     <span>Verify Engine</span>
-                </button>
-
-                <button id="copyTextBtn" class="glass-container hover:bg-white/40 text-slate-700 text-xs sm:text-sm font-medium px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition active:scale-95" title="Copy current humanized document">
-                    <i data-lucide="copy" class="w-4 h-4 text-slate-600"></i>
-                    <span class="hidden sm:inline">Copy Text</span>
-                </button>
-
-                <button id="clearTextBtn" class="glass-container hover:bg-rose-50/50 text-rose-700 text-xs sm:text-sm font-medium px-3 py-2 rounded-xl flex items-center gap-1.5 transition active:scale-95" title="Clear document">
-                    <i data-lucide="trash-2" class="w-4 h-4"></i>
                 </button>
             </div>
         </div>
 
         <!-- Collapsible Custom Trigger Phrase Manager (Saved in localStorage) -->
-        <div id="customDictDrawer" class="hidden max-w-7xl mx-auto mt-2 glass-container rounded-2xl p-4 transition-all">
+        <div id="customDictDrawer" class="hidden mt-2.5 glass-container rounded-2xl p-4 transition-all">
             <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
                 <div>
-                    <h3 class="text-xs font-bold uppercase tracking-wider text-sky-950 flex items-center gap-1.5">
-                        <i data-lucide="bookmark-plus" class="w-4 h-4 text-sky-600"></i>
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-[#203735] flex items-center gap-1.5">
+                        <i data-lucide="bookmark-plus" class="w-4 h-4 text-[#176B70]"></i>
                         <span>Custom Offline Trigger Dictionary (Saved to Browser)</span>
                     </h3>
-                    <p class="text-xs text-slate-600">Add any specific word or multi-word phrase you want Switchback to flag as AI in your downloaded file.</p>
+                    <p class="text-xs text-[#486361] mt-0.5">Add any specific word or multi-word phrase you want Switchback to flag as AI in your local workspace.</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2 w-full md:w-auto">
-                    <input id="customTriggerPhraseInput" type="text" placeholder="e.g., plays a vital role" class="text-xs rounded-xl px-3 py-2 bg-white/80 border border-slate-300/80 focus:outline-none focus:ring-2 focus:ring-sky-400 text-slate-800 w-44">
-                    <input id="customTriggerAltInput" type="text" placeholder="Alternatives (comma-separated)" class="text-xs rounded-xl px-3 py-2 bg-white/80 border border-slate-300/80 focus:outline-none focus:ring-2 focus:ring-sky-400 text-slate-800 w-52">
-                    <button id="addCustomTriggerBtn" class="bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold px-3.5 py-2 rounded-xl transition shrink-0">
+                    <input id="customTriggerPhraseInput" type="text" placeholder="e.g., plays a vital role" class="text-xs rounded-xl px-3 py-2 bg-white/85 border border-[#86B7B3]/60 focus:outline-none focus:ring-2 focus:ring-[#176B70]/40 text-[#203735] placeholder:text-[#5A7572] w-44">
+                    <input id="customTriggerAltInput" type="text" placeholder="Alternatives (comma-separated)" class="text-xs rounded-xl px-3 py-2 bg-white/85 border border-[#86B7B3]/60 focus:outline-none focus:ring-2 focus:ring-[#176B70]/40 text-[#203735] placeholder:text-[#5A7572] w-52">
+                    <button id="addCustomTriggerBtn" class="btn-scholarly text-xs font-semibold px-3.5 py-2 rounded-xl shrink-0">
                         + Add Rule
                     </button>
                 </div>
             </div>
-            <div id="customTriggersList" class="flex flex-wrap items-center gap-2 mt-3 pt-2.5 border-t border-slate-300/40 text-xs">
+            <div id="customTriggersList" class="flex flex-wrap items-center gap-2 mt-3 pt-2.5 border-t border-[#86B7B3]/35 text-xs">
                 <!-- Populated dynamically -->
             </div>
         </div>
 
         <!-- Collapsible Offline Diagnostic & Calibration Report Drawer -->
-        <div id="diagnosticsDrawer" class="hidden max-w-7xl mx-auto mt-2 glass-container rounded-2xl p-4 border border-emerald-400/60 transition-all">
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3 border-b border-slate-300/50">
+        <div id="diagnosticsDrawer" class="hidden mt-2.5 glass-container rounded-2xl p-4 border border-[#176B70]/35 transition-all">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3 border-b border-[#86B7B3]/35">
                 <div class="flex items-center gap-2">
-                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-                    <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-950">
-                        Local & Offline Self-Diagnostic Verification Suite
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#176B70]"></span>
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-[#203735]">
+                        Local &amp; Offline Self-Diagnostic Verification Suite
                     </h3>
                 </div>
-                <button id="closeDiagnosticsBtn" class="text-xs font-semibold text-slate-500 hover:text-slate-800 px-2 py-0.5 rounded-lg">
-                    Close ×
+                <button id="closeDiagnosticsBtn" class="text-xs font-semibold text-[#486361] hover:text-[#203735] px-2 py-0.5 rounded-lg">
+                    Close &times;
                 </button>
             </div>
             <div id="diagnosticsResultsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
@@ -393,106 +521,115 @@
         </div>
     </header>
 
-    <!-- Main Workspace Container -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-5 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        
+    <!-- Main Workspace Container (Exact same max-w-7xl + px-4 sm:px-8 alignment) -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-4 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
         <!-- LEFT COLUMN: Document Analysis & Interactive Review Studio (7 Cols) -->
         <section class="lg:col-span-7 flex flex-col gap-5">
-            
+
             <!-- Primary Glassmorphism Editor Card -->
-            <div class="glass-container rounded-3xl p-5 sm:p-6 flex flex-col gap-4 relative">
-                
-                <!-- Mode Switcher & Status Header -->
-                <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-300/40">
-                    <div class="flex items-center gap-1.5 p-1 rounded-xl glass-blue-tint">
-                        <button id="modeInteractiveBtn" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 bg-white text-sky-900 shadow-sm">
-                            <i data-lucide="scan-Search" class="w-4 h-4 text-sky-600"></i>
-                            <span>Interactive Scan View</span>
-                            <span id="badgeFlagCount" class="ml-1 px-1.5 py-0.2 bg-sky-100 text-sky-800 rounded-md text-xs font-bold">0</span>
-                        </button>
-                        <button id="modeRawEditBtn" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
-                            <i data-lucide="pen-line" class="w-4 h-4"></i>
-                            <span>Raw Paste / Edit</span>
-                        </button>
+            <div class="glass-container rounded-3xl p-4 sm:p-5 flex flex-col gap-3 relative">
+
+                <!-- Compact Mode Switcher, Inline Private Status & Document Actions -->
+                <div class="flex flex-wrap items-center justify-between gap-2.5 pb-2.5 border-b border-[#86B7B3]/30">
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <div class="flex items-center gap-1 p-1 rounded-xl glass-sage-tint">
+                            <button id="modeInteractiveBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 bg-[#176B70] text-white shadow-sm">
+                                <i data-lucide="scan-search" class="w-3.5 h-3.5"></i>
+                                <span>Interactive Scan</span>
+                                <span id="badgeFlagCount" class="ml-0.5 px-1.5 py-0.5 bg-white/20 text-white rounded-md text-[11px] font-bold">0</span>
+                            </button>
+                            <button id="modeRawEditBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 text-[#486361] hover:text-[#203735]">
+                                <i data-lucide="pen-line" class="w-3.5 h-3.5"></i>
+                                <span>Raw Paste / Edit</span>
+                            </button>
+                        </div>
+
+                        <div class="hidden sm:inline-flex items-center gap-1.5 text-[11px] text-[#5A7572] font-medium">
+                            <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#176B70] animate-pulse"></span>
+                            <span id="scanStatusLabel">100% Private</span>
+                        </div>
                     </div>
 
-                    <div class="flex items-center gap-2 text-xs text-slate-600 font-medium">
-                        <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                        <span id="scanStatusLabel">Client-Side 7-Axis Scanner Active (100% Private)</span>
+                    <!-- Document-Level Actions (Copy & Clear placed right beside the editor) -->
+                    <div class="flex items-center gap-1.5">
+                        <button id="copyTextBtn" class="glass-sage-tint hover:bg-white/90 text-[#486361] hover:text-[#203735] text-xs font-semibold px-3 py-1.5 rounded-xl flex items-center gap-1.5 transition active:scale-95" title="Copy current humanized document">
+                            <i data-lucide="copy" class="w-3.5 h-3.5 text-[#176B70]"></i>
+                            <span>Copy</span>
+                        </button>
+                        <button id="clearTextBtn" class="glass-sage-tint hover:bg-[#BE4B62]/10 text-[#9F2C43] border-[#BE4B62]/30 text-xs font-semibold px-2.5 py-1.5 rounded-xl flex items-center gap-1 transition active:scale-95" title="Clear document">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            <span class="hidden sm:inline">Clear</span>
+                        </button>
                     </div>
                 </div>
 
-                <!-- Category Filter Pills & Legend -->
-                <div class="flex flex-wrap items-center justify-between gap-2 px-1">
-                    <div class="flex flex-wrap items-center gap-1.5 text-xs">
-                        <span class="text-slate-500 font-medium mr-1">Filter Signals:</span>
-                        <button data-filter="all" class="category-pill active px-2.5 py-1 rounded-lg font-semibold bg-slate-800 text-white transition">
+                <!-- Compact Category Filter Pills & Inline Auto-Humanize Action -->
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                        <button data-filter="all" class="category-pill active px-2.5 py-1 rounded-lg font-semibold bg-[#203735] text-white transition">
                             All Signals
                         </button>
-                        <button data-filter="structural" class="category-pill px-2.5 py-1 rounded-lg font-medium bg-teal-500/15 text-teal-900 border border-teal-400/40 hover:bg-teal-500/25 transition flex items-center gap-1.5" title="Participial -ing tails, passive hedging, nominalization clusters, and correlative syntax">
-                            <span class="w-2 h-2 rounded-full bg-teal-600"></span> Structural Heuristics
+                        <button data-filter="structural" class="category-pill px-2 py-1 rounded-lg font-medium bg-[#BE4B62]/12 text-[#8F2B40] border border-[#BE4B62]/35 hover:bg-[#BE4B62]/20 transition flex items-center gap-1" title="Participial -ing tails, passive hedging, nominalization clusters, and correlative syntax">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#BE4B62]"></span> Structural
                         </button>
-                        <button data-filter="verb" class="category-pill px-2.5 py-1 rounded-lg font-medium bg-sky-500/15 text-sky-900 border border-sky-400/40 hover:bg-sky-500/25 transition flex items-center gap-1.5">
-                            <span class="w-2 h-2 rounded-full bg-sky-600"></span> AI Verbs
+                        <button data-filter="verb" class="category-pill px-2 py-1 rounded-lg font-medium bg-[#176B70]/12 text-[#12565A] border border-[#176B70]/35 hover:bg-[#176B70]/20 transition flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#176B70]"></span> AI Verbs
                         </button>
-                        <button data-filter="noun" class="category-pill px-2.5 py-1 rounded-lg font-medium bg-violet-500/15 text-violet-900 border border-violet-400/40 hover:bg-violet-500/25 transition flex items-center gap-1.5">
-                            <span class="w-2 h-2 rounded-full bg-violet-600"></span> Florid Nouns
+                        <button data-filter="noun" class="category-pill px-2 py-1 rounded-lg font-medium bg-[#86B7B3]/30 text-[#203735] border border-[#5A9A95]/50 hover:bg-[#86B7B3]/45 transition flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#4A8B86]"></span> Nouns
                         </button>
-                        <button data-filter="transition" class="category-pill px-2.5 py-1 rounded-lg font-medium bg-amber-500/15 text-amber-900 border border-amber-400/40 hover:bg-amber-500/25 transition flex items-center gap-1.5">
-                            <span class="w-2 h-2 rounded-full bg-amber-600"></span> Transitions & Phrases
+                        <button data-filter="transition" class="category-pill px-2 py-1 rounded-lg font-medium bg-[#D97706]/12 text-[#92400E] border border-[#D97706]/35 hover:bg-[#D97706]/20 transition flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#D97706]"></span> Transitions
                         </button>
-                        <button data-filter="adjective" class="category-pill px-2.5 py-1 rounded-lg font-medium bg-rose-500/15 text-rose-900 border border-rose-400/40 hover:bg-rose-500/25 transition flex items-center gap-1.5">
-                            <span class="w-2 h-2 rounded-full bg-rose-600"></span> Hyperbolic Adj.
+                        <button data-filter="adjective" class="category-pill px-2 py-1 rounded-lg font-medium bg-[#3B6B73]/14 text-[#23474D] border border-[#3B6B73]/35 hover:bg-[#3B6B73]/22 transition flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#3B6B73]"></span> Adj.
+                        </button>
+                    </div>
+
+                    <div id="interactiveBanner" class="flex items-center gap-2">
+                        <span class="hidden xl:inline text-[11px] text-[#5A7572]">Click any highlight to revise</span>
+                        <button id="autoHumanizeBtn" class="shrink-0 btn-scholarly text-xs font-semibold px-3 py-1.5 rounded-lg flex items-center gap-1.5 active:scale-95" title="Automatically replace all detected clichés with top academic alternatives">
+                            <i data-lucide="wand-sparkles" class="w-3.5 h-3.5"></i>
+                            <span>Auto-Humanize All</span>
                         </button>
                     </div>
                 </div>
 
-                <!-- Helper Instruction Banner -->
-                <div id="interactiveBanner" class="glass-blue-tint rounded-xl px-4 py-2.5 flex items-center justify-between gap-3 text-xs text-sky-950">
-                    <div class="flex items-center gap-2.5">
-                        <i data-lucide="mouse-pointer-click" class="w-4 h-4 text-sky-600 shrink-0"></i>
-                        <span><strong>Click any highlighted phrase</strong> in your thesis excerpt below to inspect why AI detectors flag it and swap in a scholarly alternative.</span>
-                    </div>
-                    <button id="autoHumanizeBtn" class="shrink-0 bg-sky-600 hover:bg-sky-700 text-white font-semibold px-3 py-1.5 rounded-lg shadow-sm transition flex items-center gap-1.5 active:scale-95" title="Automatically replace all detected clichés with top academic alternatives">
-                        <i data-lucide="wand-sparkles" class="w-3.5 h-3.5"></i>
-                        <span>Auto-Humanize All</span>
-                    </button>
-                </div>
-
-                <!-- INTERACTIVE HIGHLIGHT DOCUMENT VIEW -->
-                <div id="interactiveViewContainer" class="document-surface rounded-2xl p-5 sm:p-7 min-h-[420px] max-h-[600px] overflow-y-auto font-serif text-base sm:text-[17px] leading-relaxed text-slate-800 whitespace-pre-wrap select-text">
+                <!-- INTERACTIVE HIGHLIGHT DOCUMENT VIEW (Inter Sans-Serif) -->
+                <div id="interactiveViewContainer" class="document-surface rounded-2xl p-5 sm:p-6 min-h-[460px] max-h-[640px] overflow-y-auto font-sans text-[15px] sm:text-base leading-[1.78] text-[#203735] whitespace-pre-wrap select-text">
                     <!-- Dynamically populated with highlighted spans -->
                 </div>
 
                 <!-- RAW TEXTAREA INPUT VIEW (Hidden when in Interactive Mode) -->
                 <div id="rawEditContainer" class="hidden flex-col gap-3">
-                    <textarea id="thesisInput" rows="16" placeholder="Paste your undergraduate essay, master's thesis, literature review, or dissertation chapter here to scan for LLM watermarks and formulaic phrasing..." class="document-surface w-full rounded-2xl p-5 sm:p-6 font-serif text-base sm:text-[17px] leading-relaxed text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/50 resize-y min-h-[420px]"></textarea>
+                    <textarea id="thesisInput" rows="17" placeholder="Paste your undergraduate essay, master's thesis, literature review, or dissertation chapter here to scan for LLM watermarks and formulaic phrasing..." class="document-surface w-full rounded-2xl p-5 sm:p-6 font-sans text-[15px] sm:text-base leading-[1.78] text-[#203735] placeholder:text-[#5A7572] focus:outline-none focus:ring-2 focus:ring-[#176B70]/45 resize-y min-h-[460px]"></textarea>
                     <div class="flex justify-end">
-                        <button id="applyRawChangesBtn" class="bg-sky-600 hover:bg-sky-700 text-white font-semibold text-sm px-5 py-2.5 rounded-xl shadow-md shadow-sky-600/20 flex items-center gap-2 transition">
+                        <button id="applyRawChangesBtn" class="btn-scholarly font-semibold text-sm px-5 py-2.5 rounded-xl flex items-center gap-2">
                             <i data-lucide="check-circle-2" class="w-4 h-4"></i>
-                            <span>Scan & Return to Interactive Highlights</span>
+                            <span>Scan &amp; Return to Interactive Highlights</span>
                         </button>
                     </div>
                 </div>
 
                 <!-- Bottom Document Metrics Bar -->
-                <div class="pt-2 border-t border-slate-300/40 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-600 font-medium">
+                <div class="pt-2 border-t border-[#86B7B3]/30 flex flex-wrap items-center justify-between gap-4 text-xs text-[#486361] font-medium">
                     <div class="flex flex-wrap items-center gap-4">
                         <span class="flex items-center gap-1.5">
-                            <i data-lucide="file-text" class="w-3.5 h-3.5 text-sky-600"></i>
-                            Words: <strong id="metricWordCount" class="text-slate-900">0</strong>
+                            <i data-lucide="file-text" class="w-3.5 h-3.5 text-[#176B70]"></i>
+                            Words: <strong id="metricWordCount" class="text-[#203735]">0</strong>
                         </span>
                         <span class="flex items-center gap-1.5">
-                            <i data-lucide="align-left" class="w-3.5 h-3.5 text-sky-600"></i>
-                            Sentences: <strong id="metricSentenceCount" class="text-slate-900">0</strong>
+                            <i data-lucide="align-left" class="w-3.5 h-3.5 text-[#176B70]"></i>
+                            Sentences: <strong id="metricSentenceCount" class="text-[#203735]">0</strong>
                         </span>
                         <span class="flex items-center gap-1.5">
-                            <i data-lucide="activity" class="w-3.5 h-3.5 text-sky-600"></i>
-                            Avg. Sentence Length: <strong id="metricAvgSentence" class="text-slate-900">0 words</strong>
+                            <i data-lucide="activity" class="w-3.5 h-3.5 text-[#176B70]"></i>
+                            Avg. Sentence: <strong id="metricAvgSentence" class="text-[#203735]">0 words</strong>
                         </span>
                     </div>
                     <div class="flex items-center gap-2">
-                        <span id="humanizedCounterBadge" class="px-2.5 py-0.5 rounded-full bg-emerald-100/80 text-emerald-800 border border-emerald-300 font-semibold hidden">
+                        <span id="humanizedCounterBadge" class="px-2.5 py-0.5 rounded-full bg-[#176B70]/12 text-[#176B70] border border-[#176B70]/30 font-semibold hidden">
                             0 Revisions Applied
                         </span>
                     </div>
@@ -500,72 +637,257 @@
             </div>
         </section>
 
-        <!-- RIGHT COLUMN: AI Probability Gauge, Personalized Review System & Cliché Breakdown (5 Cols) -->
+        <!-- RIGHT COLUMN: AI Probability Score (Top), Personalized Review System, & Cliché List (5 Cols) -->
         <aside class="lg:col-span-5 flex flex-col gap-5">
 
-            <!-- CARD 1: Personalized Review & Replacement Inspector (Active on Click) -->
-            <div id="reviewInspectorCard" class="glass-container rounded-3xl p-5 sm:p-6 border-2 border-sky-400/40 transition-all duration-300 relative overflow-hidden">
+            <!-- CARD 1 (TOP PRIORITY): AI Probability Score & Collapsible 7-Axis Breakdown -->
+            <div class="glass-container rounded-3xl p-5 flex flex-col gap-3.5">
+                <div class="flex items-center justify-between gap-2">
+                    <div>
+                        <h2 class="font-serif-editorial text-base sm:text-lg font-bold text-[#203735]">AI Probability Score</h2>
+                        <p class="text-xs text-[#486361]">Estimated likelihood of LLM stylistic watermarking</p>
+                    </div>
+                    <span id="riskVerdictBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-[#D97706]/15 text-[#92400E] border border-[#D97706]/35 shrink-0">
+                        Moderate Signal
+                    </span>
+                </div>
+
+                <!-- Semi-Circular SVG Gauge & Score Readout -->
+                <div class="glass-sage-tint rounded-2xl p-4 flex flex-col gap-3.5">
+                    <div class="flex flex-col sm:flex-row items-center gap-4">
+                        <div class="relative w-32 h-20 flex items-center justify-center shrink-0">
+                            <svg class="w-32 h-20 overflow-visible" viewBox="0 0 120 75">
+                                <!-- Background Track Arc -->
+                                <path d="M 12 65 A 48 48 0 0 1 108 65" fill="none" stroke="rgba(134, 183, 179, 0.42)" stroke-width="11" stroke-linecap="round"></path>
+                                <!-- Dynamic Value Arc (Total length ~150.8) -->
+                                <path id="scoreGaugeArc" class="gauge-arc" d="M 12 65 A 48 48 0 0 1 108 65" fill="none" stroke="#176B70" stroke-width="11" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="150.8"></path>
+                            </svg>
+                            <div class="absolute bottom-0.5 flex flex-col items-center">
+                                <span id="aiScoreValue" class="text-2xl font-extrabold text-[#203735] leading-none">0%</span>
+                                <span class="text-[9px] font-bold uppercase tracking-wider text-[#5A7572] mt-0.5">AI Likelihood</span>
+                            </div>
+                        </div>
+
+                        <div class="flex-1 min-w-0 text-center sm:text-left">
+                            <p id="scoreExplanationText" class="text-xs text-[#486361] leading-relaxed font-medium">
+                                Analyzing lexical clichés and 7-axis stylometric patterns across your thesis draft...
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2 pt-3 border-t border-[#86B7B3]/35 text-left">
+                        <div class="bg-white/80 rounded-xl px-2.5 py-2 border border-[#86B7B3]/35 min-w-0">
+                            <span class="block text-[10px] text-[#5A7572] font-semibold uppercase tracking-wide">Clichés</span>
+                            <span id="clicheDensityValue" class="block text-sm font-extrabold text-[#203735] mt-0.5">0.0%</span>
+                        </div>
+                        <div class="bg-white/80 rounded-xl px-2.5 py-2 border border-[#86B7B3]/35 min-w-0">
+                            <span class="block text-[10px] text-[#5A7572] font-semibold uppercase tracking-wide">Stylometric</span>
+                            <span id="stylometricScoreLabel" class="block text-sm font-extrabold text-[#203735] mt-0.5">0 / 100</span>
+                        </div>
+                        <div class="bg-white/80 rounded-xl px-2.5 py-2 border border-[#86B7B3]/35 min-w-0">
+                            <span class="block text-[10px] text-[#5A7572] font-semibold uppercase tracking-wide">Burstiness</span>
+                            <span id="burstinessValue" class="block text-xs font-extrabold text-[#203735] mt-0.5 break-words leading-tight">N/A</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3-Tier Document Composition Bar -->
+                <div class="glass-sage-tint rounded-2xl p-3 space-y-2">
+                    <div class="flex items-center justify-between text-[11px] font-bold flex-wrap gap-2">
+                        <span class="text-[#203735] uppercase tracking-wider">Sentence Classification</span>
+                        <div class="flex items-center gap-3">
+                            <span class="text-[#9F2C43]">AI: <strong id="compAiPct">0%</strong></span>
+                            <span class="text-[#92400E]">Mixed: <strong id="compMixedPct">0%</strong></span>
+                            <span class="text-[#176B70]">Human: <strong id="compHumanPct">100%</strong></span>
+                        </div>
+                    </div>
+                    <div class="w-full h-2 bg-[#D4E4E0] rounded-full overflow-hidden flex">
+                        <div id="compAiBar" class="h-full bg-[#BE4B62] transition-all duration-500" style="width: 0%"></div>
+                        <div id="compMixedBar" class="h-full bg-[#D97706] transition-all duration-500" style="width: 0%"></div>
+                        <div id="compHumanBar" class="h-full bg-[#176B70] transition-all duration-500" style="width: 100%"></div>
+                    </div>
+                </div>
+
+                <!-- Collapsible 7-Axis Stylometric Breakdown Toggle -->
+                <div class="glass-sage-tint rounded-2xl overflow-hidden">
+                    <button id="toggleSevenAxisBtn" type="button" aria-expanded="false" class="w-full px-4 py-2.5 flex items-center justify-between gap-2 text-left hover:bg-white/40 transition-colors">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-[#203735] flex items-center gap-1.5">
+                            <i data-lucide="cpu" class="w-3.5 h-3.5 text-[#176B70]"></i>
+                            <span>View 7-Axis Breakdown</span>
+                        </span>
+                        <div class="flex items-center gap-2">
+                            <span id="heuristicSummaryTag" class="text-[11px] font-semibold text-[#176B70]">7 Axes</span>
+                            <i id="sevenAxisChevron" data-lucide="chevron-down" class="w-4 h-4 text-[#486361] transition-transform duration-200"></i>
+                        </div>
+                    </button>
+
+                    <div id="sevenAxisContent" class="hidden px-4 pb-4 pt-1 border-t border-[#86B7B3]/30 space-y-2 text-xs">
+                        <!-- Axis 1: Participial Tail Clauses (-ing endings) -->
+                        <div>
+                            <div class="flex justify-between text-[11px] mb-0.5">
+                                <span class="text-[#486361] font-medium">1. Participial Tail Clauses (<code>, -ing...</code>)</span>
+                                <span id="heurParticipialLabel" class="font-bold text-[#203735]">0 detected</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-[#D4E4E0] rounded-full overflow-hidden">
+                                <div id="heurParticipialBar" class="h-full bg-[#176B70] rounded-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Axis 2: Sentence Length Uniformity / Low Burstiness -->
+                        <div>
+                            <div class="flex justify-between text-[11px] mb-0.5">
+                                <span class="text-[#486361] font-medium">2. Sentence Cadence Uniformity</span>
+                                <span id="heurUniformityLabel" class="font-bold text-[#203735]">0%</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-[#D4E4E0] rounded-full overflow-hidden">
+                                <div id="heurUniformityBar" class="h-full bg-[#3B8786] rounded-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Axis 3: Nominalization & Syllabic Density (-tion, -ment, -ity) -->
+                        <div>
+                            <div class="flex justify-between text-[11px] mb-0.5">
+                                <span class="text-[#486361] font-medium">3. Abstract Nominalization (<code>-tion/-ity/-ment</code>)</span>
+                                <span id="heurNominalLabel" class="font-bold text-[#203735]">0.0%</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-[#D4E4E0] rounded-full overflow-hidden">
+                                <div id="heurNominalBar" class="h-full bg-[#5A9A95] rounded-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Axis 4: Impersonal Hedging & Copula Framing -->
+                        <div>
+                            <div class="flex justify-between text-[11px] mb-0.5">
+                                <span class="text-[#486361] font-medium">4. Impersonal Hedging &amp; Passive Copulas</span>
+                                <span id="heurHedgingLabel" class="font-bold text-[#203735]">0 detected</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-[#D4E4E0] rounded-full overflow-hidden">
+                                <div id="heurHedgingBar" class="h-full bg-[#D97706] rounded-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Axis 5: Em-Dash, Colon & Correlative ("not only...but also") Cadence -->
+                        <div>
+                            <div class="flex justify-between text-[11px] mb-0.5">
+                                <span class="text-[#486361] font-medium">5. Em-Dash / Colon / Correlative Cadence</span>
+                                <span id="heurPunctLabel" class="font-bold text-[#203735]">0 markers</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-[#D4E4E0] rounded-full overflow-hidden">
+                                <div id="heurPunctBar" class="h-full bg-[#BE4B62] rounded-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Axis 6: Lexical Diversity & Vocabulary Flatness -->
+                        <div>
+                            <div class="flex justify-between text-[11px] mb-0.5">
+                                <span class="text-[#486361] font-medium">6. Vocabulary Predictability &amp; Repetition</span>
+                                <span id="heurEntropyLabel" class="font-bold text-[#203735]">0%</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-[#D4E4E0] rounded-full overflow-hidden">
+                                <div id="heurEntropyBar" class="h-full bg-[#3B6B73] rounded-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Axis 7: Rule-of-Three Triads & Formulaic Openers -->
+                        <div>
+                            <div class="flex justify-between text-[11px] mb-0.5">
+                                <span class="text-[#486361] font-medium">7. Rule-of-Three Triads &amp; Formulaic Openers</span>
+                                <span id="heurTriadLabel" class="font-bold text-[#203735]">0 patterns</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-[#D4E4E0] rounded-full overflow-hidden">
+                                <div id="heurTriadBar" class="h-full bg-[#176B70] rounded-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Sub-metrics Breakdown Bars -->
+                        <div class="grid grid-cols-2 gap-2.5 pt-2">
+                            <div class="bg-white/75 rounded-xl p-2.5 border border-[#86B7B3]/30">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="text-[11px] text-[#486361] font-medium">Total AI Signals</span>
+                                    <span id="statFlagCount" class="font-bold text-[#203735] text-xs">0</span>
+                                </div>
+                                <div class="w-full h-1.5 bg-[#D4E4E0] rounded-full overflow-hidden">
+                                    <div id="barFlagIntensity" class="h-full bg-[#BE4B62] rounded-full transition-all duration-500" style="width: 0%"></div>
+                                </div>
+                            </div>
+
+                            <div class="bg-white/75 rounded-xl p-2.5 border border-[#86B7B3]/30">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="text-[11px] text-[#486361] font-medium">Authentic Voice</span>
+                                    <span id="statAuthenticityScore" class="font-bold text-[#176B70] text-xs">100%</span>
+                                </div>
+                                <div class="w-full h-1.5 bg-[#D4E4E0] rounded-full overflow-hidden">
+                                    <div id="barAuthenticity" class="h-full bg-[#176B70] rounded-full transition-all duration-500" style="width: 100%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 2: Personalized Review & Replacement Inspector -->
+            <div id="reviewInspectorCard" class="glass-container rounded-3xl p-5 border border-[#176B70]/25 transition-all duration-300 relative overflow-hidden">
                 <div class="flex items-center justify-between gap-2 mb-3">
-                    <div class="flex items-center gap-2">
-                        <span class="w-8 h-8 rounded-lg bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-sky-700">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-lg bg-[#176B70]/12 border border-[#176B70]/25 flex items-center justify-center text-[#176B70]">
                             <i data-lucide="sparkles" class="w-4 h-4"></i>
                         </span>
                         <div>
-                            <h2 class="text-sm font-bold uppercase tracking-wider text-sky-950">Personalized Review System</h2>
-                            <p class="text-[11px] text-slate-600">Context-aware scholarly replacement engine</p>
+                            <h2 class="font-serif-editorial text-sm sm:text-base font-bold text-[#203735]">Personalized Review System</h2>
+                            <p class="text-[11px] text-[#5A7572]">Context-aware scholarly replacement engine</p>
                         </div>
                     </div>
                     <div id="inspectorNavControls" class="hidden items-center gap-1">
-                        <button id="prevFlagBtn" class="p-1.5 rounded-lg glass-blue-tint hover:bg-sky-200/50 text-slate-700 transition" title="Previous Flagged Phrase">
+                        <button id="prevFlagBtn" class="p-1.5 rounded-lg glass-sage-tint hover:bg-white text-[#203735] transition" title="Previous Flagged Phrase">
                             <i data-lucide="chevron-left" class="w-4 h-4"></i>
                         </button>
-                        <span id="inspectorIndexIndicator" class="text-xs font-semibold text-slate-700 px-1.5">1 / 1</span>
-                        <button id="nextFlagBtn" class="p-1.5 rounded-lg glass-blue-tint hover:bg-sky-200/50 text-slate-700 transition" title="Next Flagged Phrase">
+                        <span id="inspectorIndexIndicator" class="text-xs font-semibold text-[#203735] px-1.5">1 / 1</span>
+                        <button id="nextFlagBtn" class="p-1.5 rounded-lg glass-sage-tint hover:bg-white text-[#203735] transition" title="Next Flagged Phrase">
                             <i data-lucide="chevron-right" class="w-4 h-4"></i>
                         </button>
                     </div>
                 </div>
 
                 <!-- Empty State (when no flag is selected yet) -->
-                <div id="inspectorEmptyState" class="glass-blue-tint rounded-2xl p-5 text-center my-1">
-                    <div class="w-10 h-10 rounded-full bg-sky-500/15 text-sky-700 flex items-center justify-center mx-auto mb-2.5">
-                        <i data-lucide="Lightbulb" class="w-5 h-5"></i>
+                <div id="inspectorEmptyState" class="glass-sage-tint rounded-2xl p-4 text-center my-1">
+                    <div class="w-9 h-9 rounded-full bg-[#176B70]/12 text-[#176B70] flex items-center justify-center mx-auto mb-2">
+                        <i data-lucide="lightbulb" class="w-4 h-4"></i>
                     </div>
-                    <h3 class="text-sm font-bold text-slate-800 mb-1">Select a Highlighted Cliché to Humanize</h3>
-                    <p class="text-xs text-slate-600 leading-relaxed mb-3">
-                        Click any color-coded word or phrase in the document editor, or use the button below to step through each detected AI pattern one by one.
+                    <h3 class="font-serif-editorial text-sm font-bold text-[#203735] mb-1">Select a Highlighted Cliché to Humanize</h3>
+                    <p class="text-xs text-[#486361] leading-relaxed mb-3">
+                        Click any color-coded phrase in the editor, or step through each detected AI pattern one by one.
                     </p>
-                    <button id="inspectFirstFlagBtn" class="bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold px-4 py-2 rounded-xl shadow-sm transition inline-flex items-center gap-1.5">
+                    <button id="inspectFirstFlagBtn" class="btn-scholarly text-xs font-semibold px-4 py-2 rounded-xl inline-flex items-center gap-1.5">
                         <i data-lucide="play" class="w-3.5 h-3.5"></i>
                         <span>Inspect First Flagged Cliché</span>
                     </button>
                 </div>
 
                 <!-- Active Flag Inspection Content -->
-                <div id="inspectorActiveContent" class="hidden flex-col gap-3.5">
-                    <div class="glass-blue-tint rounded-2xl p-4">
+                <div id="inspectorActiveContent" class="hidden flex-col gap-3">
+                    <div class="glass-sage-tint rounded-2xl p-3.5">
                         <div class="flex items-center justify-between gap-2 mb-1.5">
-                            <span id="activeFlagCategoryBadge" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-sky-200/80 text-sky-900">
+                            <span id="activeFlagCategoryBadge" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-[#176B70]/14 text-[#176B70]">
                                 Overused Verb
                             </span>
-                            <span id="activeFlagSeverity" class="text-xs font-semibold text-rose-700 flex items-center gap-1">
+                            <span id="activeFlagSeverity" class="text-xs font-semibold text-[#9F2C43] flex items-center gap-1">
                                 <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i> High AI Signal
                             </span>
                         </div>
-                        <div class="flex items-baseline gap-2 mt-1">
-                            <span class="text-xs text-slate-500">Flagged Text:</span>
-                            <span id="activeFlagPhrase" class="text-base font-bold text-slate-900 font-serif bg-white/80 px-2.5 py-0.5 rounded-lg border border-slate-300/60">
+                        <div class="flex items-baseline gap-2 mt-1.5">
+                            <span class="text-xs text-[#5A7572]">Flagged Text:</span>
+                            <span id="activeFlagPhrase" class="text-sm font-bold text-[#203735] font-sans bg-white/90 px-2.5 py-0.5 rounded-lg border border-[#86B7B3]/50">
                                 "delve"
                             </span>
                         </div>
-                        <p id="activeFlagReason" class="text-xs text-slate-700 mt-2.5 leading-relaxed">
-                            Over-represented in RLHF-tuned models by over 1,400% compared to pre-2022 human academic corpora.
+                        <p id="activeFlagReason" class="text-xs text-[#486361] mt-2 leading-relaxed">
+                            Over-represented in RLHF-tuned models compared to pre-2022 human academic corpora.
                         </p>
                     </div>
 
                     <!-- Humanized Alternatives Selection -->
                     <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-[#5A7572] mb-2">
                             Click an Authentic Academic Alternative to Replace:
                         </label>
                         <div id="alternativesGrid" class="grid grid-cols-2 gap-2">
@@ -575,216 +897,34 @@
 
                     <!-- Custom Manual Input Option -->
                     <div class="flex items-center gap-2 pt-1">
-                        <input id="customReplacementInput" type="text" placeholder="Or type your own phrasing..." class="flex-1 text-xs rounded-xl px-3 py-2 bg-white/75 border border-slate-300/70 focus:outline-none focus:ring-2 focus:ring-sky-400 text-slate-800">
-                        <button id="applyCustomReplacementBtn" class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold px-3.5 py-2 rounded-xl transition shrink-0">
+                        <input id="customReplacementInput" type="text" placeholder="Or type your own phrasing..." class="flex-1 text-xs rounded-xl px-3 py-2 bg-white/85 border border-[#86B7B3]/60 focus:outline-none focus:ring-2 focus:ring-[#176B70]/40 text-[#203735] placeholder:text-[#5A7572]">
+                        <button id="applyCustomReplacementBtn" class="bg-[#203735] hover:bg-[#176B70] text-white text-xs font-semibold px-3.5 py-2 rounded-xl transition shrink-0">
                             Apply
                         </button>
                     </div>
 
                     <!-- Dismiss / Ignore Flag Action -->
-                    <div class="flex items-center justify-between pt-2 border-t border-slate-300/40 text-xs">
-                        <button id="ignoreSingleFlagBtn" class="text-slate-600 hover:text-slate-900 font-medium flex items-center gap-1 transition">
+                    <div class="flex items-center justify-between pt-2 border-t border-[#86B7B3]/30 text-xs">
+                        <button id="ignoreSingleFlagBtn" class="text-[#486361] hover:text-[#203735] font-medium flex items-center gap-1 transition">
                             <i data-lucide="eye-off" class="w-3.5 h-3.5"></i>
                             <span>Ignore this instance</span>
                         </button>
-                        <span class="text-[11px] text-slate-500">Matches case & punctuation automatically</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- CARD 2: AI Probability Score & Burstiness Metrics -->
-            <div class="glass-container rounded-3xl p-5 sm:p-6 flex flex-col gap-4">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <h2 class="text-base font-bold text-slate-900">AI Probability Score</h2>
-                        <p class="text-xs text-slate-600">Estimated likelihood of LLM stylistic watermarking</p>
-                    </div>
-                    <span id="riskVerdictBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300">
-                        Moderate Signal
-                    </span>
-                </div>
-
-                <!-- Semi-Circular SVG Gauge & Score Readout -->
-                <div class="glass-blue-tint rounded-2xl p-4 flex flex-col gap-4">
-                    <div class="flex flex-col sm:flex-row items-center gap-4">
-                        <div class="relative w-36 h-24 flex items-center justify-center shrink-0">
-                            <svg class="w-36 h-24 overflow-visible" viewBox="0 0 120 75">
-                                <!-- Background Track Arc -->
-                                <path d="M 12 65 A 48 48 0 0 1 108 65" fill="none" stroke="rgba(148, 163, 184, 0.35)" stroke-width="11" stroke-linecap="round"></path>
-                                <!-- Dynamic Value Arc (Total length ~150.8) -->
-                                <path id="scoreGaugeArc" class="gauge-arc" d="M 12 65 A 48 48 0 0 1 108 65" fill="none" stroke="#0284c7" stroke-width="11" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="150.8"></path>
-                            </svg>
-                            <div class="absolute bottom-1 flex flex-col items-center">
-                                <span id="aiScoreValue" class="text-2xl font-extrabold text-slate-900 leading-none">0%</span>
-                                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mt-0.5">AI Likelihood</span>
-                            </div>
-                        </div>
-
-                        <div class="flex-1 min-w-0 text-center sm:text-left">
-                            <p id="scoreExplanationText" class="text-xs text-slate-700 leading-relaxed font-medium">
-                                Analyzing lexical clichés and 7-axis stylometric patterns across your thesis draft...
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-3 gap-2.5 pt-3 border-t border-white/50 text-left">
-                        <div class="bg-white/65 rounded-xl px-3 py-2 border border-white/75 min-w-0">
-                            <span class="block text-[10px] text-slate-500 font-semibold uppercase tracking-wide">Clichés</span>
-                            <span id="clicheDensityValue" class="block text-sm font-extrabold text-slate-900 mt-0.5">0.0%</span>
-                        </div>
-                        <div class="bg-white/65 rounded-xl px-3 py-2 border border-white/75 min-w-0">
-                            <span class="block text-[10px] text-slate-500 font-semibold uppercase tracking-wide">Stylometric</span>
-                            <span id="stylometricScoreLabel" class="block text-sm font-extrabold text-slate-900 mt-0.5">0 / 100</span>
-                        </div>
-                        <div class="bg-white/65 rounded-xl px-3 py-2 border border-white/75 min-w-0">
-                            <span class="block text-[10px] text-slate-500 font-semibold uppercase tracking-wide">Burstiness</span>
-                            <span id="burstinessValue" class="block text-xs sm:text-sm font-extrabold text-slate-900 mt-0.5 break-words leading-tight">N/A</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 3-Tier Document Composition Bar (GPTZero / ZeroGPT-style Classification) -->
-                <div class="glass-blue-tint rounded-2xl p-3.5 space-y-2">
-                    <div class="flex items-center justify-between text-[11px] font-bold">
-                        <span class="text-slate-700 uppercase tracking-wider">Sentence-Level Classification</span>
-                        <div class="flex items-center gap-3">
-                            <span class="text-rose-700">AI: <strong id="compAiPct">0%</strong></span>
-                            <span class="text-amber-700">Mixed: <strong id="compMixedPct">0%</strong></span>
-                            <span class="text-emerald-700">Human: <strong id="compHumanPct">100%</strong></span>
-                        </div>
-                    </div>
-                    <div class="w-full h-2.5 bg-slate-200/80 rounded-full overflow-hidden flex">
-                        <div id="compAiBar" class="h-full bg-rose-500 transition-all duration-500" style="width: 0%"></div>
-                        <div id="compMixedBar" class="h-full bg-amber-400 transition-all duration-500" style="width: 0%"></div>
-                        <div id="compHumanBar" class="h-full bg-emerald-500 transition-all duration-500" style="width: 100%"></div>
-                    </div>
-                </div>
-
-                <!-- 7-Axis Broad Stylometric Heuristics Breakdown (Works with ZERO clichés) -->
-                <div class="glass-blue-tint rounded-2xl p-4 space-y-2.5">
-                    <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-bold uppercase tracking-wider text-sky-950 flex items-center gap-1.5">
-                            <i data-lucide="cpu" class="w-3.5 h-3.5 text-teal-700"></i>
-                            <span>Broad Stylometric Engine (Non-Cliché Signals)</span>
-                        </span>
-                        <span id="heuristicSummaryTag" class="text-[11px] font-semibold text-teal-800">7 Structural Axes</span>
-                    </div>
-
-                    <div class="space-y-2 text-xs pt-1">
-                        <!-- Axis 1: Participial Tail Clauses (-ing endings) -->
-                        <div>
-                            <div class="flex justify-between text-[11px] mb-0.5">
-                                <span class="text-slate-700 font-medium">1. Participial Tail Clauses (<code>, -ing...</code> endings)</span>
-                                <span id="heurParticipialLabel" class="font-bold text-slate-900">0 detected</span>
-                            </div>
-                            <div class="w-full h-1.5 bg-slate-200/80 rounded-full overflow-hidden">
-                                <div id="heurParticipialBar" class="h-full bg-teal-600 rounded-full transition-all duration-500" style="width: 0%"></div>
-                            </div>
-                        </div>
-
-                        <!-- Axis 2: Sentence Length Uniformity / Low Burstiness -->
-                        <div>
-                            <div class="flex justify-between text-[11px] mb-0.5">
-                                <span class="text-slate-700 font-medium">2. Sentence Cadence Uniformity (Low Burstiness)</span>
-                                <span id="heurUniformityLabel" class="font-bold text-slate-900">0%</span>
-                            </div>
-                            <div class="w-full h-1.5 bg-slate-200/80 rounded-full overflow-hidden">
-                                <div id="heurUniformityBar" class="h-full bg-sky-600 rounded-full transition-all duration-500" style="width: 0%"></div>
-                            </div>
-                        </div>
-
-                        <!-- Axis 3: Nominalization & Syllabic Density (-tion, -ment, -ity) -->
-                        <div>
-                            <div class="flex justify-between text-[11px] mb-0.5">
-                                <span class="text-slate-700 font-medium">3. Abstract Nominalization Density (<code>-tion/-ity/-ment</code>)</span>
-                                <span id="heurNominalLabel" class="font-bold text-slate-900">0.0%</span>
-                            </div>
-                            <div class="w-full h-1.5 bg-slate-200/80 rounded-full overflow-hidden">
-                                <div id="heurNominalBar" class="h-full bg-indigo-500 rounded-full transition-all duration-500" style="width: 0%"></div>
-                            </div>
-                        </div>
-
-                        <!-- Axis 4: Impersonal Hedging & Copula Framing -->
-                        <div>
-                            <div class="flex justify-between text-[11px] mb-0.5">
-                                <span class="text-slate-700 font-medium">4. Impersonal Hedging & Passive Copulas</span>
-                                <span id="heurHedgingLabel" class="font-bold text-slate-900">0 detected</span>
-                            </div>
-                            <div class="w-full h-1.5 bg-slate-200/80 rounded-full overflow-hidden">
-                                <div id="heurHedgingBar" class="h-full bg-amber-500 rounded-full transition-all duration-500" style="width: 0%"></div>
-                            </div>
-                        </div>
-
-                        <!-- Axis 5: Em-Dash, Colon & Correlative ("not only...but also") Cadence -->
-                        <div>
-                            <div class="flex justify-between text-[11px] mb-0.5">
-                                <span class="text-slate-700 font-medium">5. Em-Dash / Colon / Correlative Cadence</span>
-                                <span id="heurPunctLabel" class="font-bold text-slate-900">0 markers</span>
-                            </div>
-                            <div class="w-full h-1.5 bg-slate-200/80 rounded-full overflow-hidden">
-                                <div id="heurPunctBar" class="h-full bg-rose-500 rounded-full transition-all duration-500" style="width: 0%"></div>
-                            </div>
-                        </div>
-
-                        <!-- Axis 6: Lexical Diversity & Vocabulary Flatness -->
-                        <div>
-                            <div class="flex justify-between text-[11px] mb-0.5">
-                                <span class="text-slate-700 font-medium">6. Vocabulary Predictability & Repetition</span>
-                                <span id="heurEntropyLabel" class="font-bold text-slate-900">0%</span>
-                            </div>
-                            <div class="w-full h-1.5 bg-slate-200/80 rounded-full overflow-hidden">
-                                <div id="heurEntropyBar" class="h-full bg-violet-500 rounded-full transition-all duration-500" style="width: 0%"></div>
-                            </div>
-                        </div>
-
-                        <!-- Axis 7: Rule-of-Three Triads & Formulaic Openers -->
-                        <div>
-                            <div class="flex justify-between text-[11px] mb-0.5">
-                                <span class="text-slate-700 font-medium">7. Rule-of-Three Triads & Formulaic Openers</span>
-                                <span id="heurTriadLabel" class="font-bold text-slate-900">0 patterns</span>
-                            </div>
-                            <div class="w-full h-1.5 bg-slate-200/80 rounded-full overflow-hidden">
-                                <div id="heurTriadBar" class="h-full bg-cyan-600 rounded-full transition-all duration-500" style="width: 0%"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Sub-metrics Breakdown Bars -->
-                <div class="grid grid-cols-2 gap-3 text-xs">
-                    <div class="glass-blue-tint rounded-xl p-3">
-                        <div class="flex justify-between items-center mb-1">
-                            <span class="text-slate-600 font-medium">Total AI Signals</span>
-                            <span id="statFlagCount" class="font-bold text-slate-900 text-sm">0</span>
-                        </div>
-                        <div class="w-full h-1.5 bg-slate-200/80 rounded-full overflow-hidden">
-                            <div id="barFlagIntensity" class="h-full bg-sky-600 rounded-full transition-all duration-500" style="width: 0%"></div>
-                        </div>
-                    </div>
-
-                    <div class="glass-blue-tint rounded-xl p-3">
-                        <div class="flex justify-between items-center mb-1">
-                            <span class="text-slate-600 font-medium">Authentic Voice Index</span>
-                            <span id="statAuthenticityScore" class="font-bold text-emerald-700 text-sm">100%</span>
-                        </div>
-                        <div class="w-full h-1.5 bg-slate-200/80 rounded-full overflow-hidden">
-                            <div id="barAuthenticity" class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width: 100%"></div>
-                        </div>
+                        <span class="text-[11px] text-[#5A7572]">Matches case &amp; punctuation automatically</span>
                     </div>
                 </div>
             </div>
 
             <!-- CARD 3: Detected Cliché Frequency Breakdown List -->
-            <div class="glass-container rounded-3xl p-5 sm:p-6 flex flex-col gap-3">
+            <div class="glass-container rounded-3xl p-5 flex flex-col gap-3">
                 <div class="flex items-center justify-between">
-                    <h2 class="text-sm font-bold uppercase tracking-wider text-slate-800 flex items-center gap-2">
-                        <i data-lucide="list-filter" class="w-4 h-4 text-sky-600"></i>
+                    <h2 class="font-serif-editorial text-sm sm:text-base font-bold text-[#203735] flex items-center gap-2">
+                        <i data-lucide="list-filter" class="w-4 h-4 text-[#176B70]"></i>
                         <span>Detected Clichés in Document</span>
                     </h2>
-                    <span id="uniquePatternsCount" class="text-xs font-semibold text-slate-500">0 patterns</span>
+                    <span id="uniquePatternsCount" class="text-xs font-semibold text-[#5A7572]">0 patterns</span>
                 </div>
 
-                <div id="detectedListContainer" class="max-h-56 overflow-y-auto space-y-2 pr-1">
+                <div id="detectedListContainer" class="max-h-52 overflow-y-auto space-y-2 pr-1">
                     <!-- Populated dynamically with clickable chips -->
                 </div>
             </div>
@@ -793,20 +933,37 @@
     </main>
 
     <!-- Notification Toast for Clipboard / Actions -->
-    <div id="toastNotification" class="fixed bottom-16 right-6 z-50 glass-container bg-slate-900/90 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-xs font-semibold pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
-        <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+    <div id="toastNotification" class="fixed bottom-16 right-6 z-50 bg-[#203735] text-[#F1F6F3] border border-[#86B7B3]/40 px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-xs font-semibold pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+        <i data-lucide="check-circle" class="w-4 h-4 text-[#86B7B3]"></i>
         <span id="toastMessage">Action completed</span>
     </div>
 
-    <!-- Footer with Mandatory Glassmorphism Highlight -->
-    <footer class="mt-auto px-4 sm:px-8 py-5">
-        <div class="max-w-7xl mx-auto glass-container rounded-2xl px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-700">
-            <div class="flex items-center gap-2 font-medium">
-                <span class="w-2 h-2 rounded-full bg-sky-500"></span>
-                <span>Switchback Academic Integrity & Stylistic Refinement Suite</span>
-            </div>
-            <div class="glass-blue-tint px-4 py-1.5 rounded-xl font-bold text-sky-950 tracking-wide shadow-sm">
-                Created by Adrian Soco Analytics
+    <!-- Matching Frosted-Glass Acadestian Footer (Aligned to max-w-7xl) -->
+    <footer class="mt-auto max-w-7xl w-full mx-auto px-4 sm:px-8 pb-8 pt-3">
+        <div class="glass-container rounded-2xl px-6 py-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <a href="index.html" class="brand-lockup focus:outline-none text-center sm:text-left" aria-label="Acadestian Home">
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 120 108"
+                    height="24"
+                    class="block h-6 w-auto shrink-0"
+                    fill="#176B70"
+                    role="img"
+                    aria-label="Acadestian Monogram"
+                >
+                    <!-- Part 1 — Sweeping Right Pillar (Progress) -->
+                    <path d="M 42 37 C 48 21, 56 5, 68 5 C 76 5, 81 12, 85 21 L 112 88 C 115 95, 111 103, 101 104 C 91 105, 85 98, 82 90 L 61 34 C 58 26, 52 24, 42 37 Z" />
+                    <!-- Part 2 — Middle Curved Wedge (Discovery) -->
+                    <path d="M 15 76 C 26 59, 44 45, 57 46 C 62 46, 64 51, 66 56 C 68 61, 66 64, 61 63 C 46 61, 31 63, 15 76 Z" />
+                    <!-- Part 3 — Bottom Curved Wedge (Knowledge) -->
+                    <path d="M 3 102 C 19 85, 45 74, 65 75 C 71 75, 73 80, 75 87 C 77 93, 75 97, 68 96 C 46 94, 24 94, 3 102 Z" />
+                </svg>
+                <p class="text-sm sm:text-base text-[#486361]">
+                    <span class="font-serif-editorial font-semibold text-[#203735]">Acadestian</span> &mdash; Focus made effortless.
+                </p>
+            </a>
+            <div class="flex items-center text-xs sm:text-sm font-medium text-[#5A7572]">
+                <span>&copy; 2026 Acadestian</span>
             </div>
         </div>
     </footer>
@@ -1568,6 +1725,9 @@ Moreover, it is worth noting that green industrial subsidies represent a transfo
             heurEntropyBar: document.getElementById('heurEntropyBar'),
             heurTriadLabel: document.getElementById('heurTriadLabel'),
             heurTriadBar: document.getElementById('heurTriadBar'),
+            toggleSevenAxisBtn: document.getElementById('toggleSevenAxisBtn'),
+            sevenAxisContent: document.getElementById('sevenAxisContent'),
+            sevenAxisChevron: document.getElementById('sevenAxisChevron'),
             statFlagCount: document.getElementById('statFlagCount'),
             barFlagIntensity: document.getElementById('barFlagIntensity'),
             statAuthenticityScore: document.getElementById('statAuthenticityScore'),
@@ -1930,24 +2090,24 @@ Moreover, it is worth noting that green industrial subsidies represent a transfo
             dom.aiScoreValue.textContent = `${m.aiProbability}%`;
 
             if (m.wordCount === 0) {
-                dom.scoreGaugeArc.style.stroke = '#94a3b8';
+                dom.scoreGaugeArc.style.stroke = '#86B7B3';
                 dom.riskVerdictBadge.textContent = 'Awaiting Text';
-                dom.riskVerdictBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700 border border-slate-300';
+                dom.riskVerdictBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-[#F1F6F3] text-[#486361] border border-[#86B7B3]/50 shrink-0';
                 dom.scoreExplanationText.textContent = 'Paste or upload an academic thesis excerpt to run lexical and 7-axis stylometric analysis.';
             } else if (m.aiProbability >= 65) {
-                dom.scoreGaugeArc.style.stroke = '#e11d48';
+                dom.scoreGaugeArc.style.stroke = '#BE4B62';
                 dom.riskVerdictBadge.textContent = 'High AI Signal';
-                dom.riskVerdictBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-900 border border-rose-300';
+                dom.riskVerdictBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-[#BE4B62]/15 text-[#8F2B40] border border-[#BE4B62]/35 shrink-0';
                 dom.scoreExplanationText.textContent = 'Strong LLM lexical clichés and/or structural cadence detected. Review highlighted spans to restore an authentic scholarly voice.';
             } else if (m.aiProbability >= 35) {
-                dom.scoreGaugeArc.style.stroke = '#d97706';
+                dom.scoreGaugeArc.style.stroke = '#D97706';
                 dom.riskVerdictBadge.textContent = 'Mixed / Moderate';
-                dom.riskVerdictBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300';
+                dom.riskVerdictBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-[#D97706]/15 text-[#92400E] border border-[#D97706]/35 shrink-0';
                 dom.scoreExplanationText.textContent = 'Moderate AI-like phrasing or formulaic sentence structure detected. Replacing the flagged clauses will improve originality.';
             } else {
-                dom.scoreGaugeArc.style.stroke = '#10b981';
+                dom.scoreGaugeArc.style.stroke = '#176B70';
                 dom.riskVerdictBadge.textContent = 'Authentic Human';
-                dom.riskVerdictBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900 border border-emerald-300';
+                dom.riskVerdictBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-[#176B70]/14 text-[#176B70] border border-[#176B70]/30 shrink-0';
                 dom.scoreExplanationText.textContent = 'Low AI signature. Your prose shows natural sentence variation and minimal LLM cliché density.';
             }
         }
@@ -1958,9 +2118,9 @@ Moreover, it is worth noting that green industrial subsidies represent a transfo
         function renderInteractiveDocument(flashStart = -1, flashLen = 0) {
             const text = appState.documentText;
             if (!text.trim()) {
-                dom.interactiveViewContainer.innerHTML = `<div class="h-full flex flex-col items-center justify-center text-center py-16 text-slate-400 font-sans">
-                    <i data-lucide="file-search" class="w-10 h-10 mb-3 text-sky-400/70"></i>
-                    <p class="text-sm font-semibold text-slate-600">No thesis text loaded</p>
+                dom.interactiveViewContainer.innerHTML = `<div class="h-full flex flex-col items-center justify-center text-center py-16 text-[#5A7572] font-sans">
+                    <i data-lucide="file-search" class="w-10 h-10 mb-3 text-[#86B7B3]"></i>
+                    <p class="text-sm font-semibold text-[#203735]">No thesis text loaded</p>
                     <p class="text-xs mt-1">Switch to <strong>Raw Paste / Edit</strong>, upload a file, or load a sample excerpt above.</p>
                 </div>`;
                 return;
@@ -2021,7 +2181,7 @@ Moreover, it is worth noting that green industrial subsidies represent a transfo
             const flags = appState.detectedFlags;
             if (flags.length === 0) {
                 dom.uniquePatternsCount.textContent = '0 patterns';
-                dom.detectedListContainer.innerHTML = `<div class="text-xs text-slate-500 text-center py-6 glass-blue-tint rounded-xl">
+                dom.detectedListContainer.innerHTML = `<div class="text-xs text-[#5A7572] text-center py-6 glass-sage-tint rounded-xl">
                     No AI clichés or structural patterns detected in this draft.
                 </div>`;
                 return;
@@ -2039,21 +2199,21 @@ Moreover, it is worth noting that green industrial subsidies represent a transfo
             dom.uniquePatternsCount.textContent = `${grouped.size} unique pattern${grouped.size === 1 ? '' : 's'}`;
 
             const badgeColors = {
-                structural: 'bg-teal-100 text-teal-900 border-teal-300',
-                verb: 'bg-sky-100 text-sky-900 border-sky-300',
-                noun: 'bg-violet-100 text-violet-900 border-violet-300',
-                transition: 'bg-amber-100 text-amber-900 border-amber-300',
-                adjective: 'bg-rose-100 text-rose-900 border-rose-300'
+                structural: 'bg-[#BE4B62]/14 text-[#8F2B40] border-[#BE4B62]/35',
+                verb: 'bg-[#176B70]/14 text-[#12565A] border-[#176B70]/35',
+                noun: 'bg-[#86B7B3]/32 text-[#203735] border-[#5A9A95]/50',
+                transition: 'bg-[#D97706]/14 text-[#92400E] border-[#D97706]/35',
+                adjective: 'bg-[#3B6B73]/16 text-[#23474D] border-[#3B6B73]/35'
             };
 
             let listHtml = '';
             grouped.forEach(entry => {
-                const pillStyle = badgeColors[entry.rule.category] || 'bg-slate-100 text-slate-800 border-slate-300';
+                const pillStyle = badgeColors[entry.rule.category] || 'bg-[#F1F6F3] text-[#203735] border-[#86B7B3]/50';
                 listHtml += `
-                    <button type="button" data-jump-index="${entry.firstIndex}" class="w-full text-left glass-blue-tint hover:bg-sky-100/70 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 transition">
+                    <button type="button" data-jump-index="${entry.firstIndex}" class="w-full text-left glass-sage-tint hover:bg-white/90 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 transition">
                         <div class="min-w-0">
-                            <div class="text-xs font-bold text-slate-900 truncate">${escapeHtml(entry.rule.phrase)}</div>
-                            <div class="text-[11px] text-slate-600 truncate">${escapeHtml(entry.rule.categoryLabel)}</div>
+                            <div class="text-xs font-bold text-[#203735] truncate">${escapeHtml(entry.rule.phrase)}</div>
+                            <div class="text-[11px] text-[#486361] truncate">${escapeHtml(entry.rule.categoryLabel)}</div>
                         </div>
                         <span class="shrink-0 text-[11px] font-bold px-2 py-0.5 rounded-full border ${pillStyle}">
                             ${entry.count}×
@@ -2123,10 +2283,10 @@ Moreover, it is worth noting that green industrial subsidies represent a transfo
 
             if (flag.rule.weight >= 8) {
                 dom.activeFlagSeverity.innerHTML = `<i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i> High AI Signal`;
-                dom.activeFlagSeverity.className = 'text-xs font-semibold text-rose-700 flex items-center gap-1';
+                dom.activeFlagSeverity.className = 'text-xs font-semibold text-[#8F2B40] flex items-center gap-1';
             } else {
                 dom.activeFlagSeverity.innerHTML = `<i data-lucide="info" class="w-3.5 h-3.5"></i> Moderate Signal`;
-                dom.activeFlagSeverity.className = 'text-xs font-semibold text-amber-700 flex items-center gap-1';
+                dom.activeFlagSeverity.className = 'text-xs font-semibold text-[#92400E] flex items-center gap-1';
             }
 
             dom.alternativesGrid.innerHTML = '';
@@ -2134,7 +2294,7 @@ Moreover, it is worth noting that green industrial subsidies represent a transfo
                 const formattedAlt = flag.rule.isStructuralTail ? alt : preserveCase(flag.matchedText, alt);
                 const btn = document.createElement('button');
                 btn.type = 'button';
-                btn.className = 'text-left text-xs font-semibold px-3 py-2 rounded-xl bg-white/80 hover:bg-sky-600 hover:text-white text-slate-800 border border-sky-200/80 shadow-sm transition active:scale-95';
+                btn.className = 'text-left text-xs font-semibold px-3 py-2 rounded-xl bg-white/85 hover:bg-[#176B70] hover:text-white text-[#203735] border border-[#86B7B3]/55 shadow-sm transition active:scale-95';
                 btn.textContent = formattedAlt;
                 btn.addEventListener('click', () => applyReplacement(idx, formattedAlt));
                 dom.alternativesGrid.appendChild(btn);
@@ -2189,19 +2349,19 @@ Moreover, it is worth noting that green industrial subsidies represent a transfo
         // ============================================================================
         function renderCustomTriggers() {
             if (appState.customRules.length === 0) {
-                dom.customTriggersList.innerHTML = `<span class="text-slate-500 italic">No custom triggers saved yet. Add a phrase above to extend your local dictionary.</span>`;
+                dom.customTriggersList.innerHTML = `<span class="text-[#5A7572] italic">No custom triggers saved yet. Add a phrase above to extend your local dictionary.</span>`;
                 return;
             }
 
             dom.customTriggersList.innerHTML = '';
             appState.customRules.forEach((rule, index) => {
                 const chip = document.createElement('span');
-                chip.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-sky-100/90 text-sky-950 border border-sky-300 font-medium';
+                chip.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#176B70]/12 text-[#203735] border border-[#176B70]/30 font-medium';
                 chip.innerHTML = `<span>"${escapeHtml(rule.phrase)}"</span>`;
 
                 const removeBtn = document.createElement('button');
                 removeBtn.type = 'button';
-                removeBtn.className = 'text-sky-700 hover:text-rose-700 font-bold ml-1';
+                removeBtn.className = 'text-[#176B70] hover:text-[#BE4B62] font-bold ml-1';
                 removeBtn.textContent = '×';
                 removeBtn.title = 'Remove custom rule';
                 removeBtn.addEventListener('click', () => {
@@ -2249,11 +2409,11 @@ Moreover, it is worth noting that green industrial subsidies represent a transfo
                 const passed = t.check(metrics);
 
                 const card = document.createElement('div');
-                card.className = `rounded-xl p-3 border ${passed ? 'bg-emerald-50/80 border-emerald-300 text-emerald-950' : 'bg-rose-50/80 border-rose-300 text-rose-950'}`;
+                card.className = `rounded-xl p-3 border ${passed ? 'bg-[#176B70]/10 border-[#176B70]/35 text-[#203735]' : 'bg-[#BE4B62]/12 border-[#BE4B62]/35 text-[#8F2B40]'}`;
                 card.innerHTML = `
                     <div class="flex items-center justify-between gap-2 mb-1">
                         <strong class="font-bold">${escapeHtml(t.name)}</strong>
-                        <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase ${passed ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}">
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase ${passed ? 'bg-[#176B70] text-white' : 'bg-[#BE4B62] text-white'}">
                             ${passed ? 'PASS' : 'CHECK'}
                         </span>
                     </div>
@@ -2281,10 +2441,10 @@ Moreover, it is worth noting that green industrial subsidies represent a transfo
                 dom.rawEditContainer.classList.add('hidden');
                 dom.rawEditContainer.classList.remove('flex');
 
-                dom.modeInteractiveBtn.classList.add('bg-white', 'text-sky-900', 'shadow-sm');
-                dom.modeInteractiveBtn.classList.remove('text-slate-600');
-                dom.modeRawEditBtn.classList.remove('bg-white', 'text-sky-900', 'shadow-sm');
-                dom.modeRawEditBtn.classList.add('text-slate-600');
+                dom.modeInteractiveBtn.classList.add('bg-[#176B70]', 'text-white', 'shadow-sm');
+                dom.modeInteractiveBtn.classList.remove('text-[#486361]');
+                dom.modeRawEditBtn.classList.remove('bg-[#176B70]', 'text-white', 'shadow-sm');
+                dom.modeRawEditBtn.classList.add('text-[#486361]');
 
                 scanAndRenderAll();
             } else {
@@ -2294,10 +2454,10 @@ Moreover, it is worth noting that green industrial subsidies represent a transfo
                 dom.rawEditContainer.classList.remove('hidden');
                 dom.rawEditContainer.classList.add('flex');
 
-                dom.modeRawEditBtn.classList.add('bg-white', 'text-sky-900', 'shadow-sm');
-                dom.modeRawEditBtn.classList.remove('text-slate-600');
-                dom.modeInteractiveBtn.classList.remove('bg-white', 'text-sky-900', 'shadow-sm');
-                dom.modeInteractiveBtn.classList.add('text-slate-600');
+                dom.modeRawEditBtn.classList.add('bg-[#176B70]', 'text-white', 'shadow-sm');
+                dom.modeRawEditBtn.classList.remove('text-[#486361]');
+                dom.modeInteractiveBtn.classList.remove('bg-[#176B70]', 'text-white', 'shadow-sm');
+                dom.modeInteractiveBtn.classList.add('text-[#486361]');
 
                 dom.thesisInput.focus();
             }
@@ -2378,9 +2538,9 @@ Moreover, it is worth noting that green industrial subsidies represent a transfo
             dom.categoryPills.forEach(pill => {
                 pill.addEventListener('click', () => {
                     dom.categoryPills.forEach(p => {
-                        p.classList.remove('active', 'bg-slate-800', 'text-white');
+                        p.classList.remove('active', 'bg-[#203735]', 'text-white');
                     });
-                    pill.classList.add('active', 'bg-slate-800', 'text-white');
+                    pill.classList.add('active', 'bg-[#203735]', 'text-white');
                     appState.categoryFilter = pill.getAttribute('data-filter') || 'all';
                     renderInteractiveDocument();
                 });
@@ -2455,11 +2615,30 @@ Moreover, it is worth noting that green industrial subsidies represent a transfo
             dom.closeDiagnosticsBtn.addEventListener('click', () => {
                 dom.diagnosticsDrawer.classList.add('hidden');
             });
+
+            if (dom.toggleSevenAxisBtn && dom.sevenAxisContent) {
+                dom.toggleSevenAxisBtn.addEventListener('click', () => {
+                    const isHidden = dom.sevenAxisContent.classList.toggle('hidden');
+                    dom.toggleSevenAxisBtn.setAttribute('aria-expanded', String(!isHidden));
+                    if (dom.sevenAxisChevron) {
+                        dom.sevenAxisChevron.classList.toggle('rotate-180', !isHidden);
+                    }
+                });
+            }
         }
 
         function checkOfflineFallback() {
-            if (typeof window.tailwind === 'undefined') {
-                document.body.classList.add('offline-fallback-active');
+            try {
+                const probe = document.createElement('div');
+                probe.className = 'hidden';
+                document.body.appendChild(probe);
+                const isTailwindLoaded = window.getComputedStyle(probe).display === 'none';
+                document.body.removeChild(probe);
+                if (!isTailwindLoaded) {
+                    document.body.classList.add('offline-fallback-active');
+                }
+            } catch (e) {
+                console.warn('Offline fallback check skipped:', e);
             }
         }
 
