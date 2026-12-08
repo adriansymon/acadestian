@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Switchback — Acadestian | Academic AI &amp; Thesis Cliché Detector</title>
+    <title>Acadestian Switchback — Academic AI &amp; Thesis Cliché Detector</title>
 
     <!-- Self-Contained Acadestian "Intellectual Ascent" SVG Favicon -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='1' y='1' width='62' height='62' rx='14' fill='%23F1F6F3' stroke='%2386B7B3' stroke-width='2'/%3E%3Cg transform='translate(6.8, 9.3) scale(0.42)' fill='%23176B70'%3E%3Cpath d='M 42 37 C 48 21, 56 5, 68 5 C 76 5, 81 12, 85 21 L 112 88 C 115 95, 111 103, 101 104 C 91 105, 85 98, 82 90 L 61 34 C 58 26, 52 24, 42 37 Z'/%3E%3Cpath d='M 15 76 C 26 59, 44 45, 57 46 C 62 46, 64 51, 66 56 C 68 61, 66 64, 61 63 C 46 61, 31 63, 15 76 Z'/%3E%3Cpath d='M 3 102 C 19 85, 45 74, 65 75 C 71 75, 73 80, 75 87 C 77 93, 75 97, 68 96 C 46 94, 24 94, 3 102 Z'/%3E%3C/g%3E%3C/svg%3E">
@@ -163,12 +163,19 @@
             box-shadow: 0 8px 28px -10px rgba(23, 107, 112, 0.10);
         }
 
+        .glass-footer {
+            background: rgba(241, 246, 243, 0.68);
+            backdrop-filter: blur(18px) saturate(145%);
+            -webkit-backdrop-filter: blur(18px) saturate(145%);
+            border-top: 1px solid rgba(23, 107, 112, 0.12);
+        }
+
         .brand-lockup {
             display: inline-flex;
             align-items: center;
             gap: 0.65rem;
             text-decoration: none;
-            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .brand-lockup:hover {
@@ -389,8 +396,8 @@
                 <svg
                     xmlns="http://www.w3.org/2000/svg"
                     viewBox="0 0 120 108"
-                    height="30"
-                    class="block h-[30px] w-auto shrink-0"
+                    height="28"
+                    class="block h-7 w-auto shrink-0"
                     fill="#176B70"
                     role="img"
                     aria-label="Acadestian Intellectual Ascent Monogram"
@@ -412,11 +419,8 @@
                 </div>
             </a>
 
-            <!-- App Switcher Links -->
-            <div class="flex items-center gap-2 sm:gap-5">
-                <a href="RRL.html" class="text-xs sm:text-sm font-medium text-[#486361] hover:text-[#176B70] transition-colors">
-                    RRL Similarity
-                </a>
+            <!-- App Switcher Pill -->
+            <div class="flex items-center">
                 <a href="index.html#apps" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-[#176B70] bg-white/65 hover:bg-white/95 border border-[#86B7B3]/50 shadow-sm transition-all">
                     <span>All Apps</span>
                     <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
@@ -427,54 +431,76 @@
 
     <!-- Dedicated Frosted-Glass Switchback Workspace Toolbar (Aligned to max-w-7xl) -->
     <header class="relative z-30 max-w-7xl w-full mx-auto px-4 sm:px-8 pt-5 pb-1">
-        <div class="glass-container rounded-2xl px-5 py-3.5 flex flex-wrap lg:flex-nowrap items-center justify-between gap-3">
+        <div class="glass-container rounded-[22px] px-5 py-4 sm:px-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
             <!-- Switchback Workspace Identity -->
-            <div class="flex items-center gap-3 shrink-0">
-                <div class="w-10 h-10 rounded-xl bg-[#176B70] flex items-center justify-center text-white shadow-md shadow-[#176B70]/25 border border-white/30">
+            <div class="flex items-center gap-3.5 shrink-0">
+                <div class="w-11 h-11 rounded-2xl bg-[#176B70] flex items-center justify-center text-[#F1F6F3] shadow-md shadow-[#176B70]/25 border border-white/25 shrink-0">
                     <i data-lucide="waypoints" class="w-5 h-5"></i>
                 </div>
                 <div>
-                    <div class="flex items-center gap-2 flex-wrap">
-                        <h1 class="font-serif-editorial text-lg sm:text-xl font-bold tracking-tight text-[#203735] leading-none">Switchback</h1>
-                        <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#176B70]/10 text-[#176B70] border border-[#176B70]/25">
-                            Academic Edition
+                    <div class="flex items-center gap-2.5 flex-wrap">
+                        <h1 class="font-serif-editorial text-xl sm:text-2xl font-bold tracking-tight text-[#203735] leading-none">Switchback</h1>
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-[#176B70]/10 text-[#176B70] border border-[#176B70]/20">
+                            STYLOMETRIC AUDIT
                         </span>
                     </div>
-                    <p class="text-[11px] text-[#486361] font-medium mt-0.5">Privacy-First Lexical &amp; 7-Axis Stylometric Thesis Detector</p>
+                    <p class="text-xs text-[#5A7572] font-medium mt-1">Privacy-First Lexical &amp; 7-Axis Stylometric Thesis Detector</p>
                 </div>
             </div>
 
-            <!-- Single-Row Sample Preset Selector & Workspace Controls -->
-            <div class="flex flex-wrap lg:flex-nowrap items-center gap-2">
-                <div class="relative">
-                    <select id="sampleSelect" aria-label="Select Sample Thesis Excerpt" class="glass-sage-tint text-xs font-medium text-[#203735] rounded-xl pl-3 pr-7 py-2 appearance-none cursor-pointer hover:border-[#176B70]/50 transition focus:outline-none focus:ring-2 focus:ring-[#176B70]/35 max-w-[230px] sm:max-w-[250px] truncate">
-                        <option value="sociology">Sample 1: Graduate Thesis (Cliché + AI)</option>
-                        <option value="stealth_ai">Sample 2: "Stealth AI" (Zero Clichés)</option>
-                        <option value="biotech">Sample 3: Doctoral (Bioethics &amp; AI)</option>
-                        <option value="economics">Sample 4: Undergrad (Macroeconomics)</option>
-                    </select>
-                    <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-[#486361] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <!-- Streamlined Pill-Shaped Workspace Controls -->
+            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                <!-- Single Auto-Load Sample Dropdown Pill -->
+                <div class="relative" id="sampleMenuWrapper">
+                    <button id="loadSampleBtn" type="button" aria-haspopup="true" aria-expanded="false" class="bg-white/80 hover:bg-white text-[#203735] border border-[#86B7B3]/55 shadow-sm text-xs font-semibold px-3.5 py-2 rounded-full flex items-center gap-1.5 transition active:scale-95 shrink-0">
+                        <i data-lucide="book-open-check" class="w-3.5 h-3.5 text-[#176B70]"></i>
+                        <span>Load Sample</span>
+                        <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-[#5A7572] ml-0.5"></i>
+                    </button>
+
+                    <!-- Frosted-Glass Sample Preset Menu -->
+                    <div id="sampleMenuDropdown" role="menu" class="hidden absolute left-0 lg:left-auto lg:right-0 mt-2 w-72 rounded-2xl bg-white/95 backdrop-blur-xl border border-[#86B7B3]/55 shadow-xl shadow-[#176B70]/15 p-1.5 z-50">
+                        <div class="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#5A7572]">
+                            Select a Thesis Sample to Load
+                        </div>
+                        <button type="button" role="menuitem" data-sample="sociology" class="sample-option w-full text-left px-3 py-2 rounded-xl hover:bg-[#F1F6F3] transition flex flex-col gap-0.5">
+                            <span class="text-xs font-semibold text-[#203735]">Sample 1: Graduate Thesis</span>
+                            <span class="text-[11px] text-[#5A7572]">Cliché-heavy + structural AI patterns</span>
+                        </button>
+                        <button type="button" role="menuitem" data-sample="stealth_ai" class="sample-option w-full text-left px-3 py-2 rounded-xl hover:bg-[#F1F6F3] transition flex flex-col gap-0.5">
+                            <span class="text-xs font-semibold text-[#203735]">Sample 2: &ldquo;Stealth AI&rdquo; Draft</span>
+                            <span class="text-[11px] text-[#5A7572]">Zero clichés, caught via 7-axis stylometrics</span>
+                        </button>
+                        <button type="button" role="menuitem" data-sample="biotech" class="sample-option w-full text-left px-3 py-2 rounded-xl hover:bg-[#F1F6F3] transition flex flex-col gap-0.5">
+                            <span class="text-xs font-semibold text-[#203735]">Sample 3: Doctoral Dissertation</span>
+                            <span class="text-[11px] text-[#5A7572]">Bioethics &amp; CRISPR-Cas9 synthesis</span>
+                        </button>
+                        <button type="button" role="menuitem" data-sample="economics" class="sample-option w-full text-left px-3 py-2 rounded-xl hover:bg-[#F1F6F3] transition flex flex-col gap-0.5">
+                            <span class="text-xs font-semibold text-[#203735]">Sample 4: Undergrad Paper</span>
+                            <span class="text-[11px] text-[#5A7572]">Macroeconomics &amp; fiscal policy</span>
+                        </button>
+                    </div>
                 </div>
 
-                <button id="loadSampleBtn" class="glass-sage-tint hover:bg-white/90 text-[#203735] text-xs font-semibold px-3 py-2 rounded-xl flex items-center gap-1.5 transition active:scale-95 shrink-0">
-                    <i data-lucide="book-open-check" class="w-3.5 h-3.5 text-[#176B70]"></i>
-                    <span>Load Sample</span>
-                </button>
-
                 <input id="fileUploadInput" type="file" accept=".txt,.md,.tex" class="hidden" aria-label="Upload thesis text file">
-                <button id="uploadFileBtn" class="glass-sage-tint hover:bg-white/90 text-[#203735] text-xs font-semibold px-3 py-2 rounded-xl flex items-center gap-1.5 transition active:scale-95 shrink-0" title="Upload a .txt, .md, or .tex thesis chapter to scan">
+                <button id="uploadFileBtn" type="button" class="bg-white/80 hover:bg-white text-[#203735] border border-[#86B7B3]/55 shadow-sm text-xs font-semibold px-3.5 py-2 rounded-full flex items-center gap-1.5 transition active:scale-95 shrink-0" title="Upload a .txt, .md, or .tex thesis chapter to scan">
                     <i data-lucide="upload" class="w-3.5 h-3.5 text-[#176B70]"></i>
-                    <span class="hidden sm:inline">Upload</span>
+                    <span>Upload</span>
                 </button>
 
-                <button id="toggleCustomDictBtn" class="glass-sage-tint hover:bg-white/90 text-[#203735] text-xs font-semibold px-3 py-2 rounded-xl flex items-center gap-1.5 transition active:scale-95 shrink-0" title="Add custom AI trigger phrases saved to your browser">
+                <button id="toggleCustomDictBtn" type="button" class="bg-white/80 hover:bg-white text-[#203735] border border-[#86B7B3]/55 shadow-sm text-xs font-semibold px-3.5 py-2 rounded-full flex items-center gap-1.5 transition active:scale-95 shrink-0" title="Add custom AI trigger phrases saved to your browser">
                     <i data-lucide="plus-circle" class="w-3.5 h-3.5 text-[#176B70]"></i>
-                    <span class="hidden sm:inline">Custom Triggers</span>
+                    <span>Custom Triggers</span>
                 </button>
 
-                <button id="runDiagnosticsBtn" class="btn-scholarly text-xs font-semibold px-3.5 py-2 rounded-xl flex items-center gap-1.5 active:scale-95 shrink-0" title="Run automated offline self-test to verify lexical &amp; stylometric detection">
-                    <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#F1F6F3]"></i>
+                <button id="runDiagnosticsBtn" type="button" class="bg-white/80 hover:bg-white text-[#203735] border border-[#86B7B3]/55 shadow-sm text-xs font-semibold px-3.5 py-2 rounded-full flex items-center gap-1.5 transition active:scale-95 shrink-0" title="Run automated offline self-test to verify lexical &amp; stylometric detection">
+                    <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#176B70]"></i>
                     <span>Verify Engine</span>
+                </button>
+
+                <button id="exportReportBtn" type="button" class="btn-scholarly text-xs font-semibold px-4 py-2 rounded-full flex items-center gap-1.5 active:scale-95 shrink-0" title="Download a standalone Acadestian Switchback Stylometric Audit Report">
+                    <i data-lucide="download" class="w-3.5 h-3.5 text-[#F1F6F3]"></i>
+                    <span>Export Report</span>
                 </button>
             </div>
         </div>
@@ -938,33 +964,46 @@
         <span id="toastMessage">Action completed</span>
     </div>
 
-    <!-- Matching Frosted-Glass Acadestian Footer (Aligned to max-w-7xl) -->
-    <footer class="mt-auto max-w-7xl w-full mx-auto px-4 sm:px-8 pb-8 pt-3">
-        <div class="glass-container rounded-2xl px-6 py-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <a href="index.html" class="brand-lockup focus:outline-none text-center sm:text-left" aria-label="Acadestian Home">
-                <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 120 108"
-                    height="24"
-                    class="block h-6 w-auto shrink-0"
-                    fill="#176B70"
-                    role="img"
-                    aria-label="Acadestian Monogram"
-                >
-                    <!-- Part 1 — Sweeping Right Pillar (Progress) -->
-                    <path d="M 42 37 C 48 21, 56 5, 68 5 C 76 5, 81 12, 85 21 L 112 88 C 115 95, 111 103, 101 104 C 91 105, 85 98, 82 90 L 61 34 C 58 26, 52 24, 42 37 Z" />
-                    <!-- Part 2 — Middle Curved Wedge (Discovery) -->
-                    <path d="M 15 76 C 26 59, 44 45, 57 46 C 62 46, 64 51, 66 56 C 68 61, 66 64, 61 63 C 46 61, 31 63, 15 76 Z" />
-                    <!-- Part 3 — Bottom Curved Wedge (Knowledge) -->
-                    <path d="M 3 102 C 19 85, 45 74, 65 75 C 71 75, 73 80, 75 87 C 77 93, 75 97, 68 96 C 46 94, 24 94, 3 102 Z" />
-                </svg>
-                <p class="text-sm sm:text-base text-[#486361]">
-                    <span class="font-serif-editorial font-semibold text-[#203735]">Acadestian</span> &mdash; Focus made effortless.
-                </p>
-            </a>
-            <div class="flex items-center text-xs sm:text-sm font-medium text-[#5A7572]">
-                <span>&copy; 2026 Acadestian</span>
+    <!-- Full-Width Edge-to-Edge Frosted-Glass Acadestian Footer -->
+    <footer class="glass-footer relative z-20 w-full mt-auto">
+        <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col gap-3">
+            <!-- Top Footer Row: Brand Lockup & Copyright -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+                <a href="index.html" class="brand-lockup focus:outline-none" aria-label="Acadestian Home">
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 120 108"
+                        height="24"
+                        class="block h-6 w-auto shrink-0"
+                        fill="#176B70"
+                        role="img"
+                        aria-label="Acadestian Monogram"
+                    >
+                        <!-- Part 1 — Sweeping Right Pillar (Progress) -->
+                        <path d="M 42 37 C 48 21, 56 5, 68 5 C 76 5, 81 12, 85 21 L 112 88 C 115 95, 111 103, 101 104 C 91 105, 85 98, 82 90 L 61 34 C 58 26, 52 24, 42 37 Z" />
+                        <!-- Part 2 — Middle Curved Wedge (Discovery) -->
+                        <path d="M 15 76 C 26 59, 44 45, 57 46 C 62 46, 64 51, 66 56 C 68 61, 66 64, 61 63 C 46 61, 31 63, 15 76 Z" />
+                        <!-- Part 3 — Bottom Curved Wedge (Knowledge) -->
+                        <path d="M 3 102 C 19 85, 45 74, 65 75 C 71 75, 73 80, 75 87 C 77 93, 75 97, 68 96 C 46 94, 24 94, 3 102 Z" />
+                    </svg>
+                    <div class="flex items-baseline gap-2.5">
+                        <span class="font-serif-editorial text-[1.15rem] font-semibold tracking-tight text-[#203735]">
+                            Acadestian
+                        </span>
+                        <span class="text-[0.825rem] font-medium text-[#5A7572]">
+                            Focus made effortless.
+                        </span>
+                    </div>
+                </a>
+                <div class="flex items-center text-xs sm:text-sm font-medium text-[#5A7572]">
+                    <span>&copy; 2026 Acadestian</span>
+                </div>
             </div>
+
+            <!-- Bottom Footer Row: Hairline Divider & Stylometric Audit Note -->
+            <p class="text-[11px] text-[#5A7572]/90 text-center sm:text-left pt-3 border-t border-[#176B70]/12 leading-relaxed">
+                Stylometric audit note: Switchback analyzes drafts 100% locally in your browser using lexical cliché dictionaries and 7-axis structural heuristics—your thesis text is never uploaded to external servers. Scores are designed to guide authentic scholarly revision and do not constitute definitive proof of AI authorship.
+            </p>
         </div>
     </footer>
 
@@ -1657,8 +1696,9 @@ Moreover, it is worth noting that green industrial subsidies represent a transfo
         // 5. DOM ELEMENT REFERENCES
         // ============================================================================
         const dom = {
-            sampleSelect: document.getElementById('sampleSelect'),
+            sampleMenuWrapper: document.getElementById('sampleMenuWrapper'),
             loadSampleBtn: document.getElementById('loadSampleBtn'),
+            sampleMenuDropdown: document.getElementById('sampleMenuDropdown'),
             fileUploadInput: document.getElementById('fileUploadInput'),
             uploadFileBtn: document.getElementById('uploadFileBtn'),
             toggleCustomDictBtn: document.getElementById('toggleCustomDictBtn'),
@@ -1668,42 +1708,30 @@ Moreover, it is worth noting that green industrial subsidies represent a transfo
             addCustomTriggerBtn: document.getElementById('addCustomTriggerBtn'),
             customTriggersList: document.getElementById('customTriggersList'),
             runDiagnosticsBtn: document.getElementById('runDiagnosticsBtn'),
+            exportReportBtn: document.getElementById('exportReportBtn'),
             diagnosticsDrawer: document.getElementById('diagnosticsDrawer'),
             closeDiagnosticsBtn: document.getElementById('closeDiagnosticsBtn'),
             diagnosticsResultsGrid: document.getElementById('diagnosticsResultsGrid'),
-            copyTextBtn: document.getElementById('copyTextBtn'),
-            clearTextBtn: document.getElementById('clearTextBtn'),
+
             modeInteractiveBtn: document.getElementById('modeInteractiveBtn'),
             modeRawEditBtn: document.getElementById('modeRawEditBtn'),
             badgeFlagCount: document.getElementById('badgeFlagCount'),
+            scanStatusLabel: document.getElementById('scanStatusLabel'),
+            copyTextBtn: document.getElementById('copyTextBtn'),
+            clearTextBtn: document.getElementById('clearTextBtn'),
+            categoryPills: document.querySelectorAll('.category-pill'),
             interactiveBanner: document.getElementById('interactiveBanner'),
             autoHumanizeBtn: document.getElementById('autoHumanizeBtn'),
             interactiveViewContainer: document.getElementById('interactiveViewContainer'),
             rawEditContainer: document.getElementById('rawEditContainer'),
             thesisInput: document.getElementById('thesisInput'),
             applyRawChangesBtn: document.getElementById('applyRawChangesBtn'),
+
             metricWordCount: document.getElementById('metricWordCount'),
             metricSentenceCount: document.getElementById('metricSentenceCount'),
             metricAvgSentence: document.getElementById('metricAvgSentence'),
             humanizedCounterBadge: document.getElementById('humanizedCounterBadge'),
-            categoryPills: document.querySelectorAll('.category-pill'),
-            // Inspector elements
-            inspectorNavControls: document.getElementById('inspectorNavControls'),
-            prevFlagBtn: document.getElementById('prevFlagBtn'),
-            nextFlagBtn: document.getElementById('nextFlagBtn'),
-            inspectorIndexIndicator: document.getElementById('inspectorIndexIndicator'),
-            inspectorEmptyState: document.getElementById('inspectorEmptyState'),
-            inspectFirstFlagBtn: document.getElementById('inspectFirstFlagBtn'),
-            inspectorActiveContent: document.getElementById('inspectorActiveContent'),
-            activeFlagCategoryBadge: document.getElementById('activeFlagCategoryBadge'),
-            activeFlagSeverity: document.getElementById('activeFlagSeverity'),
-            activeFlagPhrase: document.getElementById('activeFlagPhrase'),
-            activeFlagReason: document.getElementById('activeFlagReason'),
-            alternativesGrid: document.getElementById('alternativesGrid'),
-            customReplacementInput: document.getElementById('customReplacementInput'),
-            applyCustomReplacementBtn: document.getElementById('applyCustomReplacementBtn'),
-            ignoreSingleFlagBtn: document.getElementById('ignoreSingleFlagBtn'),
-            // Scoring & Stylometric Metrics
+
             riskVerdictBadge: document.getElementById('riskVerdictBadge'),
             scoreGaugeArc: document.getElementById('scoreGaugeArc'),
             aiScoreValue: document.getElementById('aiScoreValue'),
@@ -1711,6 +1739,19 @@ Moreover, it is worth noting that green industrial subsidies represent a transfo
             clicheDensityValue: document.getElementById('clicheDensityValue'),
             stylometricScoreLabel: document.getElementById('stylometricScoreLabel'),
             burstinessValue: document.getElementById('burstinessValue'),
+
+            compAiPct: document.getElementById('compAiPct'),
+            compMixedPct: document.getElementById('compMixedPct'),
+            compHumanPct: document.getElementById('compHumanPct'),
+            compAiBar: document.getElementById('compAiBar'),
+            compMixedBar: document.getElementById('compMixedBar'),
+            compHumanBar: document.getElementById('compHumanBar'),
+
+            toggleSevenAxisBtn: document.getElementById('toggleSevenAxisBtn'),
+            sevenAxisContent: document.getElementById('sevenAxisContent'),
+            sevenAxisChevron: document.getElementById('sevenAxisChevron'),
+            heuristicSummaryTag: document.getElementById('heuristicSummaryTag'),
+
             heurParticipialLabel: document.getElementById('heurParticipialLabel'),
             heurParticipialBar: document.getElementById('heurParticipialBar'),
             heurUniformityLabel: document.getElementById('heurUniformityLabel'),
@@ -1725,27 +1766,38 @@ Moreover, it is worth noting that green industrial subsidies represent a transfo
             heurEntropyBar: document.getElementById('heurEntropyBar'),
             heurTriadLabel: document.getElementById('heurTriadLabel'),
             heurTriadBar: document.getElementById('heurTriadBar'),
-            toggleSevenAxisBtn: document.getElementById('toggleSevenAxisBtn'),
-            sevenAxisContent: document.getElementById('sevenAxisContent'),
-            sevenAxisChevron: document.getElementById('sevenAxisChevron'),
+
             statFlagCount: document.getElementById('statFlagCount'),
             barFlagIntensity: document.getElementById('barFlagIntensity'),
             statAuthenticityScore: document.getElementById('statAuthenticityScore'),
             barAuthenticity: document.getElementById('barAuthenticity'),
-            compAiPct: document.getElementById('compAiPct'),
-            compMixedPct: document.getElementById('compMixedPct'),
-            compHumanPct: document.getElementById('compHumanPct'),
-            compAiBar: document.getElementById('compAiBar'),
-            compMixedBar: document.getElementById('compMixedBar'),
-            compHumanBar: document.getElementById('compHumanBar'),
+
+            reviewInspectorCard: document.getElementById('reviewInspectorCard'),
+            inspectorNavControls: document.getElementById('inspectorNavControls'),
+            prevFlagBtn: document.getElementById('prevFlagBtn'),
+            inspectorIndexIndicator: document.getElementById('inspectorIndexIndicator'),
+            nextFlagBtn: document.getElementById('nextFlagBtn'),
+            inspectorEmptyState: document.getElementById('inspectorEmptyState'),
+            inspectFirstFlagBtn: document.getElementById('inspectFirstFlagBtn'),
+            inspectorActiveContent: document.getElementById('inspectorActiveContent'),
+            activeFlagCategoryBadge: document.getElementById('activeFlagCategoryBadge'),
+            activeFlagSeverity: document.getElementById('activeFlagSeverity'),
+            activeFlagPhrase: document.getElementById('activeFlagPhrase'),
+            activeFlagReason: document.getElementById('activeFlagReason'),
+            alternativesGrid: document.getElementById('alternativesGrid'),
+            customReplacementInput: document.getElementById('customReplacementInput'),
+            applyCustomReplacementBtn: document.getElementById('applyCustomReplacementBtn'),
+            ignoreSingleFlagBtn: document.getElementById('ignoreSingleFlagBtn'),
+
             uniquePatternsCount: document.getElementById('uniquePatternsCount'),
             detectedListContainer: document.getElementById('detectedListContainer'),
+
             toastNotification: document.getElementById('toastNotification'),
             toastMessage: document.getElementById('toastMessage')
         };
 
         // ============================================================================
-        // 6. UTILITY HELPERS
+        // 6. UTILITIES (HTML ESCAPING, ICONS, TOAST, CASE PRESERVATION)
         // ============================================================================
         function escapeHtml(str) {
             return String(str)
@@ -1756,169 +1808,196 @@ Moreover, it is worth noting that green industrial subsidies represent a transfo
                 .replace(/'/g, '&#39;');
         }
 
-        function preserveCase(original, replacement) {
-            if (!original || !replacement) return replacement;
-            if (original === original.toUpperCase() && original.length > 1) {
-                return replacement.toUpperCase();
-            }
-            if (original[0] === original[0].toUpperCase() && /^[A-Z]/.test(original[0])) {
-                return replacement.charAt(0).toUpperCase() + replacement.slice(1);
-            }
-            return replacement;
-        }
-
-        let toastTimer = null;
-        function showToast(message) {
-            if (!dom.toastNotification || !dom.toastMessage) return;
-            dom.toastMessage.textContent = message;
-            dom.toastNotification.classList.remove('opacity-0', 'translate-y-3');
-            dom.toastNotification.classList.add('opacity-100', 'translate-y-0');
-            if (toastTimer) clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                dom.toastNotification.classList.remove('opacity-100', 'translate-y-0');
-                dom.toastNotification.classList.add('opacity-0', 'translate-y-3');
-            }, 2600);
-        }
-
         function refreshIcons() {
             if (window.lucide && typeof window.lucide.createIcons === 'function') {
                 window.lucide.createIcons();
             }
         }
 
+        let toastTimer = null;
+        function showToast(message) {
+            if (!dom.toastNotification || !dom.toastMessage) return;
+            dom.toastMessage.textContent = message;
+            dom.toastNotification.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                dom.toastNotification.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+            }, 2600);
+        }
+
+        function preserveCase(original, replacement) {
+            if (!original || !replacement) return replacement;
+            if (/^[.,;:]/.test(replacement)) return replacement;
+            if (original === original.toUpperCase() && /[A-Z]/.test(original)) {
+                return replacement.toUpperCase();
+            }
+            if (original[0] === original[0].toUpperCase() && /[A-Z]/.test(original[0])) {
+                return replacement.charAt(0).toUpperCase() + replacement.slice(1);
+            }
+            return replacement;
+        }
+
         // ============================================================================
-        // 7. CORE SCANNER & 7-AXIS STYLOMETRIC ANALYSIS ENGINE
+        // 7. LEXICAL & STRUCTURAL SCANNER ENGINE
         // ============================================================================
-        function extractFlagsFromText(text, ignoredSet = new Set()) {
+        function scanDocumentText(text, ignoredOffsetsSet = new Set()) {
+            if (!text || !text.trim()) return [];
             const lexicon = getActiveLexicon();
             const rawMatches = [];
 
-            lexicon.forEach(rule => {
+            for (const rule of lexicon) {
                 const regex = new RegExp(rule.regex.source, rule.regex.flags);
                 let match;
                 while ((match = regex.exec(text)) !== null) {
-                    const matchedText = match[1] || match[0];
-                    const matchStart = match.index + (match[0].indexOf(matchedText));
-                    const matchEnd = matchStart + matchedText.length;
-                    const offsetKey = `${matchStart}:${matchEnd}`;
+                    const matchedStr = match[1] || match[0];
+                    const offsetInFull = match[0].indexOf(matchedStr);
+                    const start = match.index + (offsetInFull >= 0 ? offsetInFull : 0);
+                    const end = start + matchedStr.length;
 
-                    if (ignoredSet.has(offsetKey)) continue;
+                    if (ignoredOffsetsSet.has(`${start}:${end}`)) continue;
 
                     rawMatches.push({
-                        start: matchStart,
-                        end: matchEnd,
-                        matchedText,
-                        rule
+                        start,
+                        end,
+                        matchedText: matchedStr,
+                        rule,
+                        priority: (rule.weight || 5) * 10 + matchedStr.length
                     });
 
-                    if (match.index === regex.lastIndex) {
-                        regex.lastIndex++;
-                    }
+                    if (match.index === regex.lastIndex) regex.lastIndex++;
                 }
-            });
+            }
 
-            // Sort by start position, preferring longer/higher-weight matches first
-            rawMatches.sort((a, b) => {
-                if (a.start !== b.start) return a.start - b.start;
-                if (b.rule.weight !== a.rule.weight) return b.rule.weight - a.rule.weight;
-                return (b.end - b.start) - (a.end - a.start);
-            });
+            // Sort by start offset, then highest priority / longest match first
+            rawMatches.sort((a, b) => a.start - b.start || b.priority - a.priority);
 
             // Resolve overlapping spans cleanly
-            const resolved = [];
+            const nonOverlapping = [];
             let lastEnd = -1;
-            rawMatches.forEach(item => {
-                if (item.start >= lastEnd) {
-                    resolved.push({
-                        ...item,
-                        instanceId: `flag_${item.start}_${item.end}`
+            for (const m of rawMatches) {
+                if (m.start >= lastEnd) {
+                    nonOverlapping.push({
+                        instanceId: `flag_${m.start}_${m.end}`,
+                        start: m.start,
+                        end: m.end,
+                        matchedText: m.matchedText,
+                        rule: m.rule
                     });
-                    lastEnd = item.end;
+                    lastEnd = m.end;
                 }
-            });
-
-            return resolved;
+            }
+            return nonOverlapping;
         }
 
+        // ============================================================================
+        // 8. 7-AXIS STYLOMETRIC HEURISTICS & SENTENCE CLASSIFICATION ENGINE
+        // ============================================================================
         function analyzeTextMetrics(text, flags) {
-            const trimmedText = text.trim();
-            const words = trimmedText ? trimmedText.split(/\s+/).filter(Boolean) : [];
+            const trimmed = (text || '').trim();
+            const words = trimmed ? trimmed.match(/\b[\w'-]+\b/g) || [] : [];
             const wordCount = words.length;
 
-            const sentenceChunks = trimmedText ? (trimmedText.match(/[^.!?]+[.!?]*/g) || []) : [];
-            const sentences = sentenceChunks.map(s => s.trim()).filter(s => s.length > 2);
-            const sentenceCount = sentences.length;
-            const avgSentenceLength = sentenceCount > 0 ? Math.round((wordCount / sentenceCount) * 10) / 10 : 0;
+            if (wordCount === 0) {
+                return {
+                    wordCount: 0,
+                    sentenceCount: 0,
+                    avgSentenceLen: 0,
+                    clicheDensity: 0,
+                    burstinessLabel: 'N/A',
+                    participialCount: 0,
+                    participialAxisScore: 0,
+                    uniformityAxisScore: 0,
+                    nominalDensity: 0,
+                    nominalAxisScore: 0,
+                    hedgingCount: 0,
+                    hedgingAxisScore: 0,
+                    punctCadenceCount: 0,
+                    punctAxisScore: 0,
+                    entropyAxisScore: 0,
+                    triadCount: 0,
+                    triadAxisScore: 0,
+                    compositeStylometricScore: 0,
+                    aiProbability: 0,
+                    aiSentPct: 0,
+                    mixedSentPct: 0,
+                    humanSentPct: 100
+                };
+            }
+
+            const sentences = trimmed
+                .split(/(?<=[.!?])\s+|\n+/)
+                .map(s => s.trim())
+                .filter(s => s.length > 0);
+            const sentenceCount = Math.max(1, sentences.length);
+            const sentLengths = sentences.map(s => (s.match(/\b[\w'-]+\b/g) || []).length);
+            const avgSentenceLen = Math.round(wordCount / sentenceCount);
 
             // Axis 1: Participial Tail Clauses (, -ing...)
             const participialMatches = text.match(/,\s+(?:thereby\s+|thus\s+|ultimately\s+)?(?:highlighting|demonstrating|ensuring|reflecting|fostering|underscoring|illustrating|revealing|enabling|contributing\s+to|creating|promoting|allowing|reinforcing|driving|shaping|offering|providing|enhancing|facilitating)\b/gi) || [];
             const participialCount = participialMatches.length;
-            const participialAxisScore = Math.min(100, sentenceCount > 0 ? Math.round((participialCount / Math.max(sentenceCount * 0.45, 1)) * 100) : 0);
+            const participialAxisScore = Math.min(100, Math.round((participialCount / Math.max(1, sentenceCount * 0.45)) * 100));
 
             // Axis 2: Sentence Cadence Uniformity (Low Burstiness)
             let uniformityAxisScore = 0;
             let burstinessLabel = 'N/A';
-            if (sentenceCount >= 3) {
-                const lengths = sentences.map(s => s.split(/\s+/).filter(Boolean).length);
-                const mean = lengths.reduce((a, b) => a + b, 0) / lengths.length;
-                const variance = lengths.reduce((sum, len) => sum + Math.pow(len - mean, 2), 0) / lengths.length;
+            if (sentLengths.length >= 2) {
+                const mean = sentLengths.reduce((a, b) => a + b, 0) / sentLengths.length;
+                const variance = sentLengths.reduce((acc, len) => acc + Math.pow(len - mean, 2), 0) / sentLengths.length;
                 const stdDev = Math.sqrt(variance);
                 const cv = mean > 0 ? stdDev / mean : 0;
 
-                // Lower CV means more uniform (AI-like) sentence cadence
-                uniformityAxisScore = Math.max(0, Math.min(100, Math.round((1 - Math.min(cv / 0.55, 1)) * 100)));
-                if (cv < 0.22) burstinessLabel = 'Low (Uniform)';
-                else if (cv < 0.36) burstinessLabel = 'Moderate';
-                else burstinessLabel = 'High (Human)';
-            } else if (sentenceCount > 0 && wordCount >= 18) {
-                uniformityAxisScore = avgSentenceLength >= 22 ? 55 : 25;
+                if (cv < 0.24) {
+                    uniformityAxisScore = Math.min(100, Math.round((1 - cv / 0.35) * 100));
+                    burstinessLabel = 'Low (Uniform)';
+                } else if (cv < 0.42) {
+                    uniformityAxisScore = Math.round((0.45 - cv) * 200);
+                    burstinessLabel = 'Moderate';
+                } else {
+                    uniformityAxisScore = Math.max(5, Math.round((0.6 - Math.min(cv, 0.58)) * 80));
+                    burstinessLabel = 'High (Human)';
+                }
+            } else {
+                const longWords = words.filter(w => w.length >= 8).length;
+                uniformityAxisScore = wordCount >= 18 && (longWords / wordCount) > 0.25 ? 55 : 20;
                 burstinessLabel = 'Short Sample';
             }
 
             // Axis 3: Abstract Nominalization Density (-tion, -ment, -ity, -ance, -ence)
-            const nominalWords = words.filter(w => {
-                const clean = w.replace(/[^a-z]/gi, '');
-                return clean.length >= 6 && /(?:tion|tions|ment|ments|ity|ities|ance|ances|ence|ences)$/i.test(clean);
-            });
-            const nominalDensity = wordCount > 0 ? (nominalWords.length / wordCount) * 100 : 0;
-            const nominalAxisScore = Math.min(100, Math.round(Math.max(0, (nominalDensity - 3.5) / 11.5) * 100));
+            const nominalMatches = words.filter(w => /(?:tion|tions|ment|ments|ity|ities|ance|ances|ence|ences)$/i.test(w) && w.length >= 7);
+            const nominalDensity = (nominalMatches.length / wordCount) * 100;
+            const nominalAxisScore = Math.min(100, Math.round(Math.max(0, (nominalDensity - 4.5) / 11) * 100));
 
-            // Axis 4: Impersonal Hedging & Passive Copula Framing
-            const hedgingMatches = text.match(/\b(it can be (?:argued|observed|seen|posited) that|one might (?:argue|consider|observe) that|is characterized by|can be understood as|it is (?:important|worth|crucial|essential) to note|plays? a (?:crucial|pivotal|vital|key|significant) role)\b/gi) || [];
+            // Axis 4: Impersonal Hedging & Passive Copulas
+            const hedgingMatches = text.match(/\b(it is (?:important|worth|crucial|essential) to note|it can be (?:argued|observed|seen|posited) that|one might (?:argue|consider|observe)|is characterized by|plays? a (?:crucial|pivotal|vital|key) role|serves? as a)\b/gi) || [];
             const hedgingCount = hedgingMatches.length;
-            const hedgingAxisScore = Math.min(100, Math.round((hedgingCount / Math.max(sentenceCount * 0.35, 1)) * 100));
+            const hedgingAxisScore = Math.min(100, Math.round((hedgingCount / Math.max(1, sentenceCount * 0.35)) * 100));
 
-            // Axis 5: Em-Dash, Colon & Correlative ("not only... but also") Cadence
+            // Axis 5: Em-Dash, Colon & Correlative ("not only...but also") Cadence
             const emDashMatches = text.match(/—|--/g) || [];
-            const correlativeMatches = text.match(/\bnot only\b[\s\S]{1,80}?\bbut\s+(?:also\s+)?/gi) || [];
+            const correlativeMatches = text.match(/\bnot only\b/gi) || [];
             const colonMatches = text.match(/:\s+[a-z]/g) || [];
-            const punctCadenceCount = emDashMatches.length + (correlativeMatches.length * 2) + colonMatches.length;
-            const punctAxisScore = Math.min(100, Math.round((punctCadenceCount / Math.max(sentenceCount * 0.5, 1)) * 100));
+            const punctCadenceCount = emDashMatches.length + correlativeMatches.length * 2 + colonMatches.length;
+            const punctAxisScore = Math.min(100, Math.round((punctCadenceCount / Math.max(1, sentenceCount * 0.45)) * 100));
 
-            // Axis 6: Vocabulary Predictability & Repetition (Content-Word Diversity)
-            let entropyAxisScore = 0;
-            if (wordCount >= 25) {
-                const contentWords = words
-                    .map(w => w.toLowerCase().replace(/[^a-z]/g, ''))
-                    .filter(w => w.length >= 5);
-                const uniqueContent = new Set(contentWords);
-                const ttr = contentWords.length > 0 ? uniqueContent.size / contentWords.length : 1;
-                const avgWordLen = words.reduce((sum, w) => sum + w.replace(/[^a-z]/gi, '').length, 0) / wordCount;
-                // High avg word length (>5.6) + repetitive abstract stems indicate LLM polish
-                const lengthSignal = Math.max(0, Math.min(60, Math.round((avgWordLen - 4.9) * 42)));
-                const repetitionSignal = ttr < 0.72 ? Math.round((0.72 - ttr) * 140) : 0;
-                entropyAxisScore = Math.min(100, lengthSignal + repetitionSignal);
-            }
+            // Axis 6: Vocabulary Predictability & Repetition
+            const lowerWords = words.map(w => w.toLowerCase());
+            const uniqueRatio = new Set(lowerWords).size / Math.max(1, lowerWords.length);
+            const avgWordLen = lowerWords.reduce((sum, w) => sum + w.length, 0) / Math.max(1, lowerWords.length);
+            const entropyAxisScore = Math.min(
+                100,
+                Math.max(0, Math.round(((avgWordLen - 4.8) * 32) + ((0.72 - Math.min(uniqueRatio, 0.72)) * 90)))
+            );
 
-            // Axis 7: Rule-of-Three Triads & Formulaic Sentence Openers
-            const triadMatches = text.match(/\b\w{5,},\s+\w{5,},?\s+and\s+\w{5,}\b/gi) || [];
-            const formulaicOpeners = text.match(/(?:^|[.!?]\s+)(?:By\s+\w+ing\b|Furthermore,|Moreover,|Additionally,|In conclusion,|Ultimately,|This\s+(?:underscores|highlights|demonstrates|reflects|illustrates|reveals)\b)/g) || [];
-            const triadCount = triadMatches.length + formulaicOpeners.length;
-            const triadAxisScore = Math.min(100, Math.round((triadCount / Math.max(sentenceCount * 0.45, 1)) * 100));
+            // Axis 7: Rule-of-Three Triads & Formulaic Openers
+            const triadMatches = text.match(/\b\w{6,}(?:tion|ment|ity|ance|ence|ism|ing|al|ive),\s+\w{6,}(?:tion|ment|ity|ance|ence|ism|ing|al|ive),?\s+and\s+\w{6,}(?:tion|ment|ity|ance|ence|ism|ing|al|ive)\b/gi) || [];
+            const openerMatches = text.match(/(?:^|[.!?]\s+)(?:Furthermore,|Moreover,|In conclusion,|By (?:leveraging|examining|integrating|addressing|fostering|utilizing|harnessing)\b|This (?:underscores|highlights|demonstrates|reflects)\b)/g) || [];
+            const triadCount = triadMatches.length + openerMatches.length;
+            const triadAxisScore = Math.min(100, Math.round((triadCount / Math.max(1, sentenceCount * 0.35)) * 100));
 
-            // Weighted Composite Stylometric Score (0-100)
-            const compositeStylometricScore = wordCount > 0
-                ? Math.min(98, Math.round(
+            // Composite Stylometric Score (0-100)
+            const compositeStylometricScore = Math.min(
+                100,
+                Math.round(
                     participialAxisScore * 0.24 +
                     uniformityAxisScore * 0.14 +
                     nominalAxisScore * 0.18 +
@@ -1926,71 +2005,50 @@ Moreover, it is worth noting that green industrial subsidies represent a transfo
                     punctAxisScore * 0.10 +
                     entropyAxisScore * 0.08 +
                     triadAxisScore * 0.10
-                ))
-                : 0;
+                )
+            );
 
-            // Lexical vs Structural flags
+            // Lexical Cliché Score
             const lexicalFlags = flags.filter(f => f.rule.category !== 'structural');
-            const totalFlagCount = flags.length;
+            const clicheDensity = (lexicalFlags.length / wordCount) * 100;
+            const weightedLexicalSum = lexicalFlags.reduce((sum, f) => sum + (f.rule.weight || 6), 0);
+            const lexicalScore = Math.min(100, Math.round((weightedLexicalSum / Math.max(35, wordCount)) * 185));
 
-            // Sentence-by-Sentence Classification (AI / Mixed / Human)
-            let aiSentCount = 0;
-            let mixedSentCount = 0;
-            let humanSentCount = 0;
+            // Combined AI Probability (allows either high clichés OR stealth stylometrics to flag accurately)
+            const blendedScore = Math.round(lexicalScore * 0.56 + compositeStylometricScore * 0.44);
+            const stealthBoost = compositeStylometricScore >= 55 ? Math.round(compositeStylometricScore * 0.92) : 0;
+            const lexicalBoost = lexicalScore >= 60 ? Math.round(lexicalScore * 0.92) : 0;
+            const aiProbability = Math.min(99, Math.max(blendedScore, stealthBoost, lexicalBoost));
 
-            if (sentenceCount > 0) {
-                let cursorPos = 0;
-                sentenceChunks.forEach(chunk => {
-                    const trimmed = chunk.trim();
-                    const chunkStart = text.indexOf(chunk, cursorPos);
-                    const chunkEnd = chunkStart + chunk.length;
-                    cursorPos = chunkEnd;
-                    if (trimmed.length <= 2) return;
+            // Sentence-Level Classification (AI / Mixed / Human)
+            let aiSents = 0;
+            let mixedSents = 0;
+            let humanSents = 0;
 
-                    const sWords = trimmed.split(/\s+/).filter(Boolean);
-                    const sFlags = flags.filter(f => f.start >= chunkStart && f.end <= chunkEnd);
-                    const sWeight = sFlags.reduce((sum, f) => sum + f.rule.weight, 0);
-                    const sNomCount = sWords.filter(w => {
-                        const clean = w.replace(/[^a-z]/gi, '');
-                        return clean.length >= 6 && /(?:tion|tions|ment|ments|ity|ities|ance|ances|ence|ences)$/i.test(clean);
-                    }).length;
-                    const sNomRatio = sWords.length > 0 ? sNomCount / sWords.length : 0;
+            sentences.forEach(sent => {
+                const sFlags = scanDocumentText(sent, new Set());
+                const sWeight = sFlags.reduce((sum, f) => sum + (f.rule.weight || 6), 0);
+                const sWords = (sent.match(/\b[\w'-]+\b/g) || []).length;
+                const sNominals = (sent.match(/\b\w{7,}(?:tion|ment|ity|ance|ence)s?\b/gi) || []).length;
+                const sNomRatio = sWords > 0 ? sNominals / sWords : 0;
 
-                    const sentRisk = sWeight * 6 + (sNomRatio >= 0.14 ? 25 : 0) + (uniformityAxisScore >= 60 && sWords.length >= 16 ? 20 : 0);
-                    if (sentRisk >= 55) {
-                        aiSentCount++;
-                    } else if (sentRisk >= 24) {
-                        mixedSentCount++;
-                    } else {
-                        humanSentCount++;
-                    }
-                });
-            }
+                if (sWeight >= 12 || (sWeight >= 7 && sNomRatio >= 0.12)) {
+                    aiSents++;
+                } else if (sWeight >= 5 || sNomRatio >= 0.15) {
+                    mixedSents++;
+                } else {
+                    humanSents++;
+                }
+            });
 
-            const totalClassified = Math.max(1, aiSentCount + mixedSentCount + humanSentCount);
-            const aiSentPct = wordCount > 0 ? Math.round((aiSentCount / totalClassified) * 100) : 0;
-            const mixedSentPct = wordCount > 0 ? Math.round((mixedSentCount / totalClassified) * 100) : 0;
-            const humanSentPct = wordCount > 0 ? Math.max(0, 100 - aiSentPct - mixedSentPct) : 100;
-
-            let aiProbability = 0;
-            if (wordCount > 0) {
-                const totalLexicalWeight = lexicalFlags.reduce((sum, f) => sum + f.rule.weight, 0);
-                const lexicalScore = Math.min(98, ((totalLexicalWeight * 2.3) / Math.max(wordCount, 20)) * 100);
-                const sentenceClassificationScore = Math.min(98, aiSentPct + Math.round(mixedSentPct * 0.45));
-
-                const primarySignal = Math.max(lexicalScore, compositeStylometricScore, sentenceClassificationScore);
-                const secondaryBoost = Math.min(lexicalScore, compositeStylometricScore) * 0.32;
-                aiProbability = Math.min(98, Math.round(primarySignal + secondaryBoost));
-            }
-
-            const clicheDensity = wordCount > 0 ? ((lexicalFlags.length / wordCount) * 100) : 0;
+            const aiSentPct = Math.round((aiSents / sentenceCount) * 100);
+            const mixedSentPct = Math.round((mixedSents / sentenceCount) * 100);
+            const humanSentPct = Math.max(0, 100 - aiSentPct - mixedSentPct);
 
             return {
                 wordCount,
                 sentenceCount,
-                avgSentenceLength,
-                totalFlagCount,
-                lexicalFlagCount: lexicalFlags.length,
+                avgSentenceLen,
                 clicheDensity,
                 burstinessLabel,
                 participialCount,
@@ -2006,43 +2064,109 @@ Moreover, it is worth noting that green industrial subsidies represent a transfo
                 triadCount,
                 triadAxisScore,
                 compositeStylometricScore,
+                aiProbability,
                 aiSentPct,
                 mixedSentPct,
-                humanSentPct,
-                aiProbability
+                humanSentPct
             };
         }
 
-        function scanAndRenderAll(flashStart = -1, flashLen = 0) {
-            appState.detectedFlags = extractFlagsFromText(appState.documentText, appState.ignoredOffsets);
-            if (appState.selectedFlagIndex >= appState.detectedFlags.length) {
-                appState.selectedFlagIndex = appState.detectedFlags.length > 0 ? 0 : -1;
+        // ============================================================================
+        // 9. RENDERING: INTERACTIVE DOCUMENT, DASHBOARD, CLICHÉ LIST & INSPECTOR
+        // ============================================================================
+        function renderInteractiveDocument(lastReplacedRange = null) {
+            const text = appState.documentText;
+            const flags = appState.detectedFlags;
+
+            if (!text.trim()) {
+                dom.interactiveViewContainer.innerHTML = `<div class="h-full flex flex-col items-center justify-center text-center py-16 text-[#5A7572]">
+                    <p class="text-sm font-semibold text-[#203735] mb-1">No thesis text loaded yet</p>
+                    <p class="text-xs max-w-sm">Click <strong>Raw Paste / Edit</strong> to paste your draft, upload a <code>.txt/.md/.tex</code> file, or pick a preset from <strong>Load Sample</strong>.</p>
+                </div>`;
+                return;
             }
 
-            updateMetricsAndScore();
-            renderInteractiveDocument(flashStart, flashLen);
-            renderDetectedList();
-            renderInspector();
-            refreshIcons();
+            let html = '';
+            let cursor = 0;
+
+            flags.forEach((flag, idx) => {
+                if (flag.start > cursor) {
+                    html += escapeHtml(text.slice(cursor, flag.start));
+                }
+
+                const matchesFilter = appState.categoryFilter === 'all' || flag.rule.category === appState.categoryFilter;
+                if (matchesFilter) {
+                    const isActive = idx === appState.selectedFlagIndex ? 'active-flag' : '';
+                    html += `<span class="ai-flag flag-${flag.rule.category} ${isActive}" data-flag-index="${idx}" title="${escapeHtml(flag.rule.categoryLabel)} — Click to revise">${escapeHtml(flag.matchedText)}</span>`;
+                } else {
+                    html += escapeHtml(flag.matchedText);
+                }
+                cursor = flag.end;
+            });
+
+            if (cursor < text.length) {
+                html += escapeHtml(text.slice(cursor));
+            }
+
+            if (lastReplacedRange && lastReplacedRange.text) {
+                const escapedNew = escapeHtml(lastReplacedRange.text);
+                html = html.replace(escapedNew, `<span class="humanized-flash">${escapedNew}</span>`);
+            }
+
+            dom.interactiveViewContainer.innerHTML = html;
+
+            dom.interactiveViewContainer.querySelectorAll('.ai-flag').forEach(span => {
+                span.addEventListener('click', () => {
+                    const idx = parseInt(span.getAttribute('data-flag-index'), 10);
+                    if (!isNaN(idx)) selectFlag(idx, false);
+                });
+            });
         }
 
-        function updateMetricsAndScore() {
+        function renderMetricsAndDashboard() {
             const m = analyzeTextMetrics(appState.documentText, appState.detectedFlags);
+            appState.stylometrics = m;
 
-            // Document Metrics Bar
+            dom.badgeFlagCount.textContent = String(appState.detectedFlags.length);
             dom.metricWordCount.textContent = m.wordCount.toLocaleString();
             dom.metricSentenceCount.textContent = m.sentenceCount.toLocaleString();
-            dom.metricAvgSentence.textContent = `${m.avgSentenceLength} words`;
-            dom.badgeFlagCount.textContent = m.totalFlagCount;
+            dom.metricAvgSentence.textContent = `${m.avgSentenceLen} words`;
 
             if (appState.revisionsCount > 0) {
-                dom.humanizedCounterBadge.classList.remove('hidden');
                 dom.humanizedCounterBadge.textContent = `${appState.revisionsCount} Revision${appState.revisionsCount === 1 ? '' : 's'} Applied`;
+                dom.humanizedCounterBadge.classList.remove('hidden');
             } else {
                 dom.humanizedCounterBadge.classList.add('hidden');
             }
 
-            // Sentence Classification Composition Bar
+            // Semi-circular Gauge Arc (total dasharray = 150.8)
+            const totalArc = 150.8;
+            const offset = totalArc - (totalArc * m.aiProbability) / 100;
+            dom.scoreGaugeArc.style.strokeDashoffset = offset.toFixed(1);
+            dom.aiScoreValue.textContent = `${m.aiProbability}%`;
+
+            if (m.aiProbability >= 65) {
+                dom.scoreGaugeArc.style.stroke = '#BE4B62';
+                dom.riskVerdictBadge.textContent = 'High AI Signal';
+                dom.riskVerdictBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-[#BE4B62]/14 text-[#8F2B40] border border-[#BE4B62]/35 shrink-0';
+                dom.scoreExplanationText.textContent = 'Strong LLM stylistic footprint detected across cliché vocabulary and/or sentence-level structural cadence. Click highlighted phrases to humanize.';
+            } else if (m.aiProbability >= 35) {
+                dom.scoreGaugeArc.style.stroke = '#D97706';
+                dom.riskVerdictBadge.textContent = 'Mixed / Moderate';
+                dom.riskVerdictBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-[#D97706]/15 text-[#92400E] border border-[#D97706]/35 shrink-0';
+                dom.scoreExplanationText.textContent = 'Moderate AI stylistic overlap. Revising a few flagged transitions or participial clauses will strengthen your authentic academic voice.';
+            } else {
+                dom.scoreGaugeArc.style.stroke = '#176B70';
+                dom.riskVerdictBadge.textContent = 'Authentic Human';
+                dom.riskVerdictBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-[#176B70]/12 text-[#176B70] border border-[#176B70]/30 shrink-0';
+                dom.scoreExplanationText.textContent = 'Low AI signature. Your prose shows natural sentence variation and minimal LLM cliché density.';
+            }
+
+            dom.clicheDensityValue.textContent = `${m.clicheDensity.toFixed(1)}%`;
+            dom.stylometricScoreLabel.textContent = `${m.compositeStylometricScore} / 100`;
+            dom.burstinessValue.textContent = m.burstinessLabel;
+
+            // 3-Tier Sentence Classification Bar
             dom.compAiPct.textContent = `${m.aiSentPct}%`;
             dom.compMixedPct.textContent = `${m.mixedSentPct}%`;
             dom.compHumanPct.textContent = `${m.humanSentPct}%`;
@@ -2050,7 +2174,8 @@ Moreover, it is worth noting that green industrial subsidies represent a transfo
             dom.compMixedBar.style.width = `${m.mixedSentPct}%`;
             dom.compHumanBar.style.width = `${m.humanSentPct}%`;
 
-            // 7-Axis Stylometric Bars
+            // 7-Axis Breakdown Bars
+            dom.heuristicSummaryTag.textContent = `Index: ${m.compositeStylometricScore}/100`;
             dom.heurParticipialLabel.textContent = `${m.participialCount} detected`;
             dom.heurParticipialBar.style.width = `${m.participialAxisScore}%`;
 
@@ -2072,194 +2197,65 @@ Moreover, it is worth noting that green industrial subsidies represent a transfo
             dom.heurTriadLabel.textContent = `${m.triadCount} patterns`;
             dom.heurTriadBar.style.width = `${m.triadAxisScore}%`;
 
-            // Summary Tiles
-            dom.clicheDensityValue.textContent = `${m.clicheDensity.toFixed(1)}%`;
-            dom.stylometricScoreLabel.textContent = `${m.compositeStylometricScore} / 100`;
-            dom.burstinessValue.textContent = m.burstinessLabel;
-
+            dom.statFlagCount.textContent = String(appState.detectedFlags.length);
+            dom.barFlagIntensity.style.width = `${Math.min(100, appState.detectedFlags.length * 7)}%`;
             const authenticity = Math.max(0, 100 - m.aiProbability);
-            dom.statFlagCount.textContent = m.totalFlagCount;
-            dom.barFlagIntensity.style.width = `${Math.min(100, m.totalFlagCount * 7)}%`;
             dom.statAuthenticityScore.textContent = `${authenticity}%`;
             dom.barAuthenticity.style.width = `${authenticity}%`;
-
-            // Semi-Circular SVG Gauge (Arc length ~ 150.8)
-            const arcLength = 150.8;
-            const dashOffset = arcLength - (arcLength * (m.aiProbability / 100));
-            dom.scoreGaugeArc.style.strokeDashoffset = dashOffset.toFixed(2);
-            dom.aiScoreValue.textContent = `${m.aiProbability}%`;
-
-            if (m.wordCount === 0) {
-                dom.scoreGaugeArc.style.stroke = '#86B7B3';
-                dom.riskVerdictBadge.textContent = 'Awaiting Text';
-                dom.riskVerdictBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-[#F1F6F3] text-[#486361] border border-[#86B7B3]/50 shrink-0';
-                dom.scoreExplanationText.textContent = 'Paste or upload an academic thesis excerpt to run lexical and 7-axis stylometric analysis.';
-            } else if (m.aiProbability >= 65) {
-                dom.scoreGaugeArc.style.stroke = '#BE4B62';
-                dom.riskVerdictBadge.textContent = 'High AI Signal';
-                dom.riskVerdictBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-[#BE4B62]/15 text-[#8F2B40] border border-[#BE4B62]/35 shrink-0';
-                dom.scoreExplanationText.textContent = 'Strong LLM lexical clichés and/or structural cadence detected. Review highlighted spans to restore an authentic scholarly voice.';
-            } else if (m.aiProbability >= 35) {
-                dom.scoreGaugeArc.style.stroke = '#D97706';
-                dom.riskVerdictBadge.textContent = 'Mixed / Moderate';
-                dom.riskVerdictBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-[#D97706]/15 text-[#92400E] border border-[#D97706]/35 shrink-0';
-                dom.scoreExplanationText.textContent = 'Moderate AI-like phrasing or formulaic sentence structure detected. Replacing the flagged clauses will improve originality.';
-            } else {
-                dom.scoreGaugeArc.style.stroke = '#176B70';
-                dom.riskVerdictBadge.textContent = 'Authentic Human';
-                dom.riskVerdictBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-[#176B70]/14 text-[#176B70] border border-[#176B70]/30 shrink-0';
-                dom.scoreExplanationText.textContent = 'Low AI signature. Your prose shows natural sentence variation and minimal LLM cliché density.';
-            }
-        }
-
-        // ============================================================================
-        // 8. INTERACTIVE DOCUMENT & DETECTED LIST RENDERING
-        // ============================================================================
-        function renderInteractiveDocument(flashStart = -1, flashLen = 0) {
-            const text = appState.documentText;
-            if (!text.trim()) {
-                dom.interactiveViewContainer.innerHTML = `<div class="h-full flex flex-col items-center justify-center text-center py-16 text-[#5A7572] font-sans">
-                    <i data-lucide="file-search" class="w-10 h-10 mb-3 text-[#86B7B3]"></i>
-                    <p class="text-sm font-semibold text-[#203735]">No thesis text loaded</p>
-                    <p class="text-xs mt-1">Switch to <strong>Raw Paste / Edit</strong>, upload a file, or load a sample excerpt above.</p>
-                </div>`;
-                return;
-            }
-
-            const visibleFlags = appState.detectedFlags.filter(flag =>
-                appState.categoryFilter === 'all' || flag.rule.category === appState.categoryFilter
-            );
-
-            let html = '';
-            let cursor = 0;
-
-            visibleFlags.forEach(flag => {
-                if (flag.start > cursor) {
-                    html += renderPlainSegment(text.slice(cursor, flag.start), cursor, flashStart, flashLen);
-                }
-
-                const globalIdx = appState.detectedFlags.indexOf(flag);
-                const isActive = globalIdx === appState.selectedFlagIndex;
-                const categoryClass = `flag-${flag.rule.category}`;
-                html += `<span class="ai-flag ${categoryClass} ${isActive ? 'active-flag' : ''}" data-flag-index="${globalIdx}" title="${escapeHtml(flag.rule.categoryLabel)} — Click to review">${escapeHtml(flag.matchedText)}</span>`;
-                cursor = flag.end;
-            });
-
-            if (cursor < text.length) {
-                html += renderPlainSegment(text.slice(cursor), cursor, flashStart, flashLen);
-            }
-
-            dom.interactiveViewContainer.innerHTML = html;
-
-            dom.interactiveViewContainer.querySelectorAll('.ai-flag').forEach(span => {
-                span.addEventListener('click', () => {
-                    const idx = parseInt(span.getAttribute('data-flag-index'), 10);
-                    selectFlag(idx, false);
-                });
-            });
-        }
-
-        function renderPlainSegment(segment, segmentStart, flashStart, flashLen) {
-            if (flashStart >= 0 && flashLen > 0) {
-                const segEnd = segmentStart + segment.length;
-                const overlapStart = Math.max(segmentStart, flashStart);
-                const overlapEnd = Math.min(segEnd, flashStart + flashLen);
-                if (overlapStart < overlapEnd) {
-                    const relStart = overlapStart - segmentStart;
-                    const relEnd = overlapEnd - segmentStart;
-                    return (
-                        escapeHtml(segment.slice(0, relStart)) +
-                        `<span class="humanized-flash">${escapeHtml(segment.slice(relStart, relEnd))}</span>` +
-                        escapeHtml(segment.slice(relEnd))
-                    );
-                }
-            }
-            return escapeHtml(segment);
         }
 
         function renderDetectedList() {
             const flags = appState.detectedFlags;
             if (flags.length === 0) {
                 dom.uniquePatternsCount.textContent = '0 patterns';
-                dom.detectedListContainer.innerHTML = `<div class="text-xs text-[#5A7572] text-center py-6 glass-sage-tint rounded-xl">
-                    No AI clichés or structural patterns detected in this draft.
+                dom.detectedListContainer.innerHTML = `<div class="glass-sage-tint rounded-xl p-3 text-center text-xs text-[#486361]">
+                    No AI clichés or structural tells detected in this draft.
                 </div>`;
                 return;
             }
 
             const grouped = new Map();
-            flags.forEach((flag, idx) => {
-                const key = flag.rule.id;
+            flags.forEach((f, idx) => {
+                const key = f.rule.id;
                 if (!grouped.has(key)) {
-                    grouped.set(key, { rule: flag.rule, count: 0, firstIndex: idx });
+                    grouped.set(key, { rule: f.rule, count: 0, firstIndex: idx, sampleText: f.matchedText });
                 }
                 grouped.get(key).count++;
             });
 
-            dom.uniquePatternsCount.textContent = `${grouped.size} unique pattern${grouped.size === 1 ? '' : 's'}`;
+            dom.uniquePatternsCount.textContent = `${grouped.size} pattern${grouped.size === 1 ? '' : 's'}`;
 
             const badgeColors = {
-                structural: 'bg-[#BE4B62]/14 text-[#8F2B40] border-[#BE4B62]/35',
-                verb: 'bg-[#176B70]/14 text-[#12565A] border-[#176B70]/35',
-                noun: 'bg-[#86B7B3]/32 text-[#203735] border-[#5A9A95]/50',
-                transition: 'bg-[#D97706]/14 text-[#92400E] border-[#D97706]/35',
-                adjective: 'bg-[#3B6B73]/16 text-[#23474D] border-[#3B6B73]/35'
+                verb: 'bg-[#176B70]/12 text-[#12565A] border-[#176B70]/30',
+                noun: 'bg-[#86B7B3]/30 text-[#203735] border-[#5A9A95]/50',
+                transition: 'bg-[#D97706]/12 text-[#92400E] border-[#D97706]/30',
+                adjective: 'bg-[#3B6B73]/14 text-[#23474D] border-[#3B6B73]/30',
+                structural: 'bg-[#BE4B62]/12 text-[#8F2B40] border-[#BE4B62]/30'
             };
 
-            let listHtml = '';
-            grouped.forEach(entry => {
-                const pillStyle = badgeColors[entry.rule.category] || 'bg-[#F1F6F3] text-[#203735] border-[#86B7B3]/50';
-                listHtml += `
-                    <button type="button" data-jump-index="${entry.firstIndex}" class="w-full text-left glass-sage-tint hover:bg-white/90 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 transition">
-                        <div class="min-w-0">
-                            <div class="text-xs font-bold text-[#203735] truncate">${escapeHtml(entry.rule.phrase)}</div>
-                            <div class="text-[11px] text-[#486361] truncate">${escapeHtml(entry.rule.categoryLabel)}</div>
-                        </div>
-                        <span class="shrink-0 text-[11px] font-bold px-2 py-0.5 rounded-full border ${pillStyle}">
-                            ${entry.count}×
-                        </span>
-                    </button>
-                `;
-            });
+            dom.detectedListContainer.innerHTML = Array.from(grouped.values()).map(item => `
+                <button type="button" data-jump-flag="${item.firstIndex}" class="w-full text-left glass-sage-tint hover:bg-white/90 rounded-xl px-3 py-2 flex items-center justify-between gap-2 transition">
+                    <div class="min-w-0">
+                        <span class="block text-xs font-bold text-[#203735] truncate">${escapeHtml(item.rule.phrase)}</span>
+                        <span class="inline-block mt-0.5 text-[10px] font-semibold px-1.5 py-0.5 rounded border ${badgeColors[item.rule.category] || badgeColors.verb}">${escapeHtml(item.rule.categoryLabel)}</span>
+                    </div>
+                    <span class="shrink-0 text-xs font-bold px-2 py-0.5 rounded-full bg-white/90 text-[#176B70] border border-[#86B7B3]/45">
+                        ${item.count}&times;
+                    </span>
+                </button>
+            `).join('');
 
-            dom.detectedListContainer.innerHTML = listHtml;
-            dom.detectedListContainer.querySelectorAll('[data-jump-index]').forEach(btn => {
+            dom.detectedListContainer.querySelectorAll('[data-jump-flag]').forEach(btn => {
                 btn.addEventListener('click', () => {
-                    const idx = parseInt(btn.getAttribute('data-jump-index'), 10);
-                    selectFlag(idx, true);
+                    const idx = parseInt(btn.getAttribute('data-jump-flag'), 10);
+                    if (!isNaN(idx)) selectFlag(idx, true);
                 });
             });
         }
 
-        // ============================================================================
-        // 9. PERSONALIZED REVIEW INSPECTOR & REPLACEMENT ACTIONS
-        // ============================================================================
-        function selectFlag(index, scrollToHighlight = true) {
-            if (index < 0 || index >= appState.detectedFlags.length) {
-                appState.selectedFlagIndex = -1;
-                renderInspector();
-                renderInteractiveDocument();
-                return;
-            }
-
-            appState.selectedFlagIndex = index;
-            renderInspector();
-            renderInteractiveDocument();
-
-            if (scrollToHighlight) {
-                const activeEl = dom.interactiveViewContainer.querySelector(`.ai-flag[data-flag-index="${index}"]`);
-                if (activeEl) {
-                    activeEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                }
-            }
-            refreshIcons();
-        }
-
         function renderInspector() {
             const flags = appState.detectedFlags;
-            const idx = appState.selectedFlagIndex;
-
-            if (flags.length === 0 || idx < 0 || idx >= flags.length) {
+            if (flags.length === 0 || appState.selectedFlagIndex < 0 || appState.selectedFlagIndex >= flags.length) {
                 dom.inspectorEmptyState.classList.remove('hidden');
                 dom.inspectorActiveContent.classList.add('hidden');
                 dom.inspectorActiveContent.classList.remove('flex');
@@ -2268,113 +2264,142 @@ Moreover, it is worth noting that green industrial subsidies represent a transfo
                 return;
             }
 
-            const flag = flags[idx];
+            const flag = flags[appState.selectedFlagIndex];
             dom.inspectorEmptyState.classList.add('hidden');
             dom.inspectorActiveContent.classList.remove('hidden');
             dom.inspectorActiveContent.classList.add('flex');
             dom.inspectorNavControls.classList.remove('hidden');
             dom.inspectorNavControls.classList.add('flex');
 
-            dom.inspectorIndexIndicator.textContent = `${idx + 1} / ${flags.length}`;
+            dom.inspectorIndexIndicator.textContent = `${appState.selectedFlagIndex + 1} / ${flags.length}`;
             dom.activeFlagCategoryBadge.textContent = flag.rule.categoryLabel;
+            dom.activeFlagSeverity.innerHTML = flag.rule.weight >= 8
+                ? '<i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i> High AI Signal'
+                : '<i data-lucide="info" class="w-3.5 h-3.5"></i> Moderate Signal';
             dom.activeFlagPhrase.textContent = `"${flag.matchedText}"`;
             dom.activeFlagReason.textContent = flag.rule.reason;
             dom.customReplacementInput.value = '';
 
-            if (flag.rule.weight >= 8) {
-                dom.activeFlagSeverity.innerHTML = `<i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i> High AI Signal`;
-                dom.activeFlagSeverity.className = 'text-xs font-semibold text-[#8F2B40] flex items-center gap-1';
-            } else {
-                dom.activeFlagSeverity.innerHTML = `<i data-lucide="info" class="w-3.5 h-3.5"></i> Moderate Signal`;
-                dom.activeFlagSeverity.className = 'text-xs font-semibold text-[#92400E] flex items-center gap-1';
-            }
+            dom.alternativesGrid.innerHTML = (flag.rule.alternatives || []).map(alt => `
+                <button type="button" data-alt-value="${escapeHtml(alt)}" class="alt-choice-btn text-left text-xs font-semibold px-3 py-2 rounded-xl bg-white/85 hover:bg-[#176B70] text-[#203735] hover:text-white border border-[#86B7B3]/55 transition shadow-sm truncate" title="Replace with: ${escapeHtml(alt)}">
+                    ${escapeHtml(alt)}
+                </button>
+            `).join('');
 
-            dom.alternativesGrid.innerHTML = '';
-            flag.rule.alternatives.forEach(alt => {
-                const formattedAlt = flag.rule.isStructuralTail ? alt : preserveCase(flag.matchedText, alt);
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = 'text-left text-xs font-semibold px-3 py-2 rounded-xl bg-white/85 hover:bg-[#176B70] hover:text-white text-[#203735] border border-[#86B7B3]/55 shadow-sm transition active:scale-95';
-                btn.textContent = formattedAlt;
-                btn.addEventListener('click', () => applyReplacement(idx, formattedAlt));
-                dom.alternativesGrid.appendChild(btn);
+            dom.alternativesGrid.querySelectorAll('.alt-choice-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const altVal = btn.getAttribute('data-alt-value');
+                    if (altVal) applyReplacement(appState.selectedFlagIndex, altVal);
+                });
             });
+
+            refreshIcons();
         }
 
-        function applyReplacement(flagIndex, replacementText) {
+        function selectFlag(index, shouldScroll = false) {
+            if (index < 0 || index >= appState.detectedFlags.length) return;
+            appState.selectedFlagIndex = index;
+            renderInteractiveDocument();
+            renderInspector();
+
+            if (shouldScroll) {
+                const targetSpan = dom.interactiveViewContainer.querySelector(`[data-flag-index="${index}"]`);
+                if (targetSpan) {
+                    targetSpan.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }
+        }
+
+        // ============================================================================
+        // 10. REPLACEMENT, AUTO-HUMANIZE & CUSTOM TRIGGER MANAGER
+        // ============================================================================
+        function applyReplacement(flagIndex, replacementRaw) {
             const flag = appState.detectedFlags[flagIndex];
             if (!flag) return;
 
-            const finalText = flag.rule.isStructuralTail
-                ? replacementText
-                : preserveCase(flag.matchedText, replacementText);
+            const finalReplacement = preserveCase(flag.matchedText, replacementRaw);
+            appState.documentText =
+                appState.documentText.slice(0, flag.start) +
+                finalReplacement +
+                appState.documentText.slice(flag.end);
 
-            const before = appState.documentText.slice(0, flag.start);
-            const after = appState.documentText.slice(flag.end);
-            appState.documentText = before + finalText + after;
             dom.thesisInput.value = appState.documentText;
-
             appState.revisionsCount++;
             appState.ignoredOffsets.clear();
-            scanAndRenderAll(flag.start, finalText.length);
-            showToast(`Replaced with "${finalText}"`);
+
+            const nextIndex = flagIndex;
+            appState.detectedFlags = scanDocumentText(appState.documentText, appState.ignoredOffsets);
+            appState.selectedFlagIndex = appState.detectedFlags.length > 0
+                ? Math.min(nextIndex, appState.detectedFlags.length - 1)
+                : -1;
+
+            renderInteractiveDocument({ text: finalReplacement });
+            renderMetricsAndDashboard();
+            renderDetectedList();
+            renderInspector();
+            showToast(`Replaced "${flag.matchedText}" with "${finalReplacement}"`);
         }
 
         function autoHumanizeAll() {
-            const lexicalFlags = appState.detectedFlags.filter(f => f.rule.category !== 'structural');
-            if (lexicalFlags.length === 0) {
-                showToast('No lexical clichés left to auto-replace. Review structural hints manually.');
+            const flags = appState.detectedFlags.filter(f => !f.rule.isStructuralTail);
+            if (flags.length === 0) {
+                showToast('No lexical clichés available to auto-humanize');
                 return;
             }
 
             let updatedText = appState.documentText;
-            const sortedDesc = [...lexicalFlags].sort((a, b) => b.start - a.start);
-            sortedDesc.forEach(flag => {
-                const topAlt = flag.rule.alternatives[0] || flag.matchedText;
-                const formatted = preserveCase(flag.matchedText, topAlt);
-                updatedText = updatedText.slice(0, flag.start) + formatted + updatedText.slice(flag.end);
-            });
+            // Replace from end to start so character offsets stay valid
+            for (let i = flags.length - 1; i >= 0; i--) {
+                const f = flags[i];
+                const topAlt = (f.rule.alternatives && f.rule.alternatives[0]) || f.matchedText;
+                const replacement = preserveCase(f.matchedText, topAlt);
+                updatedText = updatedText.slice(0, f.start) + replacement + updatedText.slice(f.end);
+            }
 
             appState.documentText = updatedText;
             dom.thesisInput.value = updatedText;
-            appState.revisionsCount += sortedDesc.length;
-            appState.ignoredOffsets.clear();
+            appState.revisionsCount += flags.length;
             appState.selectedFlagIndex = -1;
+            appState.ignoredOffsets.clear();
             scanAndRenderAll();
-            showToast(`Auto-humanized ${sortedDesc.length} AI cliché${sortedDesc.length === 1 ? '' : 's'}`);
+            showToast(`Auto-humanized ${flags.length} flagged cliché${flags.length === 1 ? '' : 's'}`);
         }
 
-        // ============================================================================
-        // 10. CUSTOM TRIGGER PHRASE MANAGER (LOCALSTORAGE)
-        // ============================================================================
         function renderCustomTriggers() {
             if (appState.customRules.length === 0) {
-                dom.customTriggersList.innerHTML = `<span class="text-[#5A7572] italic">No custom triggers saved yet. Add a phrase above to extend your local dictionary.</span>`;
+                dom.customTriggersList.innerHTML = `<span class="text-[#5A7572] italic">No custom trigger phrases saved yet.</span>`;
                 return;
             }
+            dom.customTriggersList.innerHTML = appState.customRules.map((cr, idx) => `
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/85 border border-[#86B7B3]/55 text-[#203735] font-medium">
+                    <span>${escapeHtml(cr.phrase)}</span>
+                    <button type="button" data-del-custom="${idx}" class="text-[#9F2C43] hover:text-[#BE4B62] font-bold" title="Remove rule">&times;</button>
+                </span>
+            `).join('');
 
-            dom.customTriggersList.innerHTML = '';
-            appState.customRules.forEach((rule, index) => {
-                const chip = document.createElement('span');
-                chip.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#176B70]/12 text-[#203735] border border-[#176B70]/30 font-medium';
-                chip.innerHTML = `<span>"${escapeHtml(rule.phrase)}"</span>`;
-
-                const removeBtn = document.createElement('button');
-                removeBtn.type = 'button';
-                removeBtn.className = 'text-[#176B70] hover:text-[#BE4B62] font-bold ml-1';
-                removeBtn.textContent = '×';
-                removeBtn.title = 'Remove custom rule';
-                removeBtn.addEventListener('click', () => {
-                    appState.customRules.splice(index, 1);
-                    saveCustomRulesToStorage();
-                    renderCustomTriggers();
-                    scanAndRenderAll();
-                    showToast('Custom trigger removed');
+            dom.customTriggersList.querySelectorAll('[data-del-custom]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const idx = parseInt(btn.getAttribute('data-del-custom'), 10);
+                    if (!isNaN(idx)) {
+                        appState.customRules.splice(idx, 1);
+                        saveCustomRulesToStorage();
+                        renderCustomTriggers();
+                        scanAndRenderAll();
+                        showToast('Removed custom trigger');
+                    }
                 });
-
-                chip.appendChild(removeBtn);
-                dom.customTriggersList.appendChild(chip);
             });
+        }
+
+        function scanAndRenderAll() {
+            appState.detectedFlags = scanDocumentText(appState.documentText, appState.ignoredOffsets);
+            if (appState.selectedFlagIndex >= appState.detectedFlags.length) {
+                appState.selectedFlagIndex = appState.detectedFlags.length > 0 ? 0 : -1;
+            }
+            renderInteractiveDocument();
+            renderMetricsAndDashboard();
+            renderDetectedList();
+            renderInspector();
         }
 
         // ============================================================================
@@ -2385,48 +2410,194 @@ Moreover, it is worth noting that green industrial subsidies represent a transfo
                 {
                     name: 'Test 1: Cliché-Heavy AI Thesis',
                     text: SAMPLE_EXCERPTS.sociology,
-                    check: (m) => m.aiProbability >= 65,
-                    expectation: 'Expected ≥ 65% AI'
+                    expect: (m) => m.aiProbability >= 65,
+                    expectLabel: 'Expected ≥ 65% AI'
                 },
                 {
                     name: 'Test 2: "Stealth AI" (Zero Clichés)',
                     text: SAMPLE_EXCERPTS.stealth_ai,
-                    check: (m) => m.aiProbability >= 55,
-                    expectation: 'Expected ≥ 55% AI via Stylometrics'
+                    expect: (m) => m.aiProbability >= 55 && m.clicheDensity < 1.5,
+                    expectLabel: 'Expected ≥ 55% via Stylometrics'
                 },
                 {
                     name: 'Test 3: Authentic Human Empirical Prose',
-                    text: `Between 2018 and 2023, our lab sampled 412 coastal tide gauges along the North Atlantic shelf. Mean spring high-water marks rose by 14.2 millimeters, though local subsidence accounted for nearly a third of that shift in Norfolk and Charleston. We excluded eleven stations whose acoustic sensors drifted during the 2020 storm season. When we ran a simple linear regression against regional wind stress, the residual variance dropped sharply.`,
-                    check: (m) => m.aiProbability <= 25,
-                    expectation: 'Expected ≤ 25% AI (Low False Positive)'
+                    text: 'In 2023, we interviewed 42 high school teachers across three provinces to measure weekly grading hours. Most respondents reported spending between six and nine hours on essay feedback each weekend. When schools introduced rubric checklists in October, average turnaround dropped by two days, though veteran instructors still preferred handwritten margin notes.',
+                    expect: (m) => m.aiProbability <= 25,
+                    expectLabel: 'Expected ≤ 25% AI'
                 }
             ];
 
-            dom.diagnosticsResultsGrid.innerHTML = '';
-            tests.forEach(t => {
-                const flags = extractFlagsFromText(t.text);
-                const metrics = analyzeTextMetrics(t.text, flags);
-                const passed = t.check(metrics);
-
-                const card = document.createElement('div');
-                card.className = `rounded-xl p-3 border ${passed ? 'bg-[#176B70]/10 border-[#176B70]/35 text-[#203735]' : 'bg-[#BE4B62]/12 border-[#BE4B62]/35 text-[#8F2B40]'}`;
-                card.innerHTML = `
-                    <div class="flex items-center justify-between gap-2 mb-1">
-                        <strong class="font-bold">${escapeHtml(t.name)}</strong>
-                        <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase ${passed ? 'bg-[#176B70] text-white' : 'bg-[#BE4B62] text-white'}">
-                            ${passed ? 'PASS' : 'CHECK'}
-                        </span>
+            dom.diagnosticsResultsGrid.innerHTML = tests.map(t => {
+                const flags = scanDocumentText(t.text, new Set());
+                const m = analyzeTextMetrics(t.text, flags);
+                const passed = t.expect(m);
+                return `
+                    <div class="glass-sage-tint rounded-xl p-3 flex flex-col gap-1.5 border ${passed ? 'border-[#176B70]/35' : 'border-[#BE4B62]/45'}">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-bold text-[#203735]">${escapeHtml(t.name)}</span>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${passed ? 'bg-[#176B70]/15 text-[#176B70]' : 'bg-[#BE4B62]/15 text-[#8F2B40]'}">
+                                ${passed ? 'PASS' : 'CHECK'}
+                            </span>
+                        </div>
+                        <div class="text-[11px] text-[#486361]">
+                            Score: <strong class="text-[#203735]">${m.aiProbability}%</strong> &bull;
+                            Clichés: <strong>${m.clicheDensity.toFixed(1)}%</strong> &bull;
+                            Stylometric: <strong>${m.compositeStylometricScore}/100</strong>
+                        </div>
+                        <div class="text-[10px] text-[#5A7572]">${escapeHtml(t.expectLabel)}</div>
                     </div>
-                    <div class="text-[11px] opacity-90">
-                        Scored: <strong>${metrics.aiProbability}% AI</strong> · Clichés: <strong>${metrics.lexicalFlagCount}</strong> · Stylometric: <strong>${metrics.compositeStylometricScore}/100</strong>
-                    </div>
-                    <div class="text-[10px] opacity-75 mt-1">${escapeHtml(t.expectation)}</div>
                 `;
-                dom.diagnosticsResultsGrid.appendChild(card);
-            });
+            }).join('');
 
             dom.diagnosticsDrawer.classList.remove('hidden');
             showToast('Offline self-diagnostic verification complete');
+        }
+
+        // ============================================================================
+        // 11B. EXPORT STANDALONE ACADESTIAN SWITCHBACK HTML AUDIT REPORT
+        // ============================================================================
+        function exportSwitchbackReport() {
+            const text = appState.documentText.trim();
+            if (!text) {
+                showToast('Add or load thesis text before exporting a report');
+                return;
+            }
+
+            const flags = appState.detectedFlags;
+            const m = analyzeTextMetrics(appState.documentText, flags);
+            const scoreColor = m.aiProbability >= 65 ? '#BE4B62' : m.aiProbability >= 35 ? '#D97706' : '#176B70';
+            const verdict = m.aiProbability >= 65 ? 'High AI Signal' : m.aiProbability >= 35 ? 'Mixed / Moderate' : 'Authentic Human';
+            const generatedAt = new Date().toLocaleString();
+
+            // Build annotated manuscript HTML
+            let annotatedHtml = '';
+            let cursor = 0;
+            flags.forEach(flag => {
+                if (flag.start > cursor) {
+                    annotatedHtml += escapeHtml(appState.documentText.slice(cursor, flag.start));
+                }
+                annotatedHtml += `<span class="flag flag-${flag.rule.category}" title="${escapeHtml(flag.rule.categoryLabel)}">${escapeHtml(flag.matchedText)}</span>`;
+                cursor = flag.end;
+            });
+            if (cursor < appState.documentText.length) {
+                annotatedHtml += escapeHtml(appState.documentText.slice(cursor));
+            }
+
+            const axisRows = [
+                ['1. Participial Tail Clauses (, -ing...)', `${m.participialCount} detected`, m.participialAxisScore],
+                ['2. Sentence Cadence Uniformity', `${m.uniformityAxisScore}%`, m.uniformityAxisScore],
+                ['3. Abstract Nominalization (-tion/-ity/-ment)', `${m.nominalDensity.toFixed(1)}%`, m.nominalAxisScore],
+                ['4. Impersonal Hedging & Passive Copulas', `${m.hedgingCount} detected`, m.hedgingAxisScore],
+                ['5. Em-Dash / Colon / Correlative Cadence', `${m.punctCadenceCount} markers`, m.punctAxisScore],
+                ['6. Vocabulary Predictability & Repetition', `${m.entropyAxisScore}%`, m.entropyAxisScore],
+                ['7. Rule-of-Three Triads & Formulaic Openers', `${m.triadCount} patterns`, m.triadAxisScore]
+            ].map(([label, val, pct]) => `
+                <tr>
+                    <td>${escapeHtml(label)}</td>
+                    <td style="font-weight:700;color:#203735;">${escapeHtml(val)}</td>
+                    <td style="width:160px;">
+                        <div style="background:#D4E4E0;height:7px;border-radius:999px;overflow:hidden;">
+                            <div style="background:#176B70;height:100%;width:${pct}%;"></div>
+                        </div>
+                    </td>
+                </tr>`).join('');
+
+            const htmlContent = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Acadestian Switchback — Stylometric Audit Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #F1F6F3; color: #203735; margin: 0; padding: 32px 16px; line-height: 1.65; }
+  .wrap { max-width: 920px; margin: 0 auto; }
+  .brand-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; padding: 0 4px; }
+  .brand-left { display: flex; align-items: center; gap: 10px; }
+  .brand-name { font-family: 'Lora', Georgia, serif; font-size: 20px; font-weight: 700; color: #203735; }
+  .brand-tag { font-size: 12px; color: #176B70; font-weight: 600; }
+  .card { background: #FFFFFF; border: 1px solid rgba(23, 107, 112, 0.16); border-radius: 16px; padding: 26px 28px; margin-bottom: 20px; box-shadow: 0 12px 30px -14px rgba(23, 107, 112, 0.14); }
+  .header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; border-bottom: 1px solid rgba(23, 107, 112, 0.14); padding-bottom: 18px; margin-bottom: 18px; }
+  h1, h2 { font-family: 'Lora', Georgia, serif; color: #203735; margin: 0; }
+  .score { font-size: 42px; font-weight: 800; color: ${scoreColor}; line-height: 1; }
+  .meta { font-size: 13px; color: #486361; }
+  .notice { background: #F1F6F3; border: 1px solid #86B7B3; border-radius: 10px; padding: 12px 14px; font-size: 12px; color: #486361; margin-bottom: 20px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid rgba(134, 183, 179, 0.35); }
+  th { color: #5A7572; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .doc { font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.82; color: #203735; white-space: pre-wrap; }
+  .flag { padding: 1px 4px; border-radius: 4px; font-weight: 600; }
+  .flag-verb { background: rgba(23, 107, 112, 0.14); border-bottom: 2px solid #176B70; color: #12565A; }
+  .flag-noun { background: rgba(134, 183, 179, 0.32); border-bottom: 2px solid #4A8B86; color: #203735; }
+  .flag-transition { background: rgba(217, 119, 6, 0.15); border-bottom: 2px solid #D97706; color: #92400E; }
+  .flag-adjective { background: rgba(59, 107, 115, 0.16); border-bottom: 2px solid #3B6B73; color: #23474D; }
+  .flag-structural { background: rgba(190, 75, 98, 0.13); border-bottom: 2px dashed #BE4B62; color: #8F2B40; }
+  .footer { text-align: center; font-size: 12px; color: #5A7572; margin-top: 24px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand-bar">
+      <div class="brand-left">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 108" height="26" fill="#176B70">
+          <path d="M 42 37 C 48 21, 56 5, 68 5 C 76 5, 81 12, 85 21 L 112 88 C 115 95, 111 103, 101 104 C 91 105, 85 98, 82 90 L 61 34 C 58 26, 52 24, 42 37 Z" />
+          <path d="M 15 76 C 26 59, 44 45, 57 46 C 62 46, 64 51, 66 56 C 68 61, 66 64, 61 63 C 46 61, 31 63, 15 76 Z" />
+          <path d="M 3 102 C 19 85, 45 74, 65 75 C 71 75, 73 80, 75 87 C 77 93, 75 97, 68 96 C 46 94, 24 94, 3 102 Z" />
+        </svg>
+        <span class="brand-name">Acadestian Switchback</span>
+      </div>
+      <span class="brand-tag">Focus made effortless.</span>
+    </div>
+
+    <div class="notice">
+      <strong style="color:#203735;">Stylometric Audit Note:</strong> Generated 100% locally in your browser using lexical cliché dictionaries and 7-axis structural heuristics. Scores are intended to guide authentic scholarly revision and do not constitute definitive proof of AI authorship.
+    </div>
+
+    <div class="card">
+      <div class="header">
+        <div>
+          <h1 style="font-size:22px;margin-bottom:6px;">Stylometric &amp; Lexical Audit Report</h1>
+          <div class="meta">Generated: ${escapeHtml(generatedAt)} &bull; Verdict: <strong style="color:${scoreColor};">${verdict}</strong></div>
+          <div class="meta">Words: <strong>${m.wordCount.toLocaleString()}</strong> &bull; Cliché Density: <strong>${m.clicheDensity.toFixed(1)}%</strong> &bull; Stylometric Index: <strong>${m.compositeStylometricScore}/100</strong> &bull; Burstiness: <strong>${escapeHtml(m.burstinessLabel)}</strong></div>
+          <div class="meta">Sentence Classification: <strong>${m.aiSentPct}% AI</strong> &bull; <strong>${m.mixedSentPct}% Mixed</strong> &bull; <strong>${m.humanSentPct}% Human</strong></div>
+        </div>
+        <div style="text-align:right;">
+          <div class="score">${m.aiProbability}%</div>
+          <div class="meta">Estimated AI Likelihood</div>
+        </div>
+      </div>
+
+      <h2 style="font-size:16px;margin-bottom:10px;">7-Axis Stylometric Breakdown</h2>
+      <table>
+        <thead><tr><th>Stylometric Axis</th><th>Measured Signal</th><th>Intensity</th></tr></thead>
+        <tbody>${axisRows}</tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2 style="font-size:16px;margin-bottom:14px;">Annotated Thesis Excerpt (${flags.length} Signals Flagged)</h2>
+      <div class="doc">${annotatedHtml}</div>
+    </div>
+
+    <div class="footer">
+      Acadestian Switchback &mdash; Focus made effortless. &bull; &copy; 2026 Acadestian
+    </div>
+  </div>
+</body>
+</html>`;
+
+            const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Acadestian_Switchback_Report_${new Date().toISOString().slice(0, 10)}.html`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            showToast('Acadestian Switchback HTML report downloaded');
         }
 
         // ============================================================================
@@ -2458,7 +2629,6 @@ Moreover, it is worth noting that green industrial subsidies represent a transfo
                 dom.modeRawEditBtn.classList.remove('text-[#486361]');
                 dom.modeInteractiveBtn.classList.remove('bg-[#176B70]', 'text-white', 'shadow-sm');
                 dom.modeInteractiveBtn.classList.add('text-[#486361]');
-
                 dom.thesisInput.focus();
             }
         }
@@ -2466,28 +2636,44 @@ Moreover, it is worth noting that green industrial subsidies represent a transfo
         function bindEvents() {
             dom.modeInteractiveBtn.addEventListener('click', () => switchViewMode('interactive'));
             dom.modeRawEditBtn.addEventListener('click', () => switchViewMode('raw'));
-            dom.applyRawChangesBtn.addEventListener('click', () => switchViewMode('interactive'));
-
-            dom.thesisInput.addEventListener('input', () => {
-                appState.documentText = dom.thesisInput.value;
+            dom.applyRawChangesBtn.addEventListener('click', () => {
                 appState.ignoredOffsets.clear();
-                appState.detectedFlags = extractFlagsFromText(appState.documentText);
-                updateMetricsAndScore();
-                renderDetectedList();
+                appState.selectedFlagIndex = -1;
+                switchViewMode('interactive');
+                showToast('Document rescanned');
             });
 
-            dom.loadSampleBtn.addEventListener('click', () => {
-                const key = dom.sampleSelect.value;
-                if (SAMPLE_EXCERPTS[key]) {
-                    appState.documentText = SAMPLE_EXCERPTS[key];
-                    dom.thesisInput.value = appState.documentText;
-                    appState.ignoredOffsets.clear();
-                    appState.selectedFlagIndex = -1;
-                    appState.revisionsCount = 0;
-                    switchViewMode('interactive');
-                    showToast('Sample thesis excerpt loaded');
+            dom.loadSampleBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isHidden = dom.sampleMenuDropdown.classList.toggle('hidden');
+                dom.loadSampleBtn.setAttribute('aria-expanded', String(!isHidden));
+            });
+
+            dom.sampleMenuDropdown.querySelectorAll('.sample-option').forEach(optionBtn => {
+                optionBtn.addEventListener('click', () => {
+                    const key = optionBtn.getAttribute('data-sample');
+                    if (SAMPLE_EXCERPTS[key]) {
+                        appState.documentText = SAMPLE_EXCERPTS[key];
+                        dom.thesisInput.value = appState.documentText;
+                        appState.ignoredOffsets.clear();
+                        appState.selectedFlagIndex = -1;
+                        appState.revisionsCount = 0;
+                        switchViewMode('interactive');
+                        showToast('Sample thesis excerpt loaded');
+                    }
+                    dom.sampleMenuDropdown.classList.add('hidden');
+                    dom.loadSampleBtn.setAttribute('aria-expanded', 'false');
+                });
+            });
+
+            document.addEventListener('click', (e) => {
+                if (dom.sampleMenuWrapper && !dom.sampleMenuWrapper.contains(e.target)) {
+                    dom.sampleMenuDropdown.classList.add('hidden');
+                    dom.loadSampleBtn.setAttribute('aria-expanded', 'false');
                 }
             });
+
+            dom.exportReportBtn.addEventListener('click', exportSwitchbackReport);
 
             dom.uploadFileBtn.addEventListener('click', () => dom.fileUploadInput.click());
             dom.fileUploadInput.addEventListener('change', (e) => {
