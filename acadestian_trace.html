@@ -162,6 +162,13 @@
       box-shadow: 0 8px 28px -12px rgba(23, 107, 112, 0.10);
     }
 
+    .glass-footer {
+      background: rgba(241, 246, 243, 0.68);
+      backdrop-filter: blur(18px) saturate(145%);
+      -webkit-backdrop-filter: blur(18px) saturate(145%);
+      border-top: 1px solid rgba(23, 107, 112, 0.12);
+    }
+
     .glass-panel {
       background: linear-gradient(145deg, rgba(255, 255, 255, 0.68) 0%, rgba(241, 246, 243, 0.62) 100%);
       backdrop-filter: blur(16px) saturate(135%);
@@ -343,7 +350,7 @@
     }
   </style>
 </head>
-<body class="font-sans antialiased selection:bg-[#86B7B3]/40 selection:text-[#203735]">
+<body class="font-sans antialiased min-h-screen flex flex-col selection:bg-[#86B7B3]/40 selection:text-[#203735]">
 
   <!-- =========================================================================
        0. FIXED SUBTLE FLOATING AMBIENT ORBS (Reading-Focused Backdrop)
@@ -414,7 +421,7 @@
   </nav>
 
   <!-- Main Application Wrapper -->
-  <div class="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex flex-col gap-6">
+  <div class="relative z-10 flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex flex-col gap-6">
 
     <!-- =======================================================================
          2. COMPACT SWITCHBACK-STYLE TRACE TOOLBAR HEADER
@@ -945,44 +952,55 @@
         </aside>
       </div>
     </section>
+  </div>
 
-    <!-- =======================================================================
-         5. MATCHING FROSTED-GLASS ACADESTIAN FOOTER WITH SUBTLE PRE-SCREENING NOTE
-         ======================================================================= -->
-    <footer class="mt-2 pb-4">
-      <div class="glass-panel rounded-2xl px-6 py-5 sm:px-8 flex flex-col gap-3">
-        <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div class="flex items-center gap-3 text-center sm:text-left">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 120 108"
-              height="24"
-              class="block h-6 w-auto shrink-0"
-              fill="#176B70"
-              role="img"
-              aria-label="Acadestian Monogram"
-            >
-              <!-- Part 1 — Sweeping Right Pillar (Progress) -->
-              <path d="M 42 37 C 48 21, 56 5, 68 5 C 76 5, 81 12, 85 21 L 112 88 C 115 95, 111 103, 101 104 C 91 105, 85 98, 82 90 L 61 34 C 58 26, 52 24, 42 37 Z" />
-              <!-- Part 2 — Middle Curved Wedge (Discovery) -->
-              <path d="M 15 76 C 26 59, 44 45, 57 46 C 62 46, 64 51, 66 56 C 68 61, 66 64, 61 63 C 46 61, 31 63, 15 76 Z" />
-              <!-- Part 3 — Bottom Curved Wedge (Knowledge) -->
-              <path d="M 3 102 C 19 85, 45 74, 65 75 C 71 75, 73 80, 75 87 C 77 93, 75 97, 68 96 C 46 94, 24 94, 3 102 Z" />
-            </svg>
-            <p class="text-sm text-[#486361]">
-              <span class="font-serif-editorial font-semibold text-[#203735]">Acadestian</span> &mdash; Focus made effortless.
-            </p>
+  <!-- =========================================================================
+       5. FULL-WIDTH FROSTED-GLASS ACADESTIAN FOOTER (Matches Top Header Bar)
+       ========================================================================= -->
+  <footer class="glass-footer relative z-10 w-full mt-auto">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col gap-3">
+      <!-- Top Row: Scaled Acadestian Lockup & Copyright -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+        <a href="index.html" class="brand-lockup focus:outline-none" aria-label="Acadestian Home">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 120 108"
+            height="24"
+            class="block h-6 w-auto shrink-0"
+            fill="#176B70"
+            role="img"
+            aria-label="Acadestian Intellectual Ascent Monogram"
+          >
+            <!-- Part 1 — Sweeping Right Pillar (Progress) -->
+            <path d="M 42 37 C 48 21, 56 5, 68 5 C 76 5, 81 12, 85 21 L 112 88 C 115 95, 111 103, 101 104 C 91 105, 85 98, 82 90 L 61 34 C 58 26, 52 24, 42 37 Z" />
+            <!-- Part 2 — Middle Curved Wedge (Discovery) -->
+            <path d="M 15 76 C 26 59, 44 45, 57 46 C 62 46, 64 51, 66 56 C 68 61, 66 64, 61 63 C 46 61, 31 63, 15 76 Z" />
+            <!-- Part 3 — Bottom Curved Wedge (Knowledge) -->
+            <path d="M 3 102 C 19 85, 45 74, 65 75 C 71 75, 73 80, 75 87 C 77 93, 75 97, 68 96 C 46 94, 24 94, 3 102 Z" />
+          </svg>
+          <div class="flex items-baseline gap-2">
+            <span class="font-serif-editorial text-[1.15rem] font-semibold tracking-tight text-[#203735]">
+              Acadestian
+            </span>
+            <span class="text-[0.825rem] text-[#5A7572] font-medium">
+              Focus made effortless.
+            </span>
           </div>
-          <div class="flex items-center text-xs sm:text-sm font-medium text-[#5A7572]">
-            <span>&copy; 2026 Acadestian</span>
-          </div>
+        </a>
+
+        <div class="text-xs sm:text-sm font-medium text-[#5A7572]">
+          &copy; 2026 Acadestian
         </div>
-        <p class="text-[11px] text-[#5A7572]/90 text-center sm:text-left pt-2.5 border-t border-[#176B70]/10 leading-relaxed">
+      </div>
+
+      <!-- Bottom Row: Subtle Hairline Divider & Pre-Screening Note -->
+      <div class="pt-3 border-t border-[#176B70]/12">
+        <p class="text-[11px] text-[#5A7572]/90 text-center sm:text-left leading-relaxed">
           Pre-screening note: Trace evaluates manuscripts locally against your active reference library (OpenAlex studies and local files). Similarity percentages are intended for responsible draft refinement, do not replace institutional repositories such as Turnitin, and do not independently establish plagiarism.
         </p>
       </div>
-    </footer>
-  </div>
+    </div>
+  </footer>
 
   <!-- Application JavaScript (100% Preserved Engine, IDs & Event Listeners) -->
   <script>
