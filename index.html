@@ -5,41 +5,177 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Acadestian — Focus made effortless.</title>
 
-  <!-- Self-Contained Acadestian "Intellectual Ascent" SVG Favicon -->
+  <!-- Self-Contained Acadestian "Intellectual Ascent" Porcelain SVG Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='1' y='1' width='62' height='62' rx='14' fill='%23F1F6F3' stroke='%2386B7B3' stroke-width='2'/%3E%3Cg transform='translate(6.8, 9.3) scale(0.42)' fill='%23176B70'%3E%3Cpath d='M 42 37 C 48 21, 56 5, 68 5 C 76 5, 81 12, 85 21 L 112 88 C 115 95, 111 103, 101 104 C 91 105, 85 98, 82 90 L 61 34 C 58 26, 52 24, 42 37 Z'/%3E%3Cpath d='M 15 76 C 26 59, 44 45, 57 46 C 62 46, 64 51, 66 56 C 68 61, 66 64, 61 63 C 46 61, 31 63, 15 76 Z'/%3E%3Cpath d='M 3 102 C 19 85, 45 74, 65 75 C 71 75, 73 80, 75 87 C 77 93, 75 97, 68 96 C 46 94, 24 94, 3 102 Z'/%3E%3C/g%3E%3C/svg%3E">
 
-  <!-- Tailwind CSS CDN for responsive layout utilities -->
+  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts: Lora (Editorial Serif + Italic) & Inter (Clean UI Sans-Serif) -->
+  <!-- Google Fonts: Lora (Editorial Serif) & Inter (Clean UI Sans-Serif) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 
   <style>
     /* =========================================================================
-       4. FLOATING CENTERED EDITORIAL HERO SECTION
+       1. ACADESTIAN DESIGN TOKENS (SCHOLARLY TEAL LIGHT GLASSMORPHISM)
+       ========================================================================= */
+    :root {
+      --bg-porcelain: #F1F6F3;
+      --brand-teal: #176B70;
+      --brand-teal-hover: #12565A;
+      --accent-sage: #86B7B3;
+      --text-primary: #203735;
+      --text-secondary: #486361;
+      --text-muted: #5A7572;
+      --glass-border-light: rgba(255, 255, 255, 0.84);
+      --glass-border-teal: rgba(23, 107, 112, 0.14);
+      --glass-shadow: 0 18px 42px -14px rgba(23, 107, 112, 0.14), 0 4px 14px -4px rgba(32, 55, 53, 0.06);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-porcelain);
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-porcelain);
+      color: var(--text-primary);
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .font-serif-editorial {
+      font-family: 'Lora', Georgia, 'Times New Roman', serif;
+    }
+
+    /* =========================================================================
+       2. FIXED FULL-PAGE AMBIENT BACKDROP & 30-STRAND SPIRAL RIBBON
+       ========================================================================= */
+    .ambient-backdrop {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 14% 18%, rgba(134, 183, 179, 0.28), transparent 46%),
+        radial-gradient(circle at 84% 16%, rgba(23, 107, 112, 0.12), transparent 44%),
+        radial-gradient(circle at 64% 84%, rgba(134, 183, 179, 0.24), transparent 48%),
+        var(--bg-porcelain);
+    }
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 1;
+      will-change: transform;
+    }
+
+    .orb-sage {
+      width: clamp(260px, 36vw, 500px);
+      height: clamp(260px, 36vw, 500px);
+      top: 6%;
+      left: -6%;
+      background: radial-gradient(circle at 35% 35%, rgba(134, 183, 179, 0.65) 0%, rgba(134, 183, 179, 0.22) 55%, transparent 78%);
+      filter: blur(64px);
+      animation: float-slow 15s ease-in-out infinite;
+    }
+
+    .orb-mint {
+      width: clamp(280px, 38vw, 520px);
+      height: clamp(240px, 30vw, 420px);
+      bottom: 8%;
+      left: 24%;
+      background: radial-gradient(circle at 40% 40%, rgba(186, 224, 217, 0.72) 0%, rgba(134, 183, 179, 0.24) 55%, transparent 78%);
+      filter: blur(72px);
+      animation: float-medium 13s ease-in-out infinite reverse;
+    }
+
+    .orb-teal {
+      width: clamp(240px, 32vw, 440px);
+      height: clamp(240px, 32vw, 440px);
+      top: 18%;
+      right: 4%;
+      background: radial-gradient(circle at 35% 35%, rgba(23, 107, 112, 0.22) 0%, rgba(134, 183, 179, 0.22) 52%, transparent 78%);
+      filter: blur(68px);
+      animation: float-drift 16s ease-in-out infinite;
+    }
+
+    #ribbonCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* =========================================================================
+       3. STREAMLINED FROSTED-GLASS TOP NAVBAR
+       ========================================================================= */
+    .glass-nav {
+      background: rgba(241, 246, 243, 0.78);
+      backdrop-filter: blur(18px) saturate(145%);
+      -webkit-backdrop-filter: blur(18px) saturate(145%);
+      border-bottom: 1px solid rgba(23, 107, 112, 0.12);
+      box-shadow: 0 8px 28px -10px rgba(23, 107, 112, 0.10);
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .brand-lockup:hover {
+      transform: translateY(-1px);
+    }
+
+    .brand-lockup svg {
+      transition: filter 0.25s ease;
+    }
+
+    .brand-lockup:hover svg {
+      filter: drop-shadow(0 4px 10px rgba(23, 107, 112, 0.24));
+    }
+
+    .nav-pill-btn {
+      background: var(--brand-teal);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 8px 20px -6px rgba(23, 107, 112, 0.42);
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nav-pill-btn:hover {
+      background: var(--brand-teal-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 26px -6px rgba(23, 107, 112, 0.52);
+    }
+
+    /* =========================================================================
+       4. FLOATING CENTERED EDITORIAL HERO
        ========================================================================= */
     .hero-section {
       position: relative;
       z-index: 10;
-      min-height: 100vh;
+      min-height: 86vh;
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
       background: transparent;
-    }
-
-    .glass-panel {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.66) 0%, rgba(241, 246, 243, 0.56) 100%);
-      backdrop-filter: blur(18px) saturate(140%);
-      -webkit-backdrop-filter: blur(18px) saturate(140%);
-      border: 1px solid var(--glass-border-light);
-      box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.92),
-        inset 0 0 0 1px var(--glass-border-teal),
-        var(--glass-shadow);
     }
 
     .hero-display {
@@ -50,7 +186,7 @@
 
     .hero-muted-line {
       color: var(--accent-sage);
-      opacity: 0.92;
+      opacity: 0.94;
     }
 
     .hero-focal-line {
@@ -105,236 +241,24 @@
         0 0 36px -2px rgba(23, 107, 112, 0.38);
     }
 
-    :root {
-      --bg-porcelain: #F1F6F3;
-      --brand-teal: #176B70;
-      --brand-teal-hover: #12565A;
-      --accent-sage: #86B7B3;
-      --text-primary: #203735;
-      --text-secondary: #486361;
-      --text-muted: #5A7572;
-      --glass-surface: rgba(255, 255, 255, 0.58);
-      --glass-surface-tint: rgba(241, 246, 243, 0.66);
-      --glass-border-light: rgba(255, 255, 255, 0.80);
-      --glass-border-teal: rgba(23, 107, 112, 0.14);
-      --glass-shadow: 0 18px 42px -14px rgba(23, 107, 112, 0.14), 0 4px 14px -4px rgba(32, 55, 53, 0.06);
-    }
-
-    html {
-      scroll-behavior: smooth;
-      background-color: var(--bg-porcelain);
-    }
-
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background-color: var(--bg-porcelain);
-      color: var(--text-primary);
-      margin: 0;
-      min-height: 100vh;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
-    .font-serif-editorial {
-      font-family: 'Lora', Georgia, 'Times New Roman', serif;
-    }
-
     /* =========================================================================
-       2. TOP LIGHT-GLASSMORPHISM NAVIGATION BAR
+       5. GLASSMORPHISM PANELS, WEB-BASED APPS GRID & PILLAR CARDS
        ========================================================================= */
-    .glass-nav {
-      background: rgba(241, 246, 243, 0.68);
-      backdrop-filter: blur(18px) saturate(145%);
-      -webkit-backdrop-filter: blur(18px) saturate(145%);
-      border-bottom: 1px solid rgba(23, 107, 112, 0.12);
-      box-shadow: 0 8px 28px -10px rgba(23, 107, 112, 0.10);
-    }
-
-    .brand-lockup {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.65rem;
-      text-decoration: none;
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .brand-lockup:hover {
-      transform: translateY(-1px);
-    }
-
-    .brand-lockup svg {
-      transition: filter 0.25s ease;
-    }
-
-    .brand-lockup:hover svg {
-      filter: drop-shadow(0 4px 10px rgba(23, 107, 112, 0.24));
-    }
-
-    .nav-link {
-      position: relative;
-      color: var(--text-secondary);
-      font-size: 0.925rem;
-      font-weight: 500;
-      transition: color 0.25s ease;
-    }
-
-    .nav-link:hover,
-    .nav-link.active {
-      color: var(--text-primary);
-    }
-
-    .nav-link.active::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: -6px;
-      width: 100%;
-      height: 2px;
-      border-radius: 9999px;
-      background: var(--brand-teal);
-      box-shadow: 0 0 8px rgba(23, 107, 112, 0.35);
-    }
-
-    .nav-pill-btn {
-      background: var(--brand-teal);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      box-shadow: 0 8px 20px -6px rgba(23, 107, 112, 0.42);
-      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .nav-pill-btn:hover {
-      background: var(--brand-teal-hover);
-      transform: translateY(-1px);
-      box-shadow: 0 12px 26px -6px rgba(23, 107, 112, 0.52);
-    }
-
-    /* =========================================================================
-       3. FIXED FULL-PAGE AMBIENT BACKDROP & 30-STRAND SPIRAL CANVAS
-       ========================================================================= */
-    .ambient-backdrop {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 14% 18%, rgba(134, 183, 179, 0.28), transparent 46%),
-        radial-gradient(circle at 84% 16%, rgba(23, 107, 112, 0.12), transparent 44%),
-        radial-gradient(circle at 64% 84%, rgba(134, 183, 179, 0.24), transparent 48%),
-        var(--bg-porcelain);
-    }
-
-    #ribbonCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-      z-index: 2;
-      pointer-events: none;
-    }
-
-    /* Softly Blurred Ambient Orbs for Glass Refraction */
-    .ambient-orb {
-      position: absolute;
-      border-radius: 9999px;
-      pointer-events: none;
-      z-index: 1;
-      will-change: transform;
-    }
-
-    .orb-sage {
-      width: clamp(260px, 36vw, 500px);
-      height: clamp(260px, 36vw, 500px);
-      top: 6%;
-      left: -6%;
-      background: radial-gradient(circle at 35% 35%, rgba(134, 183, 179, 0.65) 0%, rgba(134, 183, 179, 0.22) 55%, transparent 78%);
-      filter: blur(64px);
-      animation: float-slow 15s ease-in-out infinite;
-    }
-
-    .orb-mint {
-      width: clamp(280px, 38vw, 520px);
-      height: clamp(240px, 30vw, 420px);
-      bottom: 8%;
-      left: 24%;
-      background: radial-gradient(circle at 40% 40%, rgba(186, 224, 217, 0.72) 0%, rgba(134, 183, 179, 0.24) 55%, transparent 78%);
-      filter: blur(72px);
-      animation: float-medium 13s ease-in-out infinite reverse;
-    }
-
-    .orb-teal {
-      width: clamp(240px, 32vw, 440px);
-      height: clamp(240px, 32vw, 440px);
-      top: 18%;
-      right: 4%;
-      background: radial-gradient(circle at 35% 35%, rgba(23, 107, 112, 0.22) 0%, rgba(134, 183, 179, 0.22) 52%, transparent 78%);
-      filter: blur(68px);
-      animation: float-drift 16s ease-in-out infinite;
-    }
-
-    /* =========================================================================
-       4. HERO SECTION & FROSTED LIGHT-GLASS CARD
-       ========================================================================= */
-    .hero-section {
-      position: relative;
-      z-index: 10;
-      min-height: 100vh;
-      width: 100%;
-      display: flex;
-      align-items: center;
-      background: transparent;
-    }
-
     .glass-panel {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.66) 0%, rgba(241, 246, 243, 0.56) 100%);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.68) 0%, rgba(241, 246, 243, 0.58) 100%);
       backdrop-filter: blur(18px) saturate(140%);
       -webkit-backdrop-filter: blur(18px) saturate(140%);
       border: 1px solid var(--glass-border-light);
       box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.92),
+        inset 0 1px 1px rgba(255, 255, 255, 0.94),
         inset 0 0 0 1px var(--glass-border-teal),
         var(--glass-shadow);
     }
 
-    .hero-glass-card {
-      position: relative;
-      z-index: 10;
-      border-radius: 26px;
-    }
-
-    .hero-title {
-      font-size: clamp(2.85rem, 6vw, 4.5rem);
-      line-height: 1.08;
-      letter-spacing: -0.025em;
-      color: var(--text-primary);
-    }
-
-    .cta-primary {
-      background: var(--brand-teal);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow: 0 12px 26px -8px rgba(23, 107, 112, 0.45);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background-color 0.25s ease;
-    }
-
-    .cta-primary:hover {
-      background: var(--brand-teal-hover);
-      transform: translateY(-2px);
-      box-shadow: 0 16px 32px -8px rgba(23, 107, 112, 0.55);
-    }
-
-    /* =========================================================================
-       5. WEB-BASED APPS GRID & GLASSMORPHISM CARDS
-       ========================================================================= */
     .apps-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 2rem;
+      gap: 1.5rem;
       width: 100%;
     }
 
@@ -346,12 +270,12 @@
       border-radius: 22px;
       padding: 1.15rem;
       text-decoration: none;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.66) 0%, rgba(241, 246, 243, 0.58) 100%);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.68) 0%, rgba(241, 246, 243, 0.58) 100%);
       backdrop-filter: blur(18px) saturate(140%);
       -webkit-backdrop-filter: blur(18px) saturate(140%);
       border: 1px solid var(--glass-border-light);
       box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.9),
+        inset 0 1px 1px rgba(255, 255, 255, 0.92),
         inset 0 0 0 1px var(--glass-border-teal),
         var(--glass-shadow);
       transition:
@@ -365,10 +289,10 @@
     .app-card:hover,
     .app-card:focus-visible {
       transform: translateY(-6px);
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.80);
       border-color: rgba(23, 107, 112, 0.38);
       box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.95),
+        inset 0 1px 1px rgba(255, 255, 255, 0.96),
         0 24px 46px -14px rgba(23, 107, 112, 0.22),
         0 6px 18px -4px rgba(32, 55, 53, 0.08);
       outline: none;
@@ -388,13 +312,26 @@
     .app-cover {
       width: 100%;
       height: 100%;
-      object-fit: cover;
       display: block;
       transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .app-card:hover .app-cover {
       transform: scale(1.03);
+    }
+
+    .app-icon-tile {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--brand-teal);
+      color: #F1F6F3;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 8px 18px -6px rgba(23, 107, 112, 0.45);
     }
 
     .app-card-placeholder {
@@ -404,13 +341,13 @@
       justify-content: center;
       align-items: center;
       text-align: center;
-      min-height: 340px;
+      min-height: 360px;
       border-radius: 22px;
       padding: 2rem;
-      background: rgba(255, 255, 255, 0.36);
+      background: rgba(255, 255, 255, 0.38);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1.5px dashed rgba(134, 183, 179, 0.75);
+      border: 1.5px dashed rgba(134, 183, 179, 0.78);
       transition: border-color 0.25s ease, background-color 0.25s ease;
     }
 
@@ -419,14 +356,13 @@
       background: rgba(255, 255, 255, 0.54);
     }
 
-    /* Pillar Cards inside About Section */
     .pillar-card {
-      background: rgba(255, 255, 255, 0.56);
+      background: rgba(255, 255, 255, 0.60);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.86);
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        inset 0 1px 0 rgba(255, 255, 255, 0.92),
         inset 0 0 0 1px rgba(23, 107, 112, 0.11),
         0 10px 26px -12px rgba(23, 107, 112, 0.14);
       transition: transform 0.25s ease, box-shadow 0.25s ease;
@@ -435,13 +371,56 @@
     .pillar-card:hover {
       transform: translateY(-3px);
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        inset 0 1px 0 rgba(255, 255, 255, 0.96),
         inset 0 0 0 1px rgba(23, 107, 112, 0.22),
         0 16px 32px -12px rgba(23, 107, 112, 0.18);
     }
 
     /* =========================================================================
-       6. KEYFRAME ANIMATIONS & ACCESSIBILITY
+       6. EDITORIAL 3-COLUMN FROSTED-GLASS FOOTER
+       ========================================================================= */
+    .editorial-footer {
+      background: rgba(241, 246, 243, 0.78);
+      backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      border-top: 1px solid rgba(23, 107, 112, 0.14);
+    }
+
+    .footer-brand-tile {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(23, 107, 112, 0.14);
+      box-shadow: 0 6px 16px -6px rgba(23, 107, 112, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .social-icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.82);
+      color: var(--text-secondary);
+      border: 1px solid rgba(23, 107, 112, 0.14);
+      box-shadow: 0 4px 12px -4px rgba(32, 55, 53, 0.08);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), color 0.22s ease, border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .social-icon-btn:hover,
+    .social-icon-btn:focus-visible {
+      transform: translateY(-2px);
+      color: var(--brand-teal);
+      background: #ffffff;
+      border-color: rgba(23, 107, 112, 0.36);
+      box-shadow: 0 10px 20px -6px rgba(23, 107, 112, 0.22);
+      outline: none;
+    }
+
+    /* =========================================================================
+       7. KEYFRAME ANIMATIONS & REDUCED MOTION
        ========================================================================= */
     @keyframes float-slow {
       0%, 100% { transform: translate(0, 0) scale(1); }
@@ -465,7 +444,8 @@
       .app-card,
       .app-cover,
       .cta-primary,
-      .pillar-card {
+      .pillar-card,
+      .social-icon-btn {
         transition: none;
       }
     }
@@ -474,108 +454,60 @@
 <body class="selection:bg-[#86B7B3]/35 selection:text-[#203735]">
 
   <!-- =========================================================================
-       0. FIXED FULL-VIEWPORT AMBIENT BACKDROP & 30-STRAND TEAL SPIRAL CANVAS
+       1. FIXED FULL-PAGE BACKGROUND (AMBIENT ORBS + 30-STRAND SPIRAL CANVAS)
        ========================================================================= -->
   <div class="ambient-backdrop" aria-hidden="true">
     <div class="ambient-orb orb-sage"></div>
     <div class="ambient-orb orb-mint"></div>
     <div class="ambient-orb orb-teal"></div>
-    <canvas id="ribbonCanvas"></canvas>
   </div>
+  <canvas id="ribbonCanvas" aria-hidden="true"></canvas>
 
   <!-- =========================================================================
-       1. TOP GLASSMORPHIC NAVIGATION BAR (FIXED, NON-REPETITIVE)
+       2. STREAMLINED FROSTED-GLASS TOP NAVBAR
        ========================================================================= -->
-  <nav class="glass-nav fixed top-0 left-0 right-0 z-50" aria-label="Primary Navigation">
-    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+  <nav class="glass-nav sticky top-0 z-40" aria-label="Primary Navigation">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 h-[68px] flex items-center justify-between gap-4">
 
-      <!-- Left Cluster: Acadestian Brand Lockup + Clean Text Links -->
-      <div class="flex items-center gap-8 lg:gap-10">
-        <a href="#home" class="brand-lockup focus:outline-none" aria-label="Acadestian Home">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 120 108"
-            height="32"
-            class="block h-8 w-auto shrink-0"
-            fill="#176B70"
-            role="img"
-            aria-label="Acadestian Intellectual Ascent Monogram"
-          >
-            <!-- Part 1 — Sweeping Right Pillar (Progress) -->
-            <path d="M 42 37 C 48 21, 56 5, 68 5 C 76 5, 81 12, 85 21 L 112 88 C 115 95, 111 103, 101 104 C 91 105, 85 98, 82 90 L 61 34 C 58 26, 52 24, 42 37 Z" />
-            <!-- Part 2 — Middle Curved Wedge (Discovery) -->
-            <path d="M 15 76 C 26 59, 44 45, 57 46 C 62 46, 64 51, 66 56 C 68 61, 66 64, 61 63 C 46 61, 31 63, 15 76 Z" />
-            <!-- Part 3 — Bottom Curved Wedge (Knowledge) -->
-            <path d="M 3 102 C 19 85, 45 74, 65 75 C 71 75, 73 80, 75 87 C 77 93, 75 97, 68 96 C 46 94, 24 94, 3 102 Z" />
-          </svg>
-          <span class="font-serif-editorial text-[1.45rem] font-semibold tracking-tight text-[#203735]">
+      <!-- Left: Acadestian Brand Lockup + Tagline -->
+      <a href="#home" class="brand-lockup focus:outline-none" aria-label="Acadestian Home">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 120 108"
+          height="30"
+          class="block h-[30px] w-auto shrink-0"
+          fill="#176B70"
+          role="img"
+          aria-label="Acadestian Intellectual Ascent Monogram"
+        >
+          <!-- Part 1 — Sweeping Right Pillar (Progress) -->
+          <path d="M 42 37 C 48 21, 56 5, 68 5 C 76 5, 81 12, 85 21 L 112 88 C 115 95, 111 103, 101 104 C 91 105, 85 98, 82 90 L 61 34 C 58 26, 52 24, 42 37 Z" />
+          <!-- Part 2 — Middle Curved Wedge (Discovery) -->
+          <path d="M 15 76 C 26 59, 44 45, 57 46 C 62 46, 64 51, 66 56 C 68 61, 66 64, 61 63 C 46 61, 31 63, 15 76 Z" />
+          <!-- Part 3 — Bottom Curved Wedge (Knowledge) -->
+          <path d="M 3 102 C 19 85, 45 74, 65 75 C 71 75, 73 80, 75 87 C 77 93, 75 97, 68 96 C 46 94, 24 94, 3 102 Z" />
+        </svg>
+        <div class="flex items-baseline gap-2.5">
+          <span class="font-serif-editorial text-[1.35rem] font-semibold tracking-tight text-[#203735]">
             Acadestian
           </span>
-        </a>
-
-        <!-- Desktop Text Link (About only) -->
-        <div class="hidden md:flex items-center gap-7">
-          <a href="#about" class="nav-link" data-nav="about">About</a>
+          <span class="hidden sm:inline-block text-[0.8rem] font-medium text-[#5A7572]">
+            Focus made effortless.
+          </span>
         </div>
-      </div>
+      </a>
 
-      <!-- Right Cluster: GitHub External Link + Launch Apps Pill Button + Mobile Hamburger -->
-      <div class="flex items-center gap-5">
-        <a
-          href="https://github.com/adriansymon/academics"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="hidden md:inline-flex items-center gap-1.5 text-sm font-medium text-[#486361] hover:text-[#203735] transition-colors"
-        >
-          <span>GitHub</span>
-          <svg class="w-3.5 h-3.5 text-[#176B70]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8" />
-          </svg>
-        </a>
-
-        <a href="#apps" class="nav-pill-btn hidden sm:inline-flex items-center justify-center px-5 py-2 rounded-full text-sm font-semibold">
-          Launch Apps
-        </a>
-
-        <!-- Mobile Menu Toggle -->
-        <button
-          id="mobileMenuBtn"
-          type="button"
-          class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-[#176B70]/20 bg-white/60 text-[#203735] hover:bg-white/85 transition-colors"
-          aria-label="Toggle navigation menu"
-          aria-expanded="false"
-        >
-          <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-          <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile Dropdown Menu -->
-    <div id="mobileMenu" class="md:hidden hidden border-t border-[#176B70]/12 bg-[#F1F6F3]/95 backdrop-blur-xl">
-      <div class="px-5 py-4 flex flex-col gap-3">
-        <a href="#about" class="mobile-nav-link py-2 text-base font-medium text-[#486361] hover:text-[#203735]">About</a>
-        <a href="https://github.com/adriansymon/academics" target="_blank" rel="noopener noreferrer" class="mobile-nav-link py-2 inline-flex items-center gap-1.5 text-base font-medium text-[#486361] hover:text-[#203735]">
-          <span>GitHub</span>
-          <svg class="w-4 h-4 text-[#176B70]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8" />
-          </svg>
-        </a>
-        <a href="#apps" class="mobile-nav-link mt-2 inline-flex items-center justify-center px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-[#176B70] hover:bg-[#12565A] transition-colors">
-          Launch Apps
-        </a>
-      </div>
+      <!-- Right: Launch Apps Pill Button Only -->
+      <a href="#apps" class="nav-pill-btn inline-flex items-center justify-center px-5 py-2 rounded-full text-xs sm:text-sm font-semibold shrink-0">
+        Launch Apps
+      </a>
     </div>
   </nav>
 
   <!-- =========================================================================
-       2. FLOATING CENTERED EDITORIAL HERO SECTION (#home)
+       3. FLOATING CENTERED EDITORIAL HERO (#home)
        ========================================================================= -->
-  <header id="home" class="hero-section pt-24 pb-20">
+  <header id="home" class="hero-section pt-12 pb-20">
     <div class="relative z-10 w-full max-w-[1040px] mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
 
       <!-- Oversized Floating Editorial Display Headline (Lora) -->
@@ -584,7 +516,7 @@
         <span class="block hero-muted-line">of research</span>
         <span class="block hero-focal-line mt-1.5 sm:mt-2 font-bold">
           <span class="hero-muted-line font-medium">is</span>
-          <!-- Glowing Focus Aperture / Target Inline SVG Icon -->
+          <!-- Glowing Aperture / Focus Inline SVG Icon -->
           <span class="hero-inline-icon" aria-hidden="true">
             <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
               <circle cx="24" cy="24" r="17" stroke="#176B70" stroke-width="2.4" stroke-dasharray="18 8" stroke-linecap="round" />
@@ -595,7 +527,7 @@
           </span>
           <span>Focus</span>
           <span class="font-normal text-[#86B7B3] mx-0.5 sm:mx-1.5">+</span>
-          <!-- Glowing 4-Point Clarity Prism / Sparkle Inline SVG Icon -->
+          <!-- Glowing Prism / Sparkle Inline SVG Icon -->
           <span class="hero-inline-icon" aria-hidden="true">
             <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M24 4 C25.6 15.8 32.2 22.4 44 24 C32.2 25.6 25.6 32.2 24 44 C22.4 32.2 15.8 25.6 4 24 C15.8 22.4 22.4 15.8 24 4 Z" fill="#176B70" />
@@ -609,10 +541,10 @@
       <!-- Centered Subtitle (Inter) -->
       <p class="mt-7 sm:mt-8 text-base sm:text-lg leading-relaxed text-[#486361] max-w-[580px] mx-auto">
         <strong class="font-semibold text-[#176B70]">Focus made effortless.</strong>
-        A curated suite of browser-native academic and research tools built for clarity, precision, and privacy.
+        A curated workspace of browser-based academic and research tools designed for clarity, precision, and privacy.
       </p>
 
-      <!-- Single Centered Elevated CTA Button -->
+      <!-- Single Centered Scholarly Teal CTA Button -->
       <div class="mt-9 sm:mt-10">
         <a
           href="#apps"
@@ -629,602 +561,573 @@
   </header>
 
   <!-- =========================================================================
-       3. WEB-BASED APPS SECTION (#apps)
+       4. WEB-BASED APPS SECTION (#apps)
        ========================================================================= -->
-  <main id="apps" class="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
-    <!-- Section Header -->
-    <div class="flex flex-wrap items-end justify-between gap-4 mb-10 pb-5 border-b border-[#176B70]/15">
-      <div>
-        <span class="inline-block font-mono text-xs sm:text-sm font-semibold tracking-wide text-[#176B70] mb-2">
-          &lt;research-suite /&gt;
+  <main class="relative z-10 w-full">
+    <section id="apps" class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-20 scroll-mt-24">
+
+      <!-- Section Header Bar -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-8 border-b border-[#176B70]/14">
+        <div>
+          <span class="font-mono text-xs font-semibold tracking-wider text-[#176B70]">
+            &lt;research-suite /&gt;
+          </span>
+          <h2 class="font-serif-editorial text-3xl sm:text-4xl font-bold tracking-tight text-[#203735] mt-1">
+            Web-Based Apps
+          </h2>
+          <p class="text-sm sm:text-base text-[#486361] mt-1.5">
+            Browser-native academic utilities designed for clarity, precision, and privacy.
+          </p>
+        </div>
+
+        <span class="inline-flex items-center gap-2 self-start sm:self-auto px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#176B70] bg-white/70 backdrop-blur-md border border-[#86B7B3]/50 shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-[#176B70]"></span>
+          Browser-Based Tools &middot; 2 Active
         </span>
-        <h2 class="font-serif-editorial text-3xl sm:text-4xl font-bold tracking-tight text-[#203735]">
-          Web-Based Apps
-        </h2>
-        <p class="mt-2 text-sm sm:text-base text-[#486361]">
-          Browser-native academic utilities designed for clarity, precision, and privacy.
-        </p>
       </div>
 
-      <span class="font-mono text-xs font-semibold text-[#176B70] bg-white/60 border border-[#176B70]/20 px-3.5 py-1.5 rounded-full backdrop-blur-md">
-        Browser-Based Tools &middot; 2 Active
-      </span>
-    </div>
+      <!-- Responsive 3-Column Apps Grid -->
+      <div class="apps-grid">
 
-    <!-- Responsive Glassmorphism Apps Grid -->
-    <div class="apps-grid">
+        <!-- CARD 1: Trace (acadestian_trace.html) -->
+        <a href="acadestian_trace.html" class="app-card group">
+          <div>
+            <!-- 16:10 Harmonized Light Scholarly Teal SVG Preview -->
+            <div class="app-cover-wrapper">
+              <svg class="app-cover" viewBox="0 0 400 250" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Trace Similarity Report Preview">
+                <rect width="400" height="250" fill="#EDF4F2" />
+                <!-- Window Frame -->
+                <rect x="14" y="14" width="372" height="222" rx="12" fill="#FFFFFF" stroke="#86B7B3" stroke-opacity="0.45" />
+                <!-- Top Bar -->
+                <rect x="14" y="14" width="372" height="30" rx="12" fill="#F6FAF8" />
+                <rect x="14" y="32" width="372" height="12" fill="#F6FAF8" />
+                <line x1="14" y1="44" x2="386" y2="44" stroke="#176B70" stroke-opacity="0.12" />
+                <circle cx="30" cy="29" r="3.5" fill="#86B7B3" />
+                <circle cx="42" cy="29" r="3.5" fill="#86B7B3" opacity="0.65" />
+                <circle cx="54" cy="29" r="3.5" fill="#86B7B3" opacity="0.4" />
+                <text x="68" y="32" fill="#486361" font-family="Inter, sans-serif" font-size="8.5" font-weight="600">Trace_Manuscript_Audit.docx</text>
+                <!-- 12% Similarity Index Pill -->
+                <rect x="272" y="21" width="102" height="16" rx="8" fill="#176B70" />
+                <text x="323" y="31.5" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="7.5" font-weight="700">12% Similarity Index</text>
 
-      <!-- =====================================================================
-           APP CARD 1: Trace -> acadestian_trace.html
-           ===================================================================== -->
-      <a href="acadestian_trace.html" class="app-card group">
-        <div>
-          <!-- Harmonized Scholarly Teal 16:10 Inline SVG Preview -->
-          <div class="app-cover-wrapper">
-            <svg
-              viewBox="0 0 600 375"
-              xmlns="http://www.w3.org/2000/svg"
-              role="img"
-              aria-label="Trace preview showing a Porcelain manuscript window with a 12 percent Scholarly Teal similarity index badge, exact-match teal highlights, amber dashed paraphrase highlights, and Match Overview sidebar"
-              class="app-cover"
-              preserveAspectRatio="xMidYMid slice"
-            >
-              <defs>
-                <linearGradient id="rrlLightBg" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#E7F0EC" />
-                  <stop offset="55%" stop-color="#F1F6F3" />
-                  <stop offset="100%" stop-color="#DFECE8" />
-                </linearGradient>
-                <filter id="rrlCardShadow" x="-10%" y="-10%" width="120%" height="120%">
-                  <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#176B70" flood-opacity="0.14" />
-                </filter>
-              </defs>
+                <!-- Left Manuscript Pane -->
+                <rect x="26" y="56" width="222" height="168" rx="8" fill="#FAFDFC" stroke="#86B7B3" stroke-opacity="0.3" />
+                <rect x="38" y="68" width="96" height="7" rx="3.5" fill="#203735" opacity="0.82" />
+                <rect x="38" y="84" width="194" height="4.5" rx="2" fill="#86B7B3" opacity="0.35" />
+                <!-- Exact Match Highlight 1 (Scholarly Teal) -->
+                <rect x="38" y="95" width="152" height="10" rx="3" fill="#176B70" fill-opacity="0.18" />
+                <rect x="42" y="98" width="140" height="4" rx="2" fill="#176B70" opacity="0.85" />
+                <rect x="194" y="95" width="12" height="10" rx="2.5" fill="#176B70" />
+                <text x="200" y="102.5" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="6.5" font-weight="700">1</text>
 
-              <!-- Porcelain Backdrop -->
-              <rect width="600" height="375" fill="url(#rrlLightBg)" />
+                <rect x="38" y="112" width="186" height="4.5" rx="2" fill="#86B7B3" opacity="0.35" />
+                <rect x="38" y="122" width="168" height="4.5" rx="2" fill="#86B7B3" opacity="0.35" />
 
-              <!-- Application Window -->
-              <g filter="url(#rrlCardShadow)">
-                <rect x="24" y="22" width="552" height="331" rx="14" fill="#FFFFFF" stroke="#C5DAD6" stroke-width="1.2" />
-              </g>
+                <!-- Paraphrase Highlight (Amber Dashed) -->
+                <rect x="38" y="134" width="174" height="11" rx="3" fill="#D97706" fill-opacity="0.16" />
+                <line x1="38" y1="145" x2="212" y2="145" stroke="#B45309" stroke-width="1.5" stroke-dasharray="3 2" />
+                <rect x="42" y="137.5" width="162" height="4" rx="2" fill="#92400E" opacity="0.78" />
 
-              <!-- Top Toolbar -->
-              <path d="M24 36 C24 28.3 30.3 22 38 22 L562 22 C569.7 22 576 28.3 576 36 L576 62 L24 62 Z" fill="#F1F6F3" />
-              <line x1="24" y1="62" x2="576" y2="62" stroke="#D4E4E0" stroke-width="1" />
+                <rect x="38" y="153" width="192" height="4.5" rx="2" fill="#86B7B3" opacity="0.35" />
+                <!-- Exact Match Highlight 2 (Soft Sage / Teal) -->
+                <rect x="38" y="164" width="136" height="10" rx="3" fill="#4A8B86" fill-opacity="0.22" />
+                <rect x="42" y="167" width="124" height="4" rx="2" fill="#203735" opacity="0.72" />
+                <rect x="178" y="164" width="12" height="10" rx="2.5" fill="#4A8B86" />
+                <text x="184" y="171.5" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="6.5" font-weight="700">2</text>
 
-              <!-- Window Controls (Subtle Scholarly Palette) -->
-              <circle cx="44" cy="42" r="4.5" fill="#86B7B3" />
-              <circle cx="60" cy="42" r="4.5" fill="#A9CEC9" />
-              <circle cx="76" cy="42" r="4.5" fill="#176B70" />
+                <rect x="38" y="182" width="182" height="4.5" rx="2" fill="#86B7B3" opacity="0.35" />
+                <rect x="38" y="192" width="144" height="4.5" rx="2" fill="#86B7B3" opacity="0.35" />
+                <rect x="38" y="202" width="160" height="4.5" rx="2" fill="#86B7B3" opacity="0.35" />
 
-              <!-- Document Title -->
-              <text x="98" y="46" fill="#203735" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">
-                Trace_Manuscript_Audit.docx
-              </text>
+                <!-- Right Match Overview Panel -->
+                <rect x="258" y="56" width="116" height="168" rx="8" fill="#F6FAF8" stroke="#86B7B3" stroke-opacity="0.35" />
+                <text x="270" y="72" fill="#203735" font-family="Inter, sans-serif" font-size="8.5" font-weight="700">Match Overview</text>
+                <!-- Circular Gauge -->
+                <circle cx="316" cy="106" r="22" stroke="#D5E5E1" stroke-width="5.5" />
+                <circle cx="316" cy="106" r="22" stroke="#176B70" stroke-width="5.5" stroke-dasharray="138" stroke-dashoffset="112" stroke-linecap="round" transform="rotate(-90 316 106)" />
+                <text x="316" y="109" text-anchor="middle" fill="#203735" font-family="Inter, sans-serif" font-size="10.5" font-weight="800">12%</text>
 
-              <!-- 12% Similarity Index Badge in Scholarly Teal -->
-              <rect x="404" y="30" width="156" height="24" rx="12" fill="#176B70" />
-              <circle cx="418" cy="42" r="3.5" fill="#D4ECE9" />
-              <text x="428" y="46" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="10.5" font-weight="700">
-                12% Similarity Index
-              </text>
+                <!-- Source Breakdown Bars -->
+                <text x="270" y="144" fill="#5A7572" font-family="Inter, sans-serif" font-size="6.8" font-weight="700">PRIMARY SOURCES</text>
+                <rect x="270" y="152" width="10" height="10" rx="2.5" fill="#176B70" />
+                <text x="275" y="159.5" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="6.5" font-weight="700">1</text>
+                <rect x="285" y="155" width="54" height="4.5" rx="2" fill="#176B70" opacity="0.78" />
+                <text x="362" y="159.5" text-anchor="end" fill="#203735" font-family="Inter, sans-serif" font-size="7" font-weight="700">6%</text>
 
-              <!-- Left Pane: Document Sheet -->
-              <rect x="38" y="76" width="352" height="262" rx="8" fill="#F8FBFA" stroke="#DCE9E6" stroke-width="1" />
-              <rect x="56" y="94" width="168" height="10" rx="4" fill="#203735" />
-              <rect x="56" y="110" width="112" height="6" rx="3" fill="#86B7B3" />
-              <line x1="56" y1="126" x2="372" y2="126" stroke="#DCE9E6" stroke-width="1" />
+                <rect x="270" y="170" width="10" height="10" rx="2.5" fill="#4A8B86" />
+                <text x="275" y="177.5" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="6.5" font-weight="700">2</text>
+                <rect x="285" y="173" width="38" height="4.5" rx="2" fill="#4A8B86" opacity="0.78" />
+                <text x="362" y="177.5" text-anchor="end" fill="#203735" font-family="Inter, sans-serif" font-size="7" font-weight="700">4%</text>
 
-              <!-- Paragraph 1: Exact Match Scholarly Teal Highlight [1] -->
-              <rect x="56" y="138" width="310" height="7" rx="3" fill="#C7DAD6" />
-              <rect x="54" y="151" width="248" height="13" rx="3" fill="#176B70" opacity="0.16" />
-              <rect x="56" y="154" width="242" height="7" rx="3" fill="#176B70" opacity="0.72" />
-              <rect x="306" y="151" width="16" height="13" rx="3" fill="#176B70" />
-              <text x="314" y="161" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="8.5" font-weight="700">1</text>
-              <rect x="56" y="170" width="276" height="7" rx="3" fill="#C7DAD6" />
+                <rect x="270" y="188" width="10" height="10" rx="2.5" fill="#B45309" />
+                <text x="275" y="195.5" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="6.5" font-weight="700">P</text>
+                <rect x="285" y="191" width="26" height="4.5" rx="2" fill="#D97706" opacity="0.8" />
+                <text x="362" y="195.5" text-anchor="end" fill="#203735" font-family="Inter, sans-serif" font-size="7" font-weight="700">2%</text>
+              </svg>
+            </div>
 
-              <!-- Paragraph 2: Soft Sage Exact Match [2] & Amber Dashed Paraphrase Highlight -->
-              <rect x="56" y="190" width="120" height="7" rx="3" fill="#C7DAD6" />
-              <rect x="182" y="187" width="164" height="13" rx="3" fill="#86B7B3" opacity="0.35" />
-              <rect x="186" y="190" width="156" height="7" rx="3" fill="#2B6763" opacity="0.72" />
-              <rect x="350" y="187" width="16" height="13" rx="3" fill="#468C88" />
-              <text x="358" y="197" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="8.5" font-weight="700">2</text>
-
-              <rect x="56" y="206" width="298" height="7" rx="3" fill="#C7DAD6" />
-
-              <!-- Amber Dashed Paraphrase Highlight -->
-              <rect x="54" y="219" width="228" height="13" rx="3" fill="#D97706" opacity="0.15" />
-              <rect x="58" y="222" width="220" height="7" rx="3" fill="#B45309" opacity="0.70" />
-              <line x1="56" y1="232" x2="280" y2="232" stroke="#B45309" stroke-width="1.8" stroke-dasharray="4 3" />
-              <rect x="290" y="222" width="78" height="7" rx="3" fill="#C7DAD6" />
-
-              <!-- Paragraph 3: Exact Match Teal [3] -->
-              <rect x="56" y="248" width="302" height="7" rx="3" fill="#C7DAD6" />
-              <rect x="56" y="264" width="84" height="7" rx="3" fill="#C7DAD6" />
-              <rect x="146" y="261" width="174" height="13" rx="3" fill="#0D9488" opacity="0.18" />
-              <rect x="150" y="264" width="166" height="7" rx="3" fill="#0F766E" opacity="0.72" />
-              <rect x="324" y="261" width="16" height="13" rx="3" fill="#0F766E" />
-              <text x="332" y="271" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="8.5" font-weight="700">3</text>
-
-              <rect x="56" y="281" width="256" height="7" rx="3" fill="#C7DAD6" />
-              <rect x="56" y="297" width="196" height="7" rx="3" fill="#DCE9E6" />
-
-              <!-- Right Pane: Match Overview Sidebar -->
-              <rect x="404" y="76" width="158" height="262" rx="8" fill="#F1F6F3" stroke="#D4E4E0" stroke-width="1" />
-              <text x="418" y="98" fill="#203735" font-family="Inter, sans-serif" font-size="11" font-weight="700">
-                Match Overview
-              </text>
-
-              <!-- Circular Similarity Gauge -->
-              <circle cx="483" cy="136" r="24" fill="none" stroke="#D4E4E0" stroke-width="5" />
-              <circle cx="483" cy="136" r="24" fill="none" stroke="#176B70" stroke-width="5" stroke-linecap="round" stroke-dasharray="28 151" transform="rotate(-90 483 136)" />
-              <text x="483" y="140" text-anchor="middle" fill="#176B70" font-family="Inter, sans-serif" font-size="12.5" font-weight="800">
-                12%
-              </text>
-              <text x="483" y="173" text-anchor="middle" fill="#5A7572" font-family="Inter, sans-serif" font-size="8.5" font-weight="600">
-                PRIMARY SOURCES
-              </text>
-
-              <line x1="416" y1="183" x2="550" y2="183" stroke="#D4E4E0" stroke-width="1" />
-
-              <!-- Source Row 1: 6% -->
-              <rect x="418" y="193" width="16" height="16" rx="4" fill="#176B70" />
-              <text x="426" y="204" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="9" font-weight="700">1</text>
-              <rect x="441" y="195" width="68" height="5" rx="2.5" fill="#9BB6B2" />
-              <rect x="441" y="204" width="52" height="4" rx="2" fill="#176B70" />
-              <text x="548" y="204" text-anchor="end" fill="#203735" font-family="Inter, sans-serif" font-size="10" font-weight="700">6%</text>
-
-              <!-- Source Row 2: 3% -->
-              <rect x="418" y="224" width="16" height="16" rx="4" fill="#468C88" />
-              <text x="426" y="235" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="9" font-weight="700">2</text>
-              <rect x="441" y="226" width="60" height="5" rx="2.5" fill="#9BB6B2" />
-              <rect x="441" y="235" width="34" height="4" rx="2" fill="#468C88" />
-              <text x="548" y="235" text-anchor="end" fill="#203735" font-family="Inter, sans-serif" font-size="10" font-weight="700">3%</text>
-
-              <!-- Source Row 3: 2% -->
-              <rect x="418" y="255" width="16" height="16" rx="4" fill="#0F766E" />
-              <text x="426" y="266" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="9" font-weight="700">3</text>
-              <rect x="441" y="257" width="64" height="5" rx="2.5" fill="#9BB6B2" />
-              <rect x="441" y="266" width="24" height="4" rx="2" fill="#0F766E" />
-              <text x="548" y="266" text-anchor="end" fill="#203735" font-family="Inter, sans-serif" font-size="10" font-weight="700">2%</text>
-
-              <!-- Paraphrase Row: 1% -->
-              <rect x="418" y="286" width="16" height="16" rx="4" fill="#B45309" />
-              <text x="426" y="297" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="9" font-weight="700">P</text>
-              <rect x="441" y="288" width="54" height="5" rx="2.5" fill="#9BB6B2" />
-              <rect x="441" y="297" width="15" height="4" rx="2" fill="#B45309" />
-              <text x="548" y="297" text-anchor="end" fill="#203735" font-family="Inter, sans-serif" font-size="10" font-weight="700">1%</text>
-            </svg>
-          </div>
-
-          <!-- Card Header Row: Matching Trace App Icon + Title + Badge -->
-          <div class="px-1.5">
-            <div class="flex items-center gap-3 mb-2.5">
-              <div class="w-10 h-10 rounded-xl bg-[#176B70] border border-white/25 shadow-md shadow-[#176B70]/25 flex items-center justify-center shrink-0" aria-hidden="true">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#F1F6F3" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/>
-                  <path d="M14 13.12c0 2.38 0 6.38-1 8.88"/>
-                  <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/>
-                  <path d="M2 12a10 10 0 0 1 18-6"/>
-                  <path d="M2 16h.01"/>
-                  <path d="M21.8 16c.2-2 .131-5.354 0-6"/>
-                  <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/>
-                  <path d="M8.65 22c.21-.66.45-1.32.57-2"/>
-                  <path d="M9 6.8a6 6 0 0 1 9 5.2v2"/>
+            <!-- Title Row: 40x40 Fingerprint Icon Tile + Title + Badge -->
+            <div class="flex items-start gap-3 mb-3">
+              <div class="app-icon-tile" aria-hidden="true">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                  <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4" />
+                  <path d="M14 13.12c0 2.38 0 6.38-1 8.88" />
+                  <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02" />
+                  <path d="M2 12a10 10 0 0 1 18-6" />
+                  <path d="M2 16h.01" />
+                  <path d="M21.8 16c.2-2 .131-5.354 0-6" />
+                  <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2" />
+                  <path d="M8.65 22c.21-.66.45-1.32.57-2" />
+                  <path d="M9 6.8a6 6 0 0 1 9 5.2v2" />
                 </svg>
               </div>
               <div class="min-w-0">
-                <h3 class="font-serif-editorial text-xl font-bold text-[#203735] tracking-tight leading-tight group-hover:text-[#176B70] transition-colors">
+                <h3 class="font-serif-editorial text-xl font-bold text-[#203735] leading-tight group-hover:text-[#176B70] transition-colors">
                   Trace
                 </h3>
-                <span class="inline-flex items-center mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold tracking-wide bg-[#176B70]/10 text-[#176B70] border border-[#176B70]/20">
+                <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#176B70]/10 text-[#176B70] border border-[#176B70]/20">
                   Similarity &amp; Paraphrase
                 </span>
               </div>
             </div>
-            <p class="mt-2 text-sm leading-relaxed text-[#486361]">
+
+            <!-- Description -->
+            <p class="text-sm text-[#486361] leading-relaxed mb-5">
               Privacy-first academic pre-screener featuring OpenAlex literature search, local PDF/DOCX parsing, exact n-gram matching, and paraphrase detection.
             </p>
           </div>
-        </div>
 
-        <!-- Card Footer -->
-        <div class="mt-6 pt-4 px-1.5 border-t border-[#176B70]/12 flex items-center justify-between">
-          <span class="inline-flex items-center gap-1.5 text-xs font-medium text-[#5A7572]">
-            <svg class="w-3.5 h-3.5 text-[#176B70]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
-            </svg>
-            <span>100% Client-Side</span>
-          </span>
-          <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#176B70] group-hover:text-[#12565A] transition-colors">
-            <span>Open App</span>
-            <span class="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
-          </span>
-        </div>
-      </a>
-
-      <!-- =====================================================================
-           APP CARD 2: Switchback -> acadestian_switchback.html
-           ===================================================================== -->
-      <a href="acadestian_switchback.html" class="app-card group">
-        <div>
-          <!-- Harmonized Scholarly Teal 16:10 Inline SVG Preview -->
-          <div class="app-cover-wrapper">
-            <svg
-              viewBox="0 0 600 375"
-              xmlns="http://www.w3.org/2000/svg"
-              role="img"
-              aria-label="Switchback preview showing a light Scholarly Teal split-pane thesis editor with color-coded highlights, an 18 percent AI probability gauge, and 7-axis stylometric mini-bars"
-              class="app-cover"
-              preserveAspectRatio="xMidYMid slice"
-            >
-              <defs>
-                <linearGradient id="sbLightBg" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#E3EFEC" />
-                  <stop offset="55%" stop-color="#F1F6F3" />
-                  <stop offset="100%" stop-color="#DCEBE7" />
-                </linearGradient>
-                <filter id="sbCardShadow" x="-10%" y="-10%" width="120%" height="120%">
-                  <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#176B70" flood-opacity="0.14" />
-                </filter>
-              </defs>
-
-              <!-- Backdrop -->
-              <rect width="600" height="375" fill="url(#sbLightBg)" />
-
-              <!-- Application Window -->
-              <g filter="url(#sbCardShadow)">
-                <rect x="24" y="22" width="552" height="331" rx="14" fill="#FFFFFF" stroke="#C5DAD6" stroke-width="1.2" />
-              </g>
-
-              <!-- Top Toolbar -->
-              <path d="M24 36 C24 28.3 30.3 22 38 22 L562 22 C569.7 22 576 28.3 576 36 L576 62 L24 62 Z" fill="#F1F6F3" />
-              <line x1="24" y1="62" x2="576" y2="62" stroke="#D4E4E0" stroke-width="1" />
-
-              <!-- Switchback Brand Badge + Title -->
-              <rect x="38" y="32" width="20" height="20" rx="6" fill="#176B70" />
-              <circle cx="48" cy="42" r="3.5" fill="#F1F6F3" />
-              <text x="68" y="46" fill="#203735" font-family="Inter, sans-serif" font-size="12" font-weight="700">
-                Switchback
-              </text>
-
-              <!-- Engine Version Pill -->
-              <rect x="444" y="30" width="116" height="24" rx="12" fill="#176B70" fill-opacity="0.11" stroke="#176B70" stroke-opacity="0.32" stroke-width="1" />
-              <text x="502" y="46" text-anchor="middle" fill="#176B70" font-family="Inter, sans-serif" font-size="10" font-weight="700">
-                Stylometric v5.1
-              </text>
-
-              <!-- Left Pane: Interactive Thesis Editor -->
-              <rect x="38" y="76" width="336" height="262" rx="10" fill="#F8FBFA" stroke="#DCE9E6" stroke-width="1" />
-
-              <!-- Filter Legend Dots -->
-              <circle cx="54" cy="94" r="3.5" fill="#176B70" />
-              <text x="63" y="97" fill="#486361" font-family="Inter, sans-serif" font-size="8.5" font-weight="600">Verbs</text>
-              <circle cx="104" cy="94" r="3.5" fill="#5A9A95" />
-              <text x="113" y="97" fill="#486361" font-family="Inter, sans-serif" font-size="8.5" font-weight="600">Metaphors</text>
-              <circle cx="172" cy="94" r="3.5" fill="#D97706" />
-              <text x="181" y="97" fill="#486361" font-family="Inter, sans-serif" font-size="8.5" font-weight="600">Transitions</text>
-              <circle cx="244" cy="94" r="3.5" fill="#BE4B62" />
-              <text x="253" y="97" fill="#486361" font-family="Inter, sans-serif" font-size="8.5" font-weight="600">Structural</text>
-              <line x1="50" y1="108" x2="362" y2="108" stroke="#DCE9E6" stroke-width="1" />
-
-              <!-- Line 1: Scholarly Teal Highlight -->
-              <rect x="52" y="124" width="76" height="7" rx="3" fill="#C4D8D4" />
-              <rect x="134" y="119" width="72" height="16" rx="4" fill="#176B70" fill-opacity="0.14" />
-              <line x1="136" y1="135" x2="204" y2="135" stroke="#176B70" stroke-width="2" />
-              <text x="170" y="130" text-anchor="middle" fill="#176B70" font-family="Inter, sans-serif" font-size="9" font-weight="700">delve into</text>
-              <rect x="212" y="124" width="142" height="7" rx="3" fill="#C4D8D4" />
-
-              <!-- Line 2: Soft Sage Metaphor Highlight -->
-              <rect x="52" y="148" width="128" height="7" rx="3" fill="#C4D8D4" />
-              <rect x="186" y="143" width="84" height="16" rx="4" fill="#86B7B3" fill-opacity="0.30" />
-              <line x1="188" y1="159" x2="268" y2="159" stroke="#5A9A95" stroke-width="2" />
-              <text x="228" y="154" text-anchor="middle" fill="#203735" font-family="Inter, sans-serif" font-size="9" font-weight="700">rich tapestry</text>
-              <rect x="276" y="148" width="78" height="7" rx="3" fill="#C4D8D4" />
-
-              <!-- Line 3: Soft Rose Dashed Structural Clause -->
-              <rect x="52" y="172" width="96" height="7" rx="3" fill="#C4D8D4" />
-              <rect x="154" y="167" width="194" height="16" rx="4" fill="#BE4B62" fill-opacity="0.12" />
-              <line x1="156" y1="183" x2="346" y2="183" stroke="#BE4B62" stroke-width="2" stroke-dasharray="4 3" />
-              <text x="251" y="178" text-anchor="middle" fill="#9F2C43" font-family="Inter, sans-serif" font-size="8.8" font-weight="700">, thereby highlighting key shifts</text>
-
-              <!-- Line 4: Amber Transition Highlight -->
-              <rect x="52" y="198" width="88" height="16" rx="4" fill="#D97706" fill-opacity="0.14" />
-              <line x1="54" y1="214" x2="138" y2="214" stroke="#D97706" stroke-width="2" />
-              <text x="96" y="209" text-anchor="middle" fill="#92400E" font-family="Inter, sans-serif" font-size="9" font-weight="700">Furthermore,</text>
-              <rect x="148" y="203" width="206" height="7" rx="3" fill="#C4D8D4" />
-
-              <!-- Line 5 & 6: Plain Prose -->
-              <rect x="52" y="228" width="298" height="7" rx="3" fill="#D5E4E1" />
-              <rect x="52" y="246" width="246" height="7" rx="3" fill="#D5E4E1" />
-
-              <!-- Replacement Suggestion Chip Popover -->
-              <rect x="52" y="268" width="308" height="54" rx="8" fill="#FFFFFF" stroke="#86B7B3" stroke-width="1" />
-              <text x="64" y="285" fill="#5A7572" font-family="Inter, sans-serif" font-size="8.5" font-weight="700">
-                SCHOLARLY REPLACEMENT FOR "DELVE INTO"
-              </text>
-              <rect x="64" y="294" width="66" height="20" rx="6" fill="#176B70" />
-              <text x="97" y="307" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="9" font-weight="600">examine</text>
-              <rect x="138" y="294" width="76" height="20" rx="6" fill="#F1F6F3" stroke="#C5DAD6" stroke-width="0.9" />
-              <text x="176" y="307" text-anchor="middle" fill="#203735" font-family="Inter, sans-serif" font-size="9" font-weight="600">investigate</text>
-              <rect x="222" y="294" width="66" height="20" rx="6" fill="#F1F6F3" stroke="#C5DAD6" stroke-width="0.9" />
-              <text x="255" y="307" text-anchor="middle" fill="#203735" font-family="Inter, sans-serif" font-size="9" font-weight="600">analyze</text>
-
-              <!-- Right Pane: AI Probability Gauge & 7-Axis Stylometrics -->
-              <rect x="388" y="76" width="174" height="262" rx="10" fill="#F1F6F3" stroke="#D4E4E0" stroke-width="1" />
-              <text x="402" y="97" fill="#203735" font-family="Inter, sans-serif" font-size="10.5" font-weight="700">
-                AI Probability
-              </text>
-
-              <!-- Semi-Circular AI Probability Gauge Arc (18%) -->
-              <path d="M 426 154 A 49 49 0 0 1 524 154" fill="none" stroke="#D4E4E0" stroke-width="9" stroke-linecap="round" />
-              <path d="M 426 154 A 49 49 0 0 1 524 154" fill="none" stroke="#176B70" stroke-width="9" stroke-linecap="round" stroke-dasharray="32 154" />
-              <text x="475" y="148" text-anchor="middle" fill="#203735" font-family="Inter, sans-serif" font-size="18" font-weight="800">
-                18%
-              </text>
-              <text x="475" y="164" text-anchor="middle" fill="#176B70" font-family="Inter, sans-serif" font-size="8" font-weight="700">
-                AUTHENTIC VOICE
-              </text>
-
-              <line x1="402" y1="178" x2="548" y2="178" stroke="#D4E4E0" stroke-width="1" />
-              <text x="402" y="194" fill="#5A7572" font-family="Inter, sans-serif" font-size="8" font-weight="700">
-                7-AXIS STYLOMETRIC ENGINE
-              </text>
-
-              <!-- 7-Axis Mini Bars -->
-              <rect x="402" y="204" width="146" height="5" rx="2.5" fill="#D4E4E0" />
-              <rect x="402" y="204" width="64" height="5" rx="2.5" fill="#176B70" />
-
-              <rect x="402" y="220" width="146" height="5" rx="2.5" fill="#D4E4E0" />
-              <rect x="402" y="220" width="48" height="5" rx="2.5" fill="#468C88" />
-
-              <rect x="402" y="236" width="146" height="5" rx="2.5" fill="#D4E4E0" />
-              <rect x="402" y="236" width="76" height="5" rx="2.5" fill="#5A9A95" />
-
-              <rect x="402" y="252" width="146" height="5" rx="2.5" fill="#D4E4E0" />
-              <rect x="402" y="252" width="42" height="5" rx="2.5" fill="#D97706" />
-
-              <rect x="402" y="268" width="146" height="5" rx="2.5" fill="#D4E4E0" />
-              <rect x="402" y="268" width="56" height="5" rx="2.5" fill="#BE4B62" />
-
-              <rect x="402" y="284" width="146" height="5" rx="2.5" fill="#D4E4E0" />
-              <rect x="402" y="284" width="38" height="5" rx="2.5" fill="#3B6B73" />
-
-              <rect x="402" y="300" width="146" height="5" rx="2.5" fill="#D4E4E0" />
-              <rect x="402" y="300" width="46" height="5" rx="2.5" fill="#176B70" />
-            </svg>
+          <!-- Card Footer -->
+          <div class="pt-3.5 border-t border-[#176B70]/12 flex items-center justify-between text-xs">
+            <span class="inline-flex items-center gap-1.5 font-medium text-[#5A7572]">
+              <svg class="w-3.5 h-3.5 text-[#176B70]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+              </svg>
+              100% Client-Side
+            </span>
+            <span class="font-semibold text-[#176B70] group-hover:translate-x-0.5 transition-transform">
+              Open App &rarr;
+            </span>
           </div>
+        </a>
 
-          <!-- Card Header Row: Matching Switchback App Icon + Title + Badge -->
-          <div class="px-1.5">
-            <div class="flex items-center gap-3 mb-2.5">
-              <div class="w-10 h-10 rounded-xl bg-[#176B70] border border-white/25 shadow-md shadow-[#176B70]/25 flex items-center justify-center shrink-0" aria-hidden="true">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#F1F6F3" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="4.5" r="2.5"/>
-                  <path d="m10.2 6.3-3.9 3.9"/>
-                  <circle cx="4.5" cy="12" r="2.5"/>
-                  <path d="M7 12h10"/>
-                  <circle cx="19.5" cy="12" r="2.5"/>
-                  <path d="m13.8 17.7 3.9-3.9"/>
-                  <circle cx="12" cy="19.5" r="2.5"/>
+        <!-- CARD 2: Switchback (acadestian_switchback.html) -->
+        <a href="acadestian_switchback.html" class="app-card group">
+          <div>
+            <!-- 16:10 Harmonized Light Scholarly Teal SVG Preview -->
+            <div class="app-cover-wrapper">
+              <svg class="app-cover" viewBox="0 0 400 250" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Switchback Stylometric Audit Preview">
+                <rect width="400" height="250" fill="#EDF4F2" />
+                <!-- Window Frame -->
+                <rect x="14" y="14" width="372" height="222" rx="12" fill="#FFFFFF" stroke="#86B7B3" stroke-opacity="0.45" />
+                <!-- Top Bar -->
+                <rect x="14" y="14" width="372" height="30" rx="12" fill="#F6FAF8" />
+                <rect x="14" y="32" width="372" height="12" fill="#F6FAF8" />
+                <line x1="14" y1="44" x2="386" y2="44" stroke="#176B70" stroke-opacity="0.12" />
+                <rect x="26" y="22" width="14" height="14" rx="4" fill="#176B70" />
+                <circle cx="33" cy="29" r="2.5" fill="#F1F6F3" />
+                <text x="47" y="32" fill="#203735" font-family="Inter, sans-serif" font-size="8.5" font-weight="700">Switchback</text>
+                <rect x="304" y="21" width="70" height="16" rx="8" fill="#176B70" fill-opacity="0.12" stroke="#176B70" stroke-opacity="0.25" />
+                <text x="339" y="31.5" text-anchor="middle" fill="#176B70" font-family="Inter, sans-serif" font-size="7" font-weight="700">Stylometric v5.1</text>
+
+                <!-- Left Split-Pane Editor -->
+                <rect x="26" y="56" width="222" height="168" rx="8" fill="#FAFDFC" stroke="#86B7B3" stroke-opacity="0.3" />
+                <!-- Filter Legend Dots -->
+                <circle cx="38" cy="68" r="2.5" fill="#176B70" />
+                <text x="44" y="70.5" fill="#5A7572" font-family="Inter, sans-serif" font-size="6.2" font-weight="600">Verbs</text>
+                <circle cx="72" cy="68" r="2.5" fill="#4A8B86" />
+                <text x="78" y="70.5" fill="#5A7572" font-family="Inter, sans-serif" font-size="6.2" font-weight="600">Nouns</text>
+                <circle cx="110" cy="68" r="2.5" fill="#D97706" />
+                <text x="116" y="70.5" fill="#5A7572" font-family="Inter, sans-serif" font-size="6.2" font-weight="600">Transitions</text>
+                <circle cx="162" cy="68" r="2.5" fill="#BE4B62" />
+                <text x="168" y="70.5" fill="#5A7572" font-family="Inter, sans-serif" font-size="6.2" font-weight="600">Structural</text>
+
+                <!-- Line 1 + Verb Highlight (Scholarly Teal) -->
+                <rect x="36" y="83" width="44" height="4.5" rx="2" fill="#86B7B3" opacity="0.38" />
+                <rect x="84" y="80" width="48" height="10.5" rx="3" fill="#176B70" fill-opacity="0.18" />
+                <line x1="84" y1="90.5" x2="132" y2="90.5" stroke="#176B70" stroke-width="1.3" />
+                <text x="108" y="87.5" text-anchor="middle" fill="#12565A" font-family="Inter, sans-serif" font-size="6.5" font-weight="700">delve into</text>
+                <rect x="136" y="83" width="98" height="4.5" rx="2" fill="#86B7B3" opacity="0.38" />
+
+                <!-- Line 2 + Noun Highlight (Soft Sage) -->
+                <rect x="36" y="99" width="74" height="4.5" rx="2" fill="#86B7B3" opacity="0.38" />
+                <rect x="114" y="96" width="54" height="10.5" rx="3" fill="#86B7B3" fill-opacity="0.36" />
+                <line x1="114" y1="106.5" x2="168" y2="106.5" stroke="#4A8B86" stroke-width="1.3" />
+                <text x="141" y="103.5" text-anchor="middle" fill="#203735" font-family="Inter, sans-serif" font-size="6.5" font-weight="700">rich tapestry</text>
+                <rect x="172" y="99" width="62" height="4.5" rx="2" fill="#86B7B3" opacity="0.38" />
+
+                <!-- Line 3 + Dashed Rose Structural Highlight -->
+                <rect x="36" y="116" width="56" height="4.5" rx="2" fill="#86B7B3" opacity="0.38" />
+                <rect x="96" y="113" width="136" height="11" rx="3" fill="#BE4B62" fill-opacity="0.14" />
+                <line x1="96" y1="124" x2="232" y2="124" stroke="#BE4B62" stroke-width="1.4" stroke-dasharray="3 2" />
+                <text x="164" y="120.5" text-anchor="middle" fill="#8F2B40" font-family="Inter, sans-serif" font-size="6.2" font-weight="700">, thereby highlighting key shifts</text>
+
+                <!-- Line 4 + Amber Transition Highlight -->
+                <rect x="36" y="132" width="58" height="10.5" rx="3" fill="#D97706" fill-opacity="0.16" />
+                <line x1="36" y1="142.5" x2="94" y2="142.5" stroke="#D97706" stroke-width="1.3" />
+                <text x="65" y="139.5" text-anchor="middle" fill="#92400E" font-family="Inter, sans-serif" font-size="6.5" font-weight="700">Furthermore,</text>
+                <rect x="98" y="135" width="134" height="4.5" rx="2" fill="#86B7B3" opacity="0.38" />
+
+                <rect x="36" y="151" width="188" height="4.5" rx="2" fill="#86B7B3" opacity="0.35" />
+
+                <!-- Replacement Chips Box -->
+                <rect x="36" y="168" width="200" height="46" rx="6" fill="#FFFFFF" stroke="#86B7B3" stroke-opacity="0.45" />
+                <text x="45" y="181" fill="#5A7572" font-family="Inter, sans-serif" font-size="6" font-weight="700">SCHOLARLY REPLACEMENT FOR "DELVE INTO"</text>
+                <rect x="45" y="189" width="46" height="16" rx="5" fill="#176B70" />
+                <text x="68" y="199.5" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="6.8" font-weight="700">examine</text>
+                <rect x="97" y="189" width="54" height="16" rx="5" fill="#F1F6F3" stroke="#86B7B3" stroke-opacity="0.6" />
+                <text x="124" y="199.5" text-anchor="middle" fill="#203735" font-family="Inter, sans-serif" font-size="6.8" font-weight="600">investigate</text>
+                <rect x="157" y="189" width="44" height="16" rx="5" fill="#F1F6F3" stroke="#86B7B3" stroke-opacity="0.6" />
+                <text x="179" y="199.5" text-anchor="middle" fill="#203735" font-family="Inter, sans-serif" font-size="6.8" font-weight="600">analyze</text>
+
+                <!-- Right AI Probability & 7-Axis Stylometric Panel -->
+                <rect x="258" y="56" width="116" height="168" rx="8" fill="#F6FAF8" stroke="#86B7B3" stroke-opacity="0.35" />
+                <text x="270" y="72" fill="#203735" font-family="Inter, sans-serif" font-size="8.2" font-weight="700">AI Probability</text>
+                <!-- Semi-Circular Gauge -->
+                <path d="M 284 112 A 32 32 0 0 1 348 112" stroke="#D5E5E1" stroke-width="6" stroke-linecap="round" />
+                <path d="M 284 112 A 32 32 0 0 1 297 86" stroke="#176B70" stroke-width="6" stroke-linecap="round" />
+                <text x="316" y="109" text-anchor="middle" fill="#203735" font-family="Inter, sans-serif" font-size="11.5" font-weight="800">18%</text>
+                <text x="316" y="119" text-anchor="middle" fill="#176B70" font-family="Inter, sans-serif" font-size="5.8" font-weight="700">AUTHENTIC VOICE</text>
+
+                <!-- 7-Axis Stylometric Mini-Bars -->
+                <text x="270" y="136" fill="#5A7572" font-family="Inter, sans-serif" font-size="6.2" font-weight="700">7-AXIS STYLOMETRIC INDEX</text>
+                <rect x="270" y="143" width="92" height="4" rx="2" fill="#DCEAE6" />
+                <rect x="270" y="143" width="42" height="4" rx="2" fill="#176B70" />
+
+                <rect x="270" y="153" width="92" height="4" rx="2" fill="#DCEAE6" />
+                <rect x="270" y="153" width="28" height="4" rx="2" fill="#4A8B86" />
+
+                <rect x="270" y="163" width="92" height="4" rx="2" fill="#DCEAE6" />
+                <rect x="270" y="163" width="52" height="4" rx="2" fill="#5A9A95" />
+
+                <rect x="270" y="173" width="92" height="4" rx="2" fill="#DCEAE6" />
+                <rect x="270" y="173" width="24" height="4" rx="2" fill="#D97706" />
+
+                <rect x="270" y="183" width="92" height="4" rx="2" fill="#DCEAE6" />
+                <rect x="270" y="183" width="36" height="4" rx="2" fill="#BE4B62" />
+
+                <rect x="270" y="193" width="92" height="4" rx="2" fill="#DCEAE6" />
+                <rect x="270" y="193" width="30" height="4" rx="2" fill="#3B6B73" />
+
+                <rect x="270" y="203" width="92" height="4" rx="2" fill="#DCEAE6" />
+                <rect x="270" y="203" width="20" height="4" rx="2" fill="#176B70" />
+              </svg>
+            </div>
+
+            <!-- Title Row: 40x40 Waypoints Icon Tile + Title + Badge -->
+            <div class="flex items-start gap-3 mb-3">
+              <div class="app-icon-tile" aria-hidden="true">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                  <circle cx="12" cy="4.5" r="2.5" />
+                  <path d="m10.2 6.3-3.9 3.9" />
+                  <circle cx="4.5" cy="12" r="2.5" />
+                  <path d="M7 12h10" />
+                  <circle cx="19.5" cy="12" r="2.5" />
+                  <path d="m13.8 17.7 3.9-3.9" />
+                  <circle cx="12" cy="19.5" r="2.5" />
                 </svg>
               </div>
               <div class="min-w-0">
-                <h3 class="font-serif-editorial text-xl font-bold text-[#203735] tracking-tight leading-tight group-hover:text-[#176B70] transition-colors">
+                <h3 class="font-serif-editorial text-xl font-bold text-[#203735] leading-tight group-hover:text-[#176B70] transition-colors">
                   Switchback
                 </h3>
-                <span class="inline-flex items-center mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold tracking-wide bg-[#176B70]/10 text-[#176B70] border border-[#176B70]/20">
+                <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#176B70]/10 text-[#176B70] border border-[#176B70]/20">
                   Stylometric Audit
                 </span>
               </div>
             </div>
-            <p class="mt-2 text-sm leading-relaxed text-[#486361]">
-              Privacy-first lexical and 7-axis stylometric detector for refining undergraduate and graduate thesis drafts with context-aware scholarly alternatives.
+
+            <!-- Description -->
+            <p class="text-sm text-[#486361] leading-relaxed mb-5">
+              Privacy-first lexical and 7-axis stylometric detector for identifying AI clichés, structural tells, and refining thesis drafts.
             </p>
           </div>
-        </div>
 
-        <!-- Card Footer -->
-        <div class="mt-6 pt-4 px-1.5 border-t border-[#176B70]/12 flex items-center justify-between">
-          <span class="inline-flex items-center gap-1.5 text-xs font-medium text-[#5A7572]">
-            <svg class="w-3.5 h-3.5 text-[#176B70]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
-            </svg>
-            <span>100% Client-Side</span>
-          </span>
-          <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#176B70] group-hover:text-[#12565A] transition-colors">
-            <span>Open App</span>
-            <span class="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
-          </span>
-        </div>
-      </a>
-
-      <!-- ========== ADD FUTURE GITHUB HTML APPS HERE ==========
-      Copy and uncomment the block below whenever you upload a new .html file to GitHub.
-      1. Change href="acadestian_yourapp.html" to your new HTML filename.
-      2. Replace src="cover.jpg" with your image (or swap the <img> for an inline SVG).
-      3. Update the app icon SVG, title, category badge, and description.
-
-      <a href="acadestian_yourapp.html" class="app-card group">
-        <div>
-          <div class="app-cover-wrapper">
-            <img
-              src="cover.jpg"
-              alt="Your App Preview"
-              class="app-cover"
-              onerror="this.onerror=null; this.src='https://placehold.co/600x375/E7F0EC/176B70?text=Acadestian+App';"
-            >
+          <!-- Card Footer -->
+          <div class="pt-3.5 border-t border-[#176B70]/12 flex items-center justify-between text-xs">
+            <span class="inline-flex items-center gap-1.5 font-medium text-[#5A7572]">
+              <svg class="w-3.5 h-3.5 text-[#176B70]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+              </svg>
+              100% Client-Side
+            </span>
+            <span class="font-semibold text-[#176B70] group-hover:translate-x-0.5 transition-transform">
+              Open App &rarr;
+            </span>
           </div>
-          <div class="px-1.5">
-            <div class="flex items-center gap-3 mb-2.5">
-              <div class="w-10 h-10 rounded-xl bg-[#176B70] border border-white/25 shadow-md shadow-[#176B70]/25 flex items-center justify-center shrink-0" aria-hidden="true">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#F1F6F3" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 4.5v15m7.5-7.5h-15" />
+        </a>
+
+        <!-- CARD 3: More Apps Coming Soon -->
+        <div class="app-card-placeholder">
+          <div class="w-12 h-12 rounded-2xl bg-[#176B70]/10 border border-[#176B70]/20 text-[#176B70] flex items-center justify-center mb-4" aria-hidden="true">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+          </div>
+          <h3 class="font-serif-editorial text-lg font-bold text-[#203735] mb-2">
+            More Apps Coming Soon
+          </h3>
+          <p class="text-sm text-[#5A7572] leading-relaxed max-w-[260px]">
+            New GitHub-hosted HTML research utilities can be added seamlessly to this workspace.
+          </p>
+        </div>
+
+        <!-- ========== ADD FUTURE GITHUB HTML APPS HERE ==========
+        <a href="your-new-app.html" class="app-card group">
+          <div>
+            <div class="app-cover-wrapper">
+              <img src="your-preview.png" alt="App Preview" class="app-cover" />
+            </div>
+            <div class="flex items-start gap-3 mb-3">
+              <div class="app-icon-tile" aria-hidden="true">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2" />
                 </svg>
               </div>
               <div class="min-w-0">
-                <h3 class="font-serif-editorial text-xl font-bold text-[#203735] tracking-tight leading-tight group-hover:text-[#176B70] transition-colors">
-                  Your New App Title
+                <h3 class="font-serif-editorial text-xl font-bold text-[#203735] leading-tight group-hover:text-[#176B70] transition-colors">
+                  New App Title
                 </h3>
-                <span class="inline-flex items-center mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold tracking-wide bg-[#176B70]/10 text-[#176B70] border border-[#176B70]/20">
-                  Category Tag
+                <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#176B70]/10 text-[#176B70] border border-[#176B70]/20">
+                  Category Badge
                 </span>
               </div>
             </div>
-            <p class="mt-2 text-sm leading-relaxed text-[#486361]">
-              A concise description of what this web-based academic tool helps researchers accomplish.
+            <p class="text-sm text-[#486361] leading-relaxed mb-5">
+              Short description of what this browser-native academic utility does.
             </p>
           </div>
-        </div>
-        <div class="mt-6 pt-4 px-1.5 border-t border-[#176B70]/12 flex items-center justify-between">
-          <span class="inline-flex items-center gap-1.5 text-xs font-medium text-[#5A7572]">
-            <svg class="w-3.5 h-3.5 text-[#176B70]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
-            </svg>
-            <span>100% Client-Side</span>
-          </span>
-          <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#176B70] group-hover:text-[#12565A] transition-colors">
-            <span>Open App</span>
-            <span class="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
-          </span>
-        </div>
-      </a>
-      ======================================================= -->
+          <div class="pt-3.5 border-t border-[#176B70]/12 flex items-center justify-between text-xs">
+            <span class="inline-flex items-center gap-1.5 font-medium text-[#5A7572]">
+              100% Client-Side
+            </span>
+            <span class="font-semibold text-[#176B70] group-hover:translate-x-0.5 transition-transform">
+              Open App &rarr;
+            </span>
+          </div>
+        </a>
+        ========== END FUTURE GITHUB HTML APPS TEMPLATE ========== -->
 
-      <!-- Balanced Frosted-Glass Placeholder Card -->
-      <div class="app-card-placeholder" aria-label="More web-based apps coming soon">
-        <div class="w-12 h-12 rounded-2xl bg-[#176B70]/10 border border-[#86B7B3]/50 flex items-center justify-center mb-4 text-[#176B70]">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
-          </svg>
-        </div>
-        <h3 class="font-serif-editorial text-lg font-semibold text-[#203735]">
-          More Apps Coming Soon
-        </h3>
-        <p class="mt-2 text-sm text-[#5A7572] max-w-xs leading-relaxed">
-          New GitHub-hosted HTML research utilities can be added seamlessly to this workspace.
-        </p>
       </div>
+    </section>
 
-    </div>
+    <!-- =========================================================================
+         5. ABOUT ACADESTIAN SECTION (#about)
+         ========================================================================= -->
+    <section id="about" class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pb-20 scroll-mt-24">
+      <div class="glass-panel rounded-[28px] p-7 sm:p-10 lg:p-12">
+
+        <!-- Section Header -->
+        <div class="max-w-[740px]">
+          <span class="font-mono text-xs font-semibold tracking-wider text-[#176B70]">
+            &lt;intellectual-ascent /&gt;
+          </span>
+          <h2 class="font-serif-editorial text-3xl sm:text-4xl font-bold tracking-tight text-[#203735] mt-1.5">
+            About Acadestian
+          </h2>
+          <p class="text-sm sm:text-base text-[#486361] leading-relaxed mt-3.5">
+            Acadestian is a minimalist, privacy-first academic productivity and research suite built to run locally in your browser with zero setup. Inspired by the three sculptural forms of our <strong class="font-semibold text-[#203735]">Intellectual Ascent</strong> monogram, every utility is crafted to keep scholarly writing clear, rigorous, and distraction-free.
+          </p>
+        </div>
+
+        <!-- 3-Column Intellectual Ascent Pillars (#pillars) -->
+        <div id="pillars" class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-9">
+
+          <!-- Pillar 01: Knowledge -->
+          <div class="pillar-card rounded-2xl p-6 flex flex-col gap-2.5">
+            <span class="font-mono text-xs font-bold uppercase tracking-wider text-[#176B70]">
+              01 &middot; Knowledge
+            </span>
+            <h3 class="font-serif-editorial text-xl font-bold text-[#203735]">
+              Knowledge
+            </h3>
+            <p class="text-sm text-[#486361] leading-relaxed">
+              The foundation of academic development. Grounding scholarly work in structured synthesis, accurate attribution, and rigorous literature review.
+            </p>
+          </div>
+
+          <!-- Pillar 02: Discovery -->
+          <div class="pillar-card rounded-2xl p-6 flex flex-col gap-2.5">
+            <span class="font-mono text-xs font-bold uppercase tracking-wider text-[#176B70]">
+              02 &middot; Discovery
+            </span>
+            <h3 class="font-serif-editorial text-xl font-bold text-[#203735]">
+              Discovery
+            </h3>
+            <p class="text-sm text-[#486361] leading-relaxed">
+              The continuous exploration of ideas and information. Connecting open scholarly catalogs with local manuscripts to surface meaningful patterns.
+            </p>
+          </div>
+
+          <!-- Pillar 03: Progress -->
+          <div class="pillar-card rounded-2xl p-6 flex flex-col gap-2.5">
+            <span class="font-mono text-xs font-bold uppercase tracking-wider text-[#176B70]">
+              03 &middot; Progress
+            </span>
+            <h3 class="font-serif-editorial text-xl font-bold text-[#203735]">
+              Progress
+            </h3>
+            <p class="text-sm text-[#486361] leading-relaxed">
+              The pursuit of intellectual growth and excellence. Refining every draft with authentic voice, structural clarity, and effortless focus.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- =========================================================================
-       4. ABOUT & INTELLECTUAL ASCENT PILLARS SECTION (#about & #pillars)
+       6. EDITORIAL 3-COLUMN FROSTED-GLASS FOOTER
        ========================================================================= -->
-  <section id="about" class="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pb-12">
-    <div class="glass-panel rounded-3xl px-6 py-8 sm:px-10 sm:py-11">
-      <div class="max-w-2xl mb-8">
-        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-[#176B70]">
-          Philosophy &amp; Monogram
-        </span>
-        <h2 class="font-serif-editorial mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-[#203735]">
-          Intellectual Ascent
-        </h2>
-        <p class="mt-3 text-sm sm:text-base leading-relaxed text-[#486361]">
-          Acadestian is an Academic Productivity &amp; Research Suite built around three sculptural pillars reflected in our monogram—empowering scholars with calm, browser-native tools.
+  <footer class="editorial-footer relative z-10 w-full mt-4">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-8">
+
+      <!-- Upper 3-Column Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8 pb-10">
+
+        <!-- Left Column: Brand Tile + Tagline + Social Icon Buttons -->
+        <div class="md:col-span-6 flex flex-col gap-5">
+          <a href="#home" class="inline-flex items-center gap-3.5 w-fit group focus:outline-none" aria-label="Acadestian Home">
+            <div class="footer-brand-tile flex items-center justify-center shrink-0">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 120 108"
+                height="24"
+                class="block h-6 w-auto"
+                fill="#176B70"
+                role="img"
+                aria-label="Acadestian Monogram"
+              >
+                <!-- Part 1 — Sweeping Right Pillar (Progress) -->
+                <path d="M 42 37 C 48 21, 56 5, 68 5 C 76 5, 81 12, 85 21 L 112 88 C 115 95, 111 103, 101 104 C 91 105, 85 98, 82 90 L 61 34 C 58 26, 52 24, 42 37 Z" />
+                <!-- Part 2 — Middle Curved Wedge (Discovery) -->
+                <path d="M 15 76 C 26 59, 44 45, 57 46 C 62 46, 64 51, 66 56 C 68 61, 66 64, 61 63 C 46 61, 31 63, 15 76 Z" />
+                <!-- Part 3 — Bottom Curved Wedge (Knowledge) -->
+                <path d="M 3 102 C 19 85, 45 74, 65 75 C 71 75, 73 80, 75 87 C 77 93, 75 97, 68 96 C 46 94, 24 94, 3 102 Z" />
+              </svg>
+            </div>
+            <div>
+              <div class="font-serif-editorial text-[1.2rem] font-semibold tracking-tight text-[#203735] leading-snug group-hover:text-[#176B70] transition-colors">
+                Acadestian
+              </div>
+              <div class="text-[0.85rem] text-[#5A7572]">
+                Focus made effortless.
+              </div>
+            </div>
+          </a>
+
+          <!-- Social Icon Buttons -->
+          <div class="flex items-center gap-2.5">
+            <!-- GitHub -->
+            <a
+              href="https://github.com/adriansymon/academics"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              class="social-icon-btn"
+            >
+              <svg class="w-[18px] h-[18px]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+              </svg>
+            </a>
+
+            <!-- LinkedIn (Replace # with your personal LinkedIn URL) -->
+            <a
+              href="#"
+              aria-label="LinkedIn"
+              class="social-icon-btn"
+            >
+              <svg class="w-[17px] h-[17px]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+              </svg>
+            </a>
+
+            <!-- Email (Replace hello@acadestian.com with your personal email address) -->
+            <a
+              href="mailto:hello@acadestian.com"
+              aria-label="Email"
+              class="social-icon-btn"
+            >
+              <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Middle Column: APPS -->
+        <div class="md:col-span-3">
+          <h3 class="text-[0.72rem] font-bold uppercase tracking-[0.1em] text-[#5A7572] mb-4">
+            APPS
+          </h3>
+          <ul class="space-y-2.5 text-sm">
+            <li>
+              <a href="acadestian_trace.html" class="text-[#486361] hover:text-[#176B70] transition-colors">
+                Trace
+              </a>
+            </li>
+            <li>
+              <a href="acadestian_switchback.html" class="text-[#486361] hover:text-[#176B70] transition-colors">
+                Switchback
+              </a>
+            </li>
+            <li>
+              <a href="#apps" class="text-[#486361] hover:text-[#176B70] transition-colors">
+                Upcoming Tools
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Right Column: ACADESTIAN -->
+        <div class="md:col-span-3">
+          <h3 class="text-[0.72rem] font-bold uppercase tracking-[0.1em] text-[#5A7572] mb-4">
+            ACADESTIAN
+          </h3>
+          <ul class="space-y-2.5 text-sm">
+            <li>
+              <a href="#home" class="text-[#486361] hover:text-[#176B70] transition-colors">
+                Home
+              </a>
+            </li>
+            <li>
+              <a href="#apps" class="text-[#486361] hover:text-[#176B70] transition-colors">
+                Web-Based Apps
+              </a>
+            </li>
+            <li>
+              <a href="#about" class="text-[#486361] hover:text-[#176B70] transition-colors">
+                About
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Subtle Horizontal Divider & Bottom Bar -->
+      <div class="pt-6 border-t border-[#176B70]/12 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <p class="text-[0.82rem] text-[#5A7572] text-center sm:text-left">
+          &copy; <span id="year">2026</span> Acadestian &middot; Focus made effortless.
         </p>
-      </div>
-
-      <!-- 3-Column Glassmorphic Pillar Cards (#pillars) -->
-      <div id="pillars" class="grid grid-cols-1 md:grid-cols-3 gap-5 scroll-mt-28">
-        <!-- Pillar 01: Knowledge -->
-        <div class="pillar-card rounded-2xl p-6">
-          <div class="flex items-center justify-between mb-4">
-            <div class="w-11 h-11 rounded-xl bg-[#176B70]/10 border border-[#176B70]/20 flex items-center justify-center text-[#176B70]">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
-              </svg>
-            </div>
-            <span class="font-mono text-xs font-semibold text-[#176B70]/80">01</span>
-          </div>
-          <h3 class="font-serif-editorial text-lg font-bold text-[#203735]">
-            01 &middot; Knowledge
-          </h3>
-          <p class="mt-1.5 text-sm leading-relaxed text-[#486361]">
-            The foundation of academic development.
-          </p>
-        </div>
-
-        <!-- Pillar 02: Discovery -->
-        <div class="pillar-card rounded-2xl p-6">
-          <div class="flex items-center justify-between mb-4">
-            <div class="w-11 h-11 rounded-xl bg-[#176B70]/10 border border-[#176B70]/20 flex items-center justify-center text-[#176B70]">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
-              </svg>
-            </div>
-            <span class="font-mono text-xs font-semibold text-[#176B70]/80">02</span>
-          </div>
-          <h3 class="font-serif-editorial text-lg font-bold text-[#203735]">
-            02 &middot; Discovery
-          </h3>
-          <p class="mt-1.5 text-sm leading-relaxed text-[#486361]">
-            The continuous exploration of ideas and information.
-          </p>
-        </div>
-
-        <!-- Pillar 03: Progress -->
-        <div class="pillar-card rounded-2xl p-6">
-          <div class="flex items-center justify-between mb-4">
-            <div class="w-11 h-11 rounded-xl bg-[#176B70]/10 border border-[#176B70]/20 flex items-center justify-center text-[#176B70]">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941" />
-              </svg>
-            </div>
-            <span class="font-mono text-xs font-semibold text-[#176B70]/80">03</span>
-          </div>
-          <h3 class="font-serif-editorial text-lg font-bold text-[#203735]">
-            03 &middot; Progress
-          </h3>
-          <p class="mt-1.5 text-sm leading-relaxed text-[#486361]">
-            The pursuit of intellectual growth and excellence.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================================
-       5. MINIMAL FROSTED-GLASS FOOTER
-       ========================================================================= -->
-  <footer class="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pb-10">
-    <div class="glass-panel rounded-2xl px-6 py-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="flex items-center gap-3 text-center sm:text-left">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 120 108"
-          height="24"
-          class="block h-6 w-auto shrink-0"
-          fill="#176B70"
-          role="img"
-          aria-label="Acadestian Monogram"
+        <a
+          href="#home"
+          class="inline-flex items-center gap-1 text-[0.82rem] font-medium text-[#486361] hover:text-[#176B70] transition-colors"
         >
-          <!-- Part 1 — Sweeping Right Pillar (Progress) -->
-          <path d="M 42 37 C 48 21, 56 5, 68 5 C 76 5, 81 12, 85 21 L 112 88 C 115 95, 111 103, 101 104 C 91 105, 85 98, 82 90 L 61 34 C 58 26, 52 24, 42 37 Z" />
-          <!-- Part 2 — Middle Curved Wedge (Discovery) -->
-          <path d="M 15 76 C 26 59, 44 45, 57 46 C 62 46, 64 51, 66 56 C 68 61, 66 64, 61 63 C 46 61, 31 63, 15 76 Z" />
-          <!-- Part 3 — Bottom Curved Wedge (Knowledge) -->
-          <path d="M 3 102 C 19 85, 45 74, 65 75 C 71 75, 73 80, 75 87 C 77 93, 75 97, 68 96 C 46 94, 24 94, 3 102 Z" />
-        </svg>
-        <p class="text-sm sm:text-base text-[#486361]">
-          <span class="font-serif-editorial font-semibold text-[#203735]">Acadestian</span> &mdash; Focus made effortless.
-        </p>
-      </div>
-      <div class="flex items-center text-xs sm:text-sm font-medium text-[#5A7572]">
-        <span>&copy; <span id="year">2026</span> Acadestian</span>
+          <span>Back to top</span>
+          <span aria-hidden="true">&uarr;</span>
+        </a>
       </div>
     </div>
   </footer>
 
   <!-- =========================================================================
-       6. CONTINUOUS 30-STRAND SCHOLARLY TEAL SPIRAL CANVAS & UI LOGIC
+       7. CONTINUOUS 30-STRAND SCHOLARLY TEAL SPIRAL CANVAS & UI LOGIC
        ========================================================================= -->
   <script>
     (function () {
       /**
-       * Initialize dynamic footer year, responsive mobile menu,
-       * and scroll-based active navigation underline.
+       * Initialize dynamic footer year.
        */
       function initUI() {
         try {
@@ -1232,56 +1135,6 @@
           if (yearEl) {
             yearEl.textContent = new Date().getFullYear();
           }
-
-          const menuBtn = document.getElementById('mobileMenuBtn');
-          const mobileMenu = document.getElementById('mobileMenu');
-          const iconOpen = document.getElementById('menuIconOpen');
-          const iconClose = document.getElementById('menuIconClose');
-
-          if (menuBtn && mobileMenu) {
-            menuBtn.addEventListener('click', () => {
-              const isHidden = mobileMenu.classList.toggle('hidden');
-              menuBtn.setAttribute('aria-expanded', String(!isHidden));
-              if (iconOpen && iconClose) {
-                iconOpen.classList.toggle('hidden', !isHidden);
-                iconClose.classList.toggle('hidden', isHidden);
-              }
-            });
-
-            mobileMenu.querySelectorAll('.mobile-nav-link').forEach((link) => {
-              link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-                menuBtn.setAttribute('aria-expanded', 'false');
-                if (iconOpen && iconClose) {
-                  iconOpen.classList.remove('hidden');
-                  iconClose.classList.add('hidden');
-                }
-              });
-            });
-          }
-
-          const navLinks = document.querySelectorAll('.nav-link[data-nav]');
-          const sections = ['about']
-            .map((id) => document.getElementById(id))
-            .filter(Boolean);
-
-          function updateActiveNav() {
-            const scrollPos = window.scrollY + 180;
-            let currentId = '';
-
-            sections.forEach((sec) => {
-              if (scrollPos >= sec.offsetTop) {
-                currentId = sec.id;
-              }
-            });
-
-            navLinks.forEach((link) => {
-              link.classList.toggle('active', link.getAttribute('data-nav') === currentId);
-            });
-          }
-
-          window.addEventListener('scroll', updateActiveNav, { passive: true });
-          updateActiveNav();
         } catch (err) {
           console.error('UI initialization error:', err);
         }
@@ -1289,8 +1142,8 @@
 
       /**
        * Continuous 30-Strand Animated Spiral Ribbon Renderer
-       * Recolored in Scholarly Teal (#176B70) and Soft Sage Teal (#86B7B3)
-       * with delicate alpha depth, flowing seamlessly behind all sections.
+       * Recolored in Scholarly Teal (#176B70) and Soft Sage Teal (#86B7B3),
+       * flowing seamlessly behind all sections as the user scrolls.
        */
       function initRibbonCanvas() {
         try {
@@ -1342,7 +1195,6 @@
               const centered = t - 0.5;
               const coreFactor = Math.max(0.16, Math.min(1, 1 - Math.abs(centered) * 1.65));
 
-              // Smooth Scholarly Teal (#176B70) & Soft Sage Teal (#86B7B3) gradient
               const grad = ctx.createLinearGradient(width * 0.85, 0, width * 0.15, height);
               const baseAlpha = 0.08 + coreFactor * 0.28;
 
