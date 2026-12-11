@@ -8,6 +8,14 @@
     <!-- Self-Contained Acadestian "Intellectual Ascent" SVG Favicon -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='1' y='1' width='62' height='62' rx='14' fill='%23F1F6F3' stroke='%2386B7B3' stroke-width='2'/%3E%3Cg transform='translate(6.8, 9.3) scale(0.42)' fill='%23176B70'%3E%3Cpath d='M 42 37 C 48 21, 56 5, 68 5 C 76 5, 81 12, 85 21 L 112 88 C 115 95, 111 103, 101 104 C 91 105, 85 98, 82 90 L 61 34 C 58 26, 52 24, 42 37 Z'/%3E%3Cpath d='M 15 76 C 26 59, 44 45, 57 46 C 62 46, 64 51, 66 56 C 68 61, 66 64, 61 63 C 46 61, 31 63, 15 76 Z'/%3E%3Cpath d='M 3 102 C 19 85, 45 74, 65 75 C 71 75, 73 80, 75 87 C 77 93, 75 97, 68 96 C 46 94, 24 94, 3 102 Z'/%3E%3C/g%3E%3C/svg%3E">
 
+    <script>
+    (() => {
+      let mode;
+      try { mode = localStorage.getItem('acadestian-theme'); } catch (_) {}
+      document.documentElement.dataset.theme = mode === 'light' || mode === 'dark' ? mode : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    })();
+  </script>
+
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
 
@@ -378,6 +386,215 @@
             padding: 16px;
             border-radius: 12px;
         }
+
+/* Acadestian Switchback 4.2 — Immersive Glass Workspace */
+:root{
+  color-scheme:light;--bg-porcelain:#EFF4EF;--text-primary:#183B3B;--text-secondary:#496762;--text-muted:#526E68;
+  --switchback-surface:#F8FBF6;--switchback-sub:#EDF4EE;--switchback-input:#FFFFFF;--switchback-line:#BED3C8;--switchback-accent:#176B70;--switchback-hover:#E0EEE7;
+  --glass-shadow:0 16px 35px -25px #1749474d,0 2px 8px #17494708;
+}
+html[data-theme=dark]{
+  color-scheme:dark;--bg-porcelain:#0C2021;--text-primary:#E5F3E9;--text-secondary:#AAC6BC;--text-muted:#A0BCB3;
+  --switchback-surface:#153331;--switchback-sub:#193A37;--switchback-input:#112B2B;--switchback-line:#365B55;--switchback-accent:#9CDBCF;--switchback-hover:#214743;
+  --glass-shadow:0 18px 34px -22px #0009,0 2px 8px #0002;
+}
+html{scroll-padding-top:76px}
+body{padding-top:64px;transition:background-color .25s,color .25s}
+.ambient-backdrop{z-index:0;background:radial-gradient(ellipse at 80% 11%,#86B7B340,transparent 52%),radial-gradient(ellipse at 9% 60%,#86B7B322,transparent 42%),var(--bg-porcelain)}
+.ambient-orb{opacity:.4}
+#switchback-atmosphere{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.glass-nav{position:fixed;inset:0 0 auto;z-index:40;opacity:1;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;box-shadow:none;transition:transform .35s cubic-bezier(.2,.75,.3,1),opacity .30s ease}
+.glass-nav.switchback-nav-hidden{transform:translateY(-110%);opacity:0;pointer-events:none}
+.switchback-nav-inner{max-width:1320px;height:64px;padding-inline:clamp(16px,3vw,38px);margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.switchback-nav-inner .brand-lockup{gap:9px;min-width:0}
+.switchback-nav-inner .brand-lockup>svg{height:27px;width:30px;flex-shrink:0;fill:var(--switchback-accent)}
+.switchback-nav-name{font-family:Lora,Georgia,serif;font-size:22px;font-weight:600;letter-spacing:-.045em;color:var(--text-primary);white-space:nowrap}
+.switchback-brand-divider{display:inline-flex;align-items:center;gap:9px;white-space:nowrap}
+.switchback-brand-rule{display:inline-block;width:1px;height:1em;background:var(--switchback-line);flex:none}
+.switchback-app-name{color:var(--switchback-accent)}
+.switchback-nav-actions{display:flex;align-items:center;gap:9px;flex-shrink:0}
+.switchback-nav-back,.switchback-theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--switchback-line);border-radius:999px;color:var(--text-primary);background:transparent;transition:background .2s;min-height:37px}
+.switchback-nav-back{padding:8px 12px;font-size:12px;font-weight:600;white-space:nowrap}
+.switchback-theme-toggle{width:37px;padding:0}
+.switchback-theme-toggle svg{width:18px;height:18px;stroke:var(--switchback-accent)}
+.switchback-nav-back:hover,.switchback-theme-toggle:hover{background:var(--switchback-hover)}
+.switchback-nav-back svg{width:14px;height:14px}
+.glass-container{background:var(--switchback-surface);border:1px solid var(--switchback-line);box-shadow:var(--glass-shadow);backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:16px}
+.glass-sage-tint{background:var(--switchback-sub);border:1px solid var(--switchback-line);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.glass-footer{background:var(--switchback-surface);border-top:1px solid var(--switchback-line);backdrop-filter:none;-webkit-backdrop-filter:none}
+.glass-footer .brand-lockup>svg{fill:var(--switchback-accent)}
+body .switchback-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 18px;padding:2px 0 0;background:transparent;border:0;box-shadow:none}
+body .switchback-toolbar h1{font-family:Lora,Georgia,serif;color:var(--text-primary);font-size:18px;font-weight:600;line-height:1.3;letter-spacing:-.025em;margin:0}
+body .switchback-toolbar .switchback-workspace-heading{min-width:0;display:flex;flex-direction:column;gap:4px}
+body .switchback-toolbar .switchback-workspace-title{display:flex;align-items:center;flex-wrap:wrap;gap:7px 10px}
+body .switchback-toolbar .switchback-privacy-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border:1px solid var(--switchback-line);border-radius:999px;background:var(--switchback-hover);color:var(--switchback-accent);font-size:10px;font-weight:600;line-height:1.35;white-space:nowrap}
+body .switchback-toolbar .switchback-privacy-badge svg{flex:none}
+body .switchback-toolbar .switchback-workspace-subtitle{margin:0;color:var(--text-muted);font-size:12px;line-height:1.45}
+body .switchback-toolbar .switchback-toolbar-actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center;justify-content:flex-end;margin-inline-start:auto}
+body .switchback-toolbar-actions>button,body .switchback-toolbar-actions #loadSampleBtn{padding:7px 11px;min-height:34px;border-radius:9px}
+
+body{isolation:isolate}
+body .switchback-workspace-header,body .switchback-workspace,body .switchback-footer-inner{max-width:1320px;width:100%;margin-inline:auto;padding-inline:clamp(16px,3vw,38px)}
+body .switchback-workspace-header{padding-top:10px;padding-bottom:0}
+body .switchback-workspace{position:relative;z-index:10;display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:18px;padding-top:18px;padding-bottom:28px}
+body .switchback-workspace>section,body .switchback-workspace>aside{min-width:0;display:flex;flex-direction:column;gap:16px}
+body .switchback-workspace>section>.glass-container,body .switchback-workspace>aside>.glass-container{min-width:0;padding:16px;gap:13px}
+body .switchback-workspace h2{font-size:17px;line-height:1.3}
+body .switchback-workspace h3{font-size:15px;line-height:1.35}
+.document-surface{background:var(--switchback-input);color:var(--text-primary);border:1px solid var(--switchback-line);box-shadow:0 1px 8px #183B3B10 inset;backdrop-filter:none;-webkit-backdrop-filter:none}
+#interactiveViewContainer,#thesisInput{min-height:380px;padding:18px;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:15px;line-height:1.78;overflow-wrap:anywhere}
+#interactiveViewContainer{max-height:640px}
+#thesisInput{height:400px}
+body .switchback-toolbar-actions #sampleMenuWrapper{flex:none}
+#sampleMenuDropdown{max-width:calc(100vw - 28px);background:var(--switchback-surface);border-color:var(--switchback-line);box-shadow:0 15px 35px -16px #0006;backdrop-filter:none}
+#customDictDrawer,#diagnosticsDrawer{padding:15px}
+#sampleMenuDropdown .sample-option:hover{background:var(--switchback-hover)}
+.switchback-gauge{width:124px;height:80px;flex:none}
+.switchback-gauge>svg{width:124px;height:80px}
+.switchback-gauge-track{stroke:var(--switchback-line)}
+#aiScoreValue{font-size:25px;font-variant-numeric:tabular-nums}
+body .switchback-score-panel{padding:13px;gap:11px}
+body .switchback-score-panel .switchback-gauge-row{gap:12px}
+body .switchback-audit-title{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+body .switchback-audit-badge{display:inline-flex;align-items:center;padding:2px 6px;border-radius:999px;border:1px solid var(--switchback-line);background:var(--switchback-sub);color:var(--switchback-accent);font:600 9px/1.4 Inter,sans-serif;letter-spacing:.06em;white-space:nowrap}
+body .switchback-footer-inner{padding-top:16px;padding-bottom:16px;gap:10px}
+body .switchback-footer-inner .brand-lockup{gap:8px}
+body .switchback-footer-inner .brand-lockup>svg{width:22px;height:22px}
+body .switchback-footer-inner .switchback-footer-brand{font-size:16px;gap:8px;color:var(--text-primary)}
+body .switchback-footer-inner .switchback-footer-copy{font-size:11px;color:var(--text-secondary)}
+body .switchback-footer-inner .switchback-footer-note{padding-top:10px;border-color:var(--switchback-line)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--switchback-accent)!important;outline-offset:2px}
+@media(min-width:1024px){body .switchback-workspace{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}body .switchback-workspace>section,body .switchback-workspace>aside{grid-column:auto}}
+@media(min-width:721px) and (max-width:1023px){body .switchback-workspace,body .switchback-workspace-header{max-width:860px;padding-inline:24px}}
+@media(max-width:720px){
+ html{scroll-padding-top:66px}body{padding-top:58px}
+ .switchback-nav-inner{height:58px;padding-inline:15px}
+ .switchback-nav-inner .brand-lockup{gap:6px}
+ .switchback-nav-inner .brand-lockup>svg{width:25px;height:25px}
+ .switchback-nav-name{font-size:19px}
+ .switchback-nav-name.switchback-brand-divider{gap:6px}
+ .switchback-nav-actions{gap:6px}
+ .switchback-nav-back{padding:7px 8px;font-size:11px}
+ .switchback-theme-toggle{width:36px;min-height:36px}
+ body .switchback-workspace-header,body .switchback-workspace{padding-inline:12px}
+ body .switchback-workspace-header{padding-top:8px}
+ body .switchback-workspace{padding-top:13px;padding-bottom:20px;gap:13px}
+ body .switchback-toolbar{padding:0;gap:8px}
+ body .switchback-toolbar h1{font-size:16px}
+ body .switchback-toolbar .switchback-toolbar-actions{justify-content:flex-start;margin-inline-start:0;gap:6px}
+ body .switchback-toolbar-actions>button,body .switchback-toolbar-actions #loadSampleBtn{min-height:36px;padding:7px 9px;font-size:11px}
+ body .switchback-workspace>section,body .switchback-workspace>aside{gap:13px}
+ body .switchback-workspace>section>.glass-container,body .switchback-workspace>aside>.glass-container{padding:13px;gap:12px}
+ body .switchback-workspace h2{font-size:16px}
+ #interactiveViewContainer,#thesisInput{min-height:275px;padding:13px;font-size:16px}
+ #interactiveViewContainer{max-height:65svh}
+ #thesisInput{height:310px}
+ body .switchback-footer-inner{padding:15px 14px;gap:8px}
+}
+@media(max-width:540px){.switchback-nav-back{width:36px;padding-inline:0}.switchback-nav-back span{display:none}.switchback-nav-inner{gap:7px}}
+@media(max-width:390px){.switchback-nav-inner{padding-inline:10px}.switchback-nav-name{font-size:16px}.switchback-nav-inner .brand-lockup>svg{width:22px;height:22px}.switchback-nav-name.switchback-brand-divider{gap:5px}.switchback-footer-brand{font-size:14px!important}}
+@media(max-width:480px){body .switchback-toolbar{align-items:flex-start;flex-direction:column}body .switchback-toolbar .switchback-toolbar-actions{width:100%;justify-content:flex-start}body .switchback-toolbar-actions>button,body .switchback-toolbar-actions #loadSampleBtn{padding-inline:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:0s!important;transition-duration:0s!important}#switchback-atmosphere{display:none}}
+/* Readable dark workspace; semantic flag hues and detection categories remain intact. */
+html[data-theme=dark] .flag-verb:not(.active-flag){background-color:#204B47;color:#A6E2D8}
+html[data-theme=dark] .flag-noun:not(.active-flag){background-color:#314D49;color:#D4EFE5}
+html[data-theme=dark] .flag-transition:not(.active-flag){background-color:#4D3921;color:#FFD395}
+html[data-theme=dark] .flag-adjective:not(.active-flag){background-color:#27454C;color:#BDE0E8}
+html[data-theme=dark] .flag-structural:not(.active-flag){background-color:#4B303D;color:#FFC0CE}
+html[data-theme=dark] .humanized-flash{color:#9CDBCF}
+html[data-theme=dark] ::-webkit-scrollbar-track{background:#193A37}
+html[data-theme=dark] ::-webkit-scrollbar-thumb{background:#47786F}
+html[data-theme=dark] #toastNotification{background:#214743}
+html[data-theme=dark] [class~="placeholder:text-[#5A7572]"]::placeholder{color:var(--text-muted)!important}
+html[data-theme=dark] [class~="text-[#203735]"]{color:var(--text-primary)!important}
+html[data-theme=dark] [class~="text-[#486361]"]{color:var(--text-secondary)!important}
+html[data-theme=dark] [class~="text-[#5A7572]"],
+html[data-theme=dark] [class~="text-[#5A7572]/90"]{color:var(--text-muted)!important}
+html[data-theme=dark] [class~="text-[#176B70]"],
+html[data-theme=dark] [class~="text-[#12565A]"]{color:var(--switchback-accent)!important}
+html[data-theme=dark] [class~="text-[#23474D]"]{color:#BDE0E8!important}
+html[data-theme=dark] [class~="text-[#8F2B40]"],
+html[data-theme=dark] [class~="text-[#9F2C43]"]{color:#FFC0CE!important}
+html[data-theme=dark] [class~="text-[#92400E]"]{color:#FFD395!important}
+html[data-theme=dark] [class~="bg-white"],
+html[data-theme=dark] [class~="bg-white/40"],
+html[data-theme=dark] [class~="bg-white/65"],
+html[data-theme=dark] [class~="bg-white/75"],
+html[data-theme=dark] [class~="bg-white/80"],
+html[data-theme=dark] [class~="bg-white/85"],
+html[data-theme=dark] [class~="bg-white/90"],
+html[data-theme=dark] [class~="bg-white/95"]{background-color:var(--switchback-sub)!important}
+html[data-theme=dark] [class~="bg-[#176B70]/10"],
+html[data-theme=dark] [class~="bg-[#176B70]/12"],
+html[data-theme=dark] [class~="bg-[#176B70]/14"],
+html[data-theme=dark] [class~="bg-[#176B70]/15"]{background-color:#214743!important}
+html[data-theme=dark] [class~="bg-[#203735]"]{background-color:#30524E!important}
+html[data-theme=dark] [class~="bg-[#86B7B3]/30"]{background-color:#314D49!important}
+html[data-theme=dark] [class~="bg-[#3B6B73]/14"]{background-color:#27454C!important}
+html[data-theme=dark] [class~="bg-[#BE4B62]/12"],
+html[data-theme=dark] [class~="bg-[#BE4B62]/14"],
+html[data-theme=dark] [class~="bg-[#BE4B62]/15"]{background-color:#4B303D!important}
+html[data-theme=dark] [class~="bg-[#D97706]/12"],
+html[data-theme=dark] [class~="bg-[#D97706]/15"]{background-color:#4D3921!important}
+html[data-theme=dark] [class~="bg-[#D4E4E0]"]{background-color:#365B55!important}
+html[data-theme=dark] input[class~="bg-white"],
+html[data-theme=dark] input[class~="bg-white/40"],
+html[data-theme=dark] input[class~="bg-white/65"],
+html[data-theme=dark] input[class~="bg-white/75"],
+html[data-theme=dark] input[class~="bg-white/80"],
+html[data-theme=dark] input[class~="bg-white/85"],
+html[data-theme=dark] input[class~="bg-white/90"],
+html[data-theme=dark] input[class~="bg-white/95"]{background-color:var(--switchback-input)!important}
+html[data-theme=dark] select[class~="bg-white"],
+html[data-theme=dark] select[class~="bg-white/40"],
+html[data-theme=dark] select[class~="bg-white/65"],
+html[data-theme=dark] select[class~="bg-white/75"],
+html[data-theme=dark] select[class~="bg-white/80"],
+html[data-theme=dark] select[class~="bg-white/85"],
+html[data-theme=dark] select[class~="bg-white/90"],
+html[data-theme=dark] select[class~="bg-white/95"]{background-color:var(--switchback-input)!important}
+html[data-theme=dark] textarea[class~="bg-white"],
+html[data-theme=dark] textarea[class~="bg-white/40"],
+html[data-theme=dark] textarea[class~="bg-white/65"],
+html[data-theme=dark] textarea[class~="bg-white/75"],
+html[data-theme=dark] textarea[class~="bg-white/80"],
+html[data-theme=dark] textarea[class~="bg-white/85"],
+html[data-theme=dark] textarea[class~="bg-white/90"],
+html[data-theme=dark] textarea[class~="bg-white/95"]{background-color:var(--switchback-input)!important}
+html[data-theme=dark] [class~="border-[#176B70]/12"],
+html[data-theme=dark] [class~="border-[#176B70]/20"],
+html[data-theme=dark] [class~="border-[#176B70]/25"],
+html[data-theme=dark] [class~="border-[#176B70]/30"],
+html[data-theme=dark] [class~="border-[#176B70]/35"],
+html[data-theme=dark] [class~="border-[#86B7B3]/30"],
+html[data-theme=dark] [class~="border-[#86B7B3]/35"],
+html[data-theme=dark] [class~="border-[#86B7B3]/40"],
+html[data-theme=dark] [class~="border-[#86B7B3]/45"],
+html[data-theme=dark] [class~="border-[#86B7B3]/50"],
+html[data-theme=dark] [class~="border-[#86B7B3]/55"],
+html[data-theme=dark] [class~="border-[#86B7B3]/60"]{border-color:var(--switchback-line)!important}
+html[data-theme=dark] [class~="hover:bg-white"]:hover,
+html[data-theme=dark] [class~="hover:bg-white/40"]:hover,
+html[data-theme=dark] [class~="hover:bg-white/90"]:hover,
+html[data-theme=dark] [class~="hover:bg-white/95"]:hover,
+html[data-theme=dark] [class~="hover:bg-[#F1F6F3]"]:hover,
+html[data-theme=dark] [class~="hover:bg-[#176B70]/20"]:hover{background-color:var(--switchback-hover)!important}
+html[data-theme=dark] [class~="hover:bg-[#3B6B73]/22"]:hover{background-color:#33545C!important}
+html[data-theme=dark] [class~="hover:bg-[#86B7B3]/45"]:hover{background-color:#3D625A!important}
+html[data-theme=dark] [class~="hover:bg-[#BE4B62]/10"]:hover,
+html[data-theme=dark] [class~="hover:bg-[#BE4B62]/20"]:hover{background-color:#593946!important}
+html[data-theme=dark] [class~="hover:bg-[#D97706]/20"]:hover{background-color:#5A4327!important}
+html[data-theme=dark] [class~="hover:bg-[#176B70]"]:hover{background-color:#176B70!important}
+html[data-theme=dark] [class~="hover:text-[#203735]"]:hover{color:var(--text-primary)!important}
+html[data-theme=dark] [class~="hover:text-[#BE4B62]"]:hover{color:#FFC0CE!important}
+html[data-theme=dark] [class~="hover:text-white"]:hover{color:#FFFFFF!important}
+html[data-theme=dark] .category-pill.active{background:#30524E!important;color:#fff!important}
+body.offline-fallback-active{display:flex;flex-direction:column;min-height:100vh}
+body.offline-fallback-active .switchback-workspace{flex:1}
+body.offline-fallback-active .switchback-nav-inner .brand-lockup{display:inline-flex}
+body.offline-fallback-active .switchback-nav-inner .switchback-theme-toggle{border-radius:999px;padding:0;margin:0}
+body.offline-fallback-active .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
     </style>
 </head>
 <body class="antialiased selection:bg-[#86B7B3]/35 selection:text-[#203735] flex flex-col min-h-screen">
@@ -389,11 +606,13 @@
         <div class="ambient-orb orb-teal"></div>
     </div>
 
-    <!-- Streamlined Frosted-Glass Acadestian Top Navbar -->
-    <nav class="glass-nav sticky top-0 z-40" aria-label="Acadestian Navigation">
-        <div class="max-w-7xl w-full mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
-            <a href="index.html" class="brand-lockup focus:outline-none" aria-label="Acadestian Home">
-                <svg
+    <canvas id="switchback-atmosphere" aria-hidden="true"></canvas>
+
+    <!-- Transparent Acadestian application navigation -->
+  <nav id="switchbackNavigation" class="glass-nav" aria-label="Acadestian Navigation">
+    <div class="switchback-nav-inner">
+      <a href="index.html" class="brand-lockup focus:outline-none" aria-label="Acadestian Home">
+        <svg
                     xmlns="http://www.w3.org/2000/svg"
                     viewBox="0 0 120 108"
                     height="28"
@@ -409,52 +628,49 @@
                     <!-- Part 3 — Bottom Curved Wedge (Knowledge) -->
                     <path d="M 3 102 C 19 85, 45 74, 65 75 C 71 75, 73 80, 75 87 C 77 93, 75 97, 68 96 C 46 94, 24 94, 3 102 Z" />
                 </svg>
-                <div class="flex items-baseline gap-2.5">
-                    <span class="font-serif-editorial text-[1.35rem] font-semibold tracking-tight text-[#203735]">
-                        Acadestian
-                    </span>
-                    <span class="hidden sm:inline text-xs font-medium text-[#5A7572]">
-                        Focus made effortless.
-                    </span>
-                </div>
-            </a>
-
-            <!-- App Switcher Pill -->
-            <div class="flex items-center">
-                <a href="index.html#apps" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-[#176B70] bg-white/65 hover:bg-white/95 border border-[#86B7B3]/50 shadow-sm transition-all">
-                    <span>All Apps</span>
-                    <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
-                </a>
-            </div>
-        </div>
-    </nav>
+        <span class="switchback-nav-name switchback-brand-divider">
+          <span>Acadestian</span>
+          <span class="switchback-brand-rule" aria-hidden="true"></span>
+          <span class="switchback-app-name">Switchback</span>
+        </span>
+      </a>
+      <div class="switchback-nav-actions">
+        <a href="index.html#apps" class="switchback-nav-back" aria-label="Back to all Acadestian applications">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>
+          <span>All Apps</span>
+        </a>
+        <button id="switchbackThemeToggle" type="button" class="switchback-theme-toggle" aria-label="Switch appearance mode" aria-pressed="false">
+          <svg id="switchbackThemeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/></svg>
+        </button>
+        <span id="switchbackAppearanceStatus" class="sr-only" aria-live="polite"></span>
+      </div>
+    </div>
+  </nav>
 
     <!-- Dedicated Frosted-Glass Switchback Workspace Toolbar (Aligned to max-w-7xl) -->
-    <header class="relative z-30 max-w-7xl w-full mx-auto px-4 sm:px-8 pt-5 pb-1">
-        <div class="glass-container rounded-[22px] px-5 py-4 sm:px-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-            <!-- Switchback Workspace Identity -->
-            <div class="flex items-center gap-3.5 shrink-0">
-                <div class="w-11 h-11 rounded-2xl bg-[#176B70] flex items-center justify-center text-[#F1F6F3] shadow-md shadow-[#176B70]/25 border border-white/25 shrink-0">
-                    <i data-lucide="waypoints" class="w-5 h-5"></i>
-                </div>
-                <div>
-                    <div class="flex items-center gap-2.5 flex-wrap">
-                        <h1 class="font-serif-editorial text-xl sm:text-2xl font-bold tracking-tight text-[#203735] leading-none">Switchback</h1>
-                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-[#176B70]/10 text-[#176B70] border border-[#176B70]/20">
-                            STYLOMETRIC AUDIT
-                        </span>
-                    </div>
-                    <p class="text-xs text-[#5A7572] font-medium mt-1">Privacy-First Lexical &amp; 7-Axis Stylometric Thesis Detector</p>
-                </div>
-            </div>
+    <header class="switchback-workspace-header relative z-30 max-w-7xl w-full mx-auto px-4 sm:px-8 pt-5 pb-1">
+        <div class="switchback-toolbar" aria-label="Writing workspace actions">
+      <div class="switchback-workspace-heading">
+        <div class="switchback-workspace-title">
+          <h1>Writing workspace</h1>
+          <span class="switchback-privacy-badge" title="Manuscript stylometric analysis is performed locally on your device.">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2 3 6v5c0 5.2 3.6 8.8 9 11 5.4-2.2 9-5.8 9-11V6l-9-4Z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+            Privacy-first
+          </span>
+        </div>
+        <p class="switchback-workspace-subtitle">Academic writing analysis and stylometric assessment.</p>
+      </div>
 
             <!-- Streamlined Pill-Shaped Workspace Controls -->
-            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <div class="switchback-toolbar-actions flex flex-wrap items-center gap-2.5">
                 <!-- Single Auto-Load Sample Dropdown Pill -->
                 <div class="relative" id="sampleMenuWrapper">
-                    <button id="loadSampleBtn" type="button" aria-haspopup="true" aria-expanded="false" class="bg-white/80 hover:bg-white text-[#203735] border border-[#86B7B3]/55 shadow-sm text-xs font-semibold px-3.5 py-2 rounded-full flex items-center gap-1.5 transition active:scale-95 shrink-0">
+                    <button id="loadSampleBtn" type="button" aria-label="Load sample" title="Load sample" aria-haspopup="true" aria-expanded="false" class="bg-white/80 hover:bg-white text-[#203735] border border-[#86B7B3]/55 shadow-sm text-xs font-semibold px-3.5 py-2 rounded-full flex items-center gap-1.5 transition active:scale-95 shrink-0">
                         <i data-lucide="book-open-check" class="w-3.5 h-3.5 text-[#176B70]"></i>
-                        <span>Load Sample</span>
+                        <span>Sample</span>
                         <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-[#5A7572] ml-0.5"></i>
                     </button>
 
@@ -490,17 +706,17 @@
 
                 <button id="toggleCustomDictBtn" type="button" class="bg-white/80 hover:bg-white text-[#203735] border border-[#86B7B3]/55 shadow-sm text-xs font-semibold px-3.5 py-2 rounded-full flex items-center gap-1.5 transition active:scale-95 shrink-0" title="Add custom AI trigger phrases saved to your browser">
                     <i data-lucide="plus-circle" class="w-3.5 h-3.5 text-[#176B70]"></i>
-                    <span>Custom Triggers</span>
+                    <span>Triggers</span>
                 </button>
 
                 <button id="runDiagnosticsBtn" type="button" class="bg-white/80 hover:bg-white text-[#203735] border border-[#86B7B3]/55 shadow-sm text-xs font-semibold px-3.5 py-2 rounded-full flex items-center gap-1.5 transition active:scale-95 shrink-0" title="Run automated offline self-test to verify lexical &amp; stylometric detection">
                     <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#176B70]"></i>
-                    <span>Verify Engine</span>
+                    <span>Verify</span>
                 </button>
 
                 <button id="exportReportBtn" type="button" class="btn-scholarly text-xs font-semibold px-4 py-2 rounded-full flex items-center gap-1.5 active:scale-95 shrink-0" title="Download a standalone Acadestian Switchback Stylometric Audit Report">
                     <i data-lucide="download" class="w-3.5 h-3.5 text-[#F1F6F3]"></i>
-                    <span>Export Report</span>
+                    <span>Export</span>
                 </button>
             </div>
         </div>
@@ -548,7 +764,7 @@
     </header>
 
     <!-- Main Workspace Container (Exact same max-w-7xl + px-4 sm:px-8 alignment) -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-4 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <main class="switchback-workspace flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-4 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
         <!-- LEFT COLUMN: Document Analysis & Interactive Review Studio (7 Cols) -->
         <section class="lg:col-span-7 flex flex-col gap-5">
@@ -670,7 +886,10 @@
             <div class="glass-container rounded-3xl p-5 flex flex-col gap-3.5">
                 <div class="flex items-center justify-between gap-2">
                     <div>
-                        <h2 class="font-serif-editorial text-base sm:text-lg font-bold text-[#203735]">AI Probability Score</h2>
+                        <div class="switchback-audit-title">
+                            <h2 class="font-serif-editorial text-base sm:text-lg font-bold text-[#203735]">AI Probability Score</h2>
+                            <span class="switchback-audit-badge">STYLOMETRIC AUDIT</span>
+                        </div>
                         <p class="text-xs text-[#486361]">Estimated likelihood of LLM stylistic watermarking</p>
                     </div>
                     <span id="riskVerdictBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-[#D97706]/15 text-[#92400E] border border-[#D97706]/35 shrink-0">
@@ -679,14 +898,14 @@
                 </div>
 
                 <!-- Semi-Circular SVG Gauge & Score Readout -->
-                <div class="glass-sage-tint rounded-2xl p-4 flex flex-col gap-3.5">
-                    <div class="flex flex-col sm:flex-row items-center gap-4">
-                        <div class="relative w-32 h-20 flex items-center justify-center shrink-0">
+                <div class="switchback-score-panel glass-sage-tint rounded-2xl p-4 flex flex-col gap-3.5">
+                    <div class="switchback-gauge-row flex flex-col sm:flex-row items-center gap-4">
+                        <div class="switchback-gauge relative w-32 h-20 flex items-center justify-center shrink-0">
                             <svg class="w-32 h-20 overflow-visible" viewBox="0 0 120 75">
                                 <!-- Background Track Arc -->
-                                <path d="M 12 65 A 48 48 0 0 1 108 65" fill="none" stroke="rgba(134, 183, 179, 0.42)" stroke-width="11" stroke-linecap="round"></path>
+                                <path class="switchback-gauge-track" d="M 12 65 A 48 48 0 0 1 108 65" fill="none" stroke="rgba(134, 183, 179, 0.42)" stroke-width="9" stroke-linecap="round"></path>
                                 <!-- Dynamic Value Arc (Total length ~150.8) -->
-                                <path id="scoreGaugeArc" class="gauge-arc" d="M 12 65 A 48 48 0 0 1 108 65" fill="none" stroke="#176B70" stroke-width="11" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="150.8"></path>
+                                <path id="scoreGaugeArc" class="gauge-arc" d="M 12 65 A 48 48 0 0 1 108 65" fill="none" stroke="#176B70" stroke-width="9" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="150.8"></path>
                             </svg>
                             <div class="absolute bottom-0.5 flex flex-col items-center">
                                 <span id="aiScoreValue" class="text-2xl font-extrabold text-[#203735] leading-none">0%</span>
@@ -986,22 +1205,19 @@
                         <!-- Part 3 — Bottom Curved Wedge (Knowledge) -->
                         <path d="M 3 102 C 19 85, 45 74, 65 75 C 71 75, 73 80, 75 87 C 77 93, 75 97, 68 96 C 46 94, 24 94, 3 102 Z" />
                     </svg>
-                    <div class="flex items-baseline gap-2.5">
-                        <span class="font-serif-editorial text-[1.15rem] font-semibold tracking-tight text-[#203735]">
-                            Acadestian
-                        </span>
-                        <span class="text-[0.825rem] font-medium text-[#5A7572]">
-                            Focus made effortless.
-                        </span>
+                    <div class="switchback-footer-brand switchback-brand-divider font-serif-editorial font-semibold tracking-tight">
+                        <span>Acadestian</span>
+                        <span class="switchback-brand-rule" aria-hidden="true"></span>
+                        <span class="switchback-app-name">Switchback</span>
                     </div>
                 </a>
-                <div class="flex items-center text-xs sm:text-sm font-medium text-[#5A7572]">
+                <div class="switchback-footer-copy flex items-center text-xs sm:text-sm font-medium text-[#5A7572]">
                     <span>&copy; 2026 Acadestian</span>
                 </div>
             </div>
 
             <!-- Bottom Footer Row: Hairline Divider & Stylometric Audit Note -->
-            <p class="text-[11px] text-[#5A7572]/90 text-center sm:text-left pt-3 border-t border-[#176B70]/12 leading-relaxed">
+            <p class="switchback-footer-note text-[11px] text-[#5A7572]/90 text-center sm:text-left pt-3 border-t border-[#176B70]/12 leading-relaxed">
                 Stylometric audit note: Switchback analyzes drafts 100% locally in your browser using lexical cliché dictionaries and 7-axis structural heuristics—your thesis text is never uploaded to external servers. Scores are designed to guide authentic scholarly revision and do not constitute definitive proof of AI authorship.
             </p>
         </div>
@@ -2535,6 +2751,27 @@ Moreover, it is worth noting that green industrial subsidies represent a transfo
   .flag-adjective { background: rgba(59, 107, 115, 0.16); border-bottom: 2px solid #3B6B73; color: #23474D; }
   .flag-structural { background: rgba(190, 75, 98, 0.13); border-bottom: 2px dashed #BE4B62; color: #8F2B40; }
   .footer { text-align: center; font-size: 12px; color: #5A7572; margin-top: 24px; }
+  /* Acadestian Switchback — compact editorial report styling */
+  body { background:#EFF4EF; color:#183B3B; padding:24px 14px; }
+  .wrap { max-width:900px; }
+  .brand-bar { margin-bottom:16px; padding:0 2px; gap:12px; }
+  .brand-name { font-size:21px; letter-spacing:-.04em; color:#183B3B; }
+  .brand-tag { color:#526E68; font-size:11px; text-align:right; }
+  .card { background:#F8FBF6; border:1px solid #BED3C8; border-radius:13px; padding:20px 23px; margin-bottom:16px; box-shadow:0 16px 35px -25px rgba(23,73,71,.30); }
+  .header { gap:12px; padding-bottom:14px; margin-bottom:14px; border-color:#BED3C8; }
+  h1,h2 { color:#183B3B; letter-spacing:-.025em; }
+  .score { font-size:36px; font-variant-numeric:tabular-nums; }
+  .meta { color:#496762; }
+  .notice { background:#E7F0E9; border:1px solid #BED3C8; border-left:4px solid #176B70; border-radius:8px; padding:11px 13px; margin-bottom:16px; color:#496762; }
+  th,td { padding:8px 9px; border-color:#D3E1D9; overflow-wrap:anywhere; }
+  th { color:#176B70; background:#EDF4EE; }
+  .doc { font-size:15px; line-height:1.82; }
+  .footer { margin-top:18px; color:#526E68; }
+  @media(max-width:600px){body{padding:14px 10px}.brand-bar{flex-wrap:wrap}.brand-tag{text-align:left}.card{padding:14px 12px}.score{font-size:30px}th,td{padding:6px 4px;font-size:11px}.doc{font-size:15px;line-height:1.75}}
+  @page { margin:16mm; }
+  @media print { body{padding:0;background:#fff}.wrap{max-width:none}.card{box-shadow:none;background:#fff}.brand-bar,.header,.notice{break-inside:avoid}thead{display:table-header-group}tr{break-inside:avoid}.flag,th{print-color-adjust:exact;-webkit-print-color-adjust:exact} }
+  .brand-name{display:inline-flex;align-items:center;gap:9px;flex-wrap:wrap}.brand-rule{width:1px;height:1em;background:#BED3C8;display:inline-block}.app-name{color:#176B70}
+  @media(max-width:480px){.brand-name{font-size:18px}table{table-layout:fixed}td:last-child{width:25%!important}}
 </style>
 </head>
 <body>
@@ -2546,9 +2783,9 @@ Moreover, it is worth noting that green industrial subsidies represent a transfo
           <path d="M 15 76 C 26 59, 44 45, 57 46 C 62 46, 64 51, 66 56 C 68 61, 66 64, 61 63 C 46 61, 31 63, 15 76 Z" />
           <path d="M 3 102 C 19 85, 45 74, 65 75 C 71 75, 73 80, 75 87 C 77 93, 75 97, 68 96 C 46 94, 24 94, 3 102 Z" />
         </svg>
-        <span class="brand-name">Acadestian Switchback</span>
+        <span class="brand-name">Acadestian <span class="brand-rule" aria-hidden="true"></span><span class="app-name">Switchback</span></span>
       </div>
-      <span class="brand-tag">Focus made effortless.</span>
+      <span class="brand-tag">Stylometric Audit Report</span>
     </div>
 
     <div class="notice">
@@ -2582,7 +2819,7 @@ Moreover, it is worth noting that green industrial subsidies represent a transfo
     </div>
 
     <div class="footer">
-      Acadestian Switchback &mdash; Focus made effortless. &bull; &copy; 2026 Acadestian
+      Acadestian | Switchback &bull; &copy; 2026 Acadestian
     </div>
   </div>
 </body>
@@ -2838,5 +3075,32 @@ Moreover, it is worth noting that green industrial subsidies represent a transfo
             refreshIcons();
         });
     </script>
+    <script>
+(()=>{
+ 'use strict';
+ const root=document.documentElement,device=matchMedia('(prefers-color-scheme: dark)'),motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const button=document.getElementById('switchbackThemeToggle'),icon=document.getElementById('switchbackThemeIcon'),status=document.getElementById('switchbackAppearanceStatus'),nav=document.getElementById('switchbackNavigation');
+ const sun='<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+ const moon='<path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/>';
+ function stored(){try{const p=localStorage.getItem('acadestian-theme');return p==='light'||p==='dark'?p:'system'}catch(e){return 'system'}}
+ let preference=stored();
+ function apply(){const dark=preference==='system'?device.matches:preference==='dark';root.dataset.theme=dark?'dark':'light';icon.innerHTML=dark?sun:moon;button.setAttribute('aria-label','Switch to '+(dark?'light':'dark')+' mode');button.setAttribute('aria-pressed',String(dark));status.textContent=(preference==='system'?'Device':'Manual')+' · '+(dark?'Dark':'Light')}
+ function set(p){preference=p;try{if(p==='system')localStorage.removeItem('acadestian-theme');else localStorage.setItem('acadestian-theme',p)}catch(e){}apply()}
+ button.addEventListener('click',()=>set(root.dataset.theme==='dark'?'light':'dark'));device.addEventListener('change',()=>{if(preference==='system')apply()});addEventListener('storage',e=>{if(e.key==='acadestian-theme'||e.key===null){preference=stored();apply()}});apply();
+ let last=Math.max(0,scrollY),queued=false;function scroll(){queued=false;const y=Math.max(0,scrollY);if(y<50||y<last)nav.classList.remove('switchback-nav-hidden');else if(y>=50&&y>last)nav.classList.add('switchback-nav-hidden');last=y}
+ addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(scroll)}},{passive:true});nav.addEventListener('focusin',()=>nav.classList.remove('switchback-nav-hidden'));
+ // Subtle decorative effects, independent of the academic engine.
+ const canvas=document.getElementById('switchback-atmosphere');if(!canvas)return;const ctx=canvas.getContext('2d');if(!ctx)return;
+ let w=0,h=0,particles=[],frame=0,lastDraw=0;
+ function resize(){w=innerWidth;h=innerHeight;const d=Math.min(devicePixelRatio||1,1.5);canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);particles=Array.from({length:w<720?17:36},()=>({x:Math.random()*w,y:Math.random()*h,r:.45+Math.random()*.8,v:.035+Math.random()*.08,phase:Math.random()*6.28}))}
+ resize();addEventListener('resize',resize);
+ function draw(t){frame=0;if(motion.matches||document.hidden)return;frame=requestAnimationFrame(draw);if(t-lastDraw<40)return;lastDraw=t;ctx.clearRect(0,0,w,h);const dark=root.dataset.theme==='dark',time=t*.00012;
+  for(let j=0;j<8;j++){ctx.beginPath();const offset=(j-3.5)*6;for(let k=0;k<=56;k++){const f=k/56,x=f*w,y=h*(.67+.14*Math.sin(f*5.5+time+scrollY*.00025)+.065*Math.sin(f*10-time*.65))+offset*Math.cos(f*4.2+time);if(k===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.strokeStyle=dark?'rgba(156,219,207,.07)':'rgba(23,107,112,.075)';ctx.lineWidth=.7;ctx.stroke()}
+  ctx.fillStyle=dark?'#9CDBCF':'#176B70';particles.forEach(p=>{p.y-=p.v;if(p.y<0)p.y=h;ctx.globalAlpha=.13+.14*(.5+.5*Math.sin(time+p.phase));ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1;
+ }
+ function refresh(){if(frame)cancelAnimationFrame(frame);frame=0;if(motion.matches||document.hidden){ctx.clearRect(0,0,w,h);return}frame=requestAnimationFrame(draw)}
+ motion.addEventListener('change',refresh);document.addEventListener('visibilitychange',refresh);refresh();
+})();
+  </script>
 </body>
 </html>
